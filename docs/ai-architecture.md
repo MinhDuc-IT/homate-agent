@@ -19,7 +19,7 @@ flowchart LR
     A --> S[Speech: Sherpa-ONNX / Piper]
 ```
 
-Các service trao đổi qua HTTP. STT và TTS chạy chung `speech-service`, tách process khỏi AI/backend. RAG chạy riêng, dùng schema vector riêng trong cùng PostgreSQL. Frontend gọi API qua nginx/Vite proxy.
+Các service nội bộ trao đổi qua HTTP. STT và TTS chạy chung `speech-service`, tách process khỏi AI/backend. RAG chạy riêng, dùng schema vector riêng trong cùng PostgreSQL. Frontend gọi API qua nginx/Vite proxy; voice dùng WebSocket hai chiều tới ai-service.
 
 ## Cấu trúc AI service
 
@@ -55,7 +55,7 @@ Interpreter không tự gọi API ghi. Kết quả phải qua grounding/validati
 
 ## Speech và RAG
 
-Aura thu âm, gửi STT, chuyển text qua cùng workflow chat rồi phát phản hồi bằng TTS. Text và kế hoạch hiển thị trong header. Chat/voice có ID hội thoại riêng theo tài khoản. Nói “đồng ý” vẫn yêu cầu bấm xác nhận kế hoạch.
+Aura mở một phiên WebSocket, AudioWorklet gửi PCM 16kHz theo frame và VAD tự kết thúc câu. VoiceSession điều phối STT, agent và TTS, sau đó tự nghe tiếp. Agent hiểu câu trả lời ngắn trong cùng hội thoại server; tool riêng cho voice ghi nhận quyết định đồng ý/từ chối kế hoạch đã được đọc đầy đủ. VoiceSession gọi quyết định backend sau khi lượt agent commit, ràng buộc đúng ID và phiên bản; không dùng keyword ở frontend để thực thi. Chat/voice có ID hội thoại riêng theo tài khoản. Các màn hình/hook voice demo cũ đã được gỡ.
 
 RAG trả nội dung và nguồn tài liệu để AI gắn citations. RAG không thay thế dữ liệu trạng thái thiết bị hoặc quyền thực thi của backend. Chưa hỗ trợ bước RAG phụ thuộc sau thao tác ghi trong cùng kế hoạch.
 
