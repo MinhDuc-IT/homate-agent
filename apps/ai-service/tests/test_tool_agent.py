@@ -3,16 +3,140 @@ from uuid import uuid4
 import pytest
 from homate_ai.agent.tool_agent import ToolConversationAgent, AGENT_TOOLS
 from homate_ai.agent.models import ModelReply, ToolCall, AgentUnavailable
-from test_runtime import Backend, Model, Workflow, chat
+from test_runtime import Backend, Model as ScriptedModel, Workflow, chat
+
+
+class Model(ScriptedModel):
+    """Scripted voice responses use the same typed completion as production."""
+    async def complete(self, messages, tools):
+        reply = await super().complete(messages, tools)
+        if not reply.calls and any(t['function']['name'] == 'finish_voice_turn' for t in tools):
+            return call('finish_voice_turn', reply=reply.text, expect_reply=False, close_session=False)
+        return reply
 
 
 def call(name, **arguments):
+    if name == 'finish_voice_turn':
+        arguments.setdefault('purpose', 'answer')
     return ModelReply('', [ToolCall(str(uuid4()), name, arguments)])
+
+
+def test_execution_review_without_backend_plan_is_corrected_before_any_offer():
+    model = Model([call('finish_voice_turn', reply='Mở khóa nhé?', expect_reply=True,
+                        close_session=False, purpose='review_plan'), plan()])
+    result, workflow = voice_chat(model, {'pending_plan': None})
+    assert result['pending_actions'][0]['status'] == 'pending'
+    assert len(workflow.commits) == 1 and workflow.commits[0]['steps']
+    assert 'No current backend pending_plan' in model.messages[1][-1]['content']
+    assert 'Mở khóa nhé?' not in result['reply']
+
+
+def test_review_of_existing_plan_is_bound_to_backend_id_and_version():
+    pending = {'id': str(uuid4()), 'version': 7, 'heard': True}
+    result, workflow = voice_chat(Model([call('finish_voice_turn', reply='Model draft is not a review.',
+        purpose='review_plan', expect_reply=True, close_session=False)]), {'pending_plan': pending})
+    assert result['_voice']['review_plan'] == {'id': pending['id'], 'version': 7}
+    assert not workflow.commits[0]['steps']
+
+
+def test_free_text_voice_offer_is_not_delivered_and_requires_typed_completion():
+    model = ScriptedModel([ModelReply('Mở khóa nhé?'),
+        call('finish_voice_turn', purpose='clarification', reply='Bạn muốn chọn cửa nào?',
+             expect_reply=True, close_session=False)])
+    result, workflow = voice_chat(model, {'pending_plan': None})
+    assert result['reply'] == 'Bạn muốn chọn cửa nào?'
+    assert len(model.messages) == 2 and len(workflow.commits) == 1
+    assert not result['pending_actions']
 
 
 def plan(temperature=24, device='ac-bed'):
     return call('propose_plan', steps=[{'tool': 'control_device',
         'arguments': {'device_id': device, 'action': 'set_temperature', 'parameters': {'temperature': temperature}}}])
+
+
+def voice_chat(model, context):
+    workflow = Workflow()
+    agent = ToolConversationAgent(model, Backend(), workflow)
+    return asyncio.run(agent.chat('valid', str(uuid4()), 'đồng ý', [], voice_context=context)), workflow
+
+
+def test_voice_finishes_with_explicit_listen_intent_without_extra_model_round():
+    model = Model([call('finish_voice_turn', reply='Phòng nào bạn nhỉ?', expect_reply=True, close_session=False)])
+    result, workflow = voice_chat(model, {'pending_plan': None})
+    assert result['reply'] == 'Phòng nào bạn nhỉ?'
+    assert result['_voice']['expect_reply'] is True
+    assert len(model.messages) == 1
+    timings = result['_timing']
+    assert sum(e['category'] == 'llm' for e in timings) == 1
+    assert any(e['category'] == 'node' and e['name'] == 'commit' for e in timings)
+    assert all(set(e) == {'category', 'name', 'ms', 'status'} for e in timings)
+    assert all('_timing' not in turn['response'] for turn in workflow.turns.values())
+
+
+def test_voice_reads_a_new_snapshot_for_each_followup_without_an_extra_model_round():
+    class ChangingBackend(Backend):
+        async def call(self, *args):
+            result = await super().call(*args)
+            if args[2] == 'get_home_snapshot':
+                result['observation'] = len(self.calls)
+            return result
+    class CapturingModel(Model):
+        async def complete(self, messages, tools):
+            assert 'get_home_snapshot' not in {t['function']['name'] for t in tools}
+            return await super().complete(messages, tools)
+    async def run():
+        model = CapturingModel([ModelReply('Đang đặt 26 độ.'), ModelReply('Mình vừa đọc lại trạng thái.')])
+        backend, workflow = ChangingBackend(), Workflow()
+        agent = ToolConversationAgent(model, backend, workflow)
+        first = await agent.chat('valid', str(uuid4()), 'Điều hòa thế nào?', [], voice_context={})
+        await agent.chat('valid', str(uuid4()), 'Còn phòng khách?', [], first['conversation_id'],
+                         first['conversation_version'], voice_context={})
+        assert len(model.messages) == 2 and len(backend.calls) == 2
+        assert model.messages[0][-1]['role'] == model.messages[1][-1]['role'] == 'tool'
+        assert '"observation": 1' in model.messages[0][-1]['content']
+        assert '"observation": 2' in model.messages[1][-1]['content']
+        assert '"observation": 1' not in str(model.messages[1])
+    asyncio.run(run())
+
+
+def test_voice_commits_a_validated_proposal_without_a_redundant_model_round():
+    async def run():
+        model, workflow = Model([plan()]), Workflow()
+        result = await ToolConversationAgent(model, Backend(), workflow).chat(
+            'valid', str(uuid4()), 'Đặt điều hòa phòng ngủ 24 độ', [], voice_context={})
+        assert len(model.messages) == 1
+        assert len(workflow.commits) == 1
+        assert workflow.commits[0]['steps'][0]['arguments']['parameters']['temperature'] == 24
+        assert result['pending_actions'][0]['status'] == 'pending'
+    asyncio.run(run())
+
+
+def test_voice_records_only_the_server_bound_spoken_plan_version():
+    identifier = str(uuid4())
+    model = Model([call('decide_pending_plan', approved=True),
+                   call('finish_voice_turn', reply='Mình kiểm tra yêu cầu nhé.', expect_reply=False, close_session=False)])
+    result, workflow = voice_chat(model, {'pending_plan': {'id': identifier, 'version': 9, 'heard': True}})
+    assert result['_voice']['decision'] == {'id': identifier, 'version': 9, 'approved': True}
+    assert not workflow.commits[-1]['steps']
+
+
+def test_unheard_plan_cannot_be_confirmed_and_text_chat_has_no_voice_tool():
+    model = Model([call('decide_pending_plan', approved=True),
+                   call('finish_voice_turn', reply='Mình đọc lại yêu cầu nhé.', expect_reply=True, close_session=False)])
+    result, _ = voice_chat(model, {'pending_plan': {'id': str(uuid4()), 'version': 1, 'heard': False}})
+    assert {'tool': 'decide_pending_plan', 'status': 'error'} in result['trace']
+    assert 'decision' not in result['_voice']
+    model = Model([call('decide_pending_plan', approved=True), ModelReply('Bạn xác nhận trên thẻ thao tác nhé.')])
+    result = chat(ToolConversationAgent(model, Backend(), Workflow()), 'đồng ý')
+    assert result['trace'][0]['status'] == 'error' and '_voice' not in result
+
+
+def test_attempting_to_revise_a_plan_invalidates_an_earlier_decision_in_same_utterance():
+    model = Model([call('decide_pending_plan', approved=True), plan(99),
+                   call('finish_voice_turn', reply='Bạn muốn đổi nhiệt độ bao nhiêu?', expect_reply=True, close_session=False)])
+    result, workflow = voice_chat(model, {'pending_plan': {'id': str(uuid4()), 'version': 1, 'heard': True}})
+    assert 'decision' not in result['_voice']
+    assert not workflow.commits[-1]['steps']
 
 
 def test_tool_loop_observes_results_then_answers_without_interpretation_labels():

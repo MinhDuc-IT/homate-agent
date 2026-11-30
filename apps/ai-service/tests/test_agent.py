@@ -52,6 +52,32 @@ def test_provider_adapter_sends_contract_and_decodes_tool_arguments():
     asyncio.run(run())
 
 
+@pytest.mark.parametrize('truncated', [False, True])
+def test_streamed_tool_arguments_are_assembled_before_execution(truncated):
+    from homate_ai.agent.timing import streaming
+    async def run():
+        chunks = [
+            {'delta': {'tool_calls': [{'index': 0, 'id': 'a', 'function': {'name': 'get_home_snapshot', 'arguments': '{'}}]}},
+            {'delta': {'tool_calls': [{'index': 0, 'function': {'arguments': '}'}}]}},
+            {'delta': {}, 'finish_reason': 'tool_calls'},
+        ]
+        body = ''.join('data: ' + json.dumps({'choices': [c]}) + '\n\n' for c in chunks)
+        if not truncated: body += 'data: [DONE]\n\n'
+        def handler(request):
+            assert json.loads(request.content)['stream'] is True
+            return httpx.Response(200, text=body, headers={'content-type': 'text/event-stream'})
+        async with httpx.AsyncClient(base_url='https://provider.example/v1/', transport=httpx.MockTransport(handler)) as client:
+            token = streaming.set(True)
+            try:
+                if truncated:
+                    with pytest.raises(AgentUnavailable): await CompatibleChatModel(client, 'configured-model', 'test-key').complete([], [])
+                else:
+                    result = await CompatibleChatModel(client, 'configured-model', 'test-key').complete([], [])
+                    assert result.calls[0].name == 'get_home_snapshot' and result.calls[0].arguments == {}
+            finally: streaming.reset(token)
+    asyncio.run(run())
+
+
 
 def test_backend_adapter_propagates_identity_and_permission_errors():
     async def run():
@@ -79,6 +105,25 @@ def test_tool_names_match_backend_contract_and_energy_filters_are_declared():
     assert (names - {'validate_plan'}) | {'search_knowledge'} == {tool['function']['name'] for tool in TOOLS}
     energy = next(tool['function'] for tool in TOOLS if tool['function']['name'] == 'get_energy_report')
     assert set(energy['parameters']['properties']) == {'period','room_id','device_id','anchor'}
+
+
+def test_voice_requires_tool_completion_but_text_chat_keeps_automatic_tool_choice():
+    from homate_ai.agent.tool_agent import VOICE_TOOLS, AGENT_TOOLS
+    async def run():
+        choices = []
+        def handler(request):
+            choices.append(json.loads(request.content).get('tool_choice'))
+            return httpx.Response(200, json={'choices': [{'message': {
+                'content': None, 'tool_calls': [{'id': 'finish', 'type': 'function',
+                    'function': {'name': 'finish_voice_turn', 'arguments': json.dumps({
+                        'reply': 'Xin chào.', 'purpose': 'answer', 'expect_reply': False,
+                        'close_session': False})}}]}}]})
+        async with httpx.AsyncClient(base_url='https://provider.example/v1/', transport=httpx.MockTransport(handler)) as client:
+            model = CompatibleChatModel(client, 'configured-model', 'test-key')
+            await model.complete([], VOICE_TOOLS)
+            await model.complete([], AGENT_TOOLS)
+        assert choices == ['required', None]
+    asyncio.run(run())
 
 
 @pytest.mark.parametrize('status', [400, 402, 429])
