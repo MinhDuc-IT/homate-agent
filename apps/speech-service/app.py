@@ -5,12 +5,20 @@ import io
 import wave
 import threading
 from functools import lru_cache
+from contextlib import asynccontextmanager
 from pathlib import Path
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from pydantic import BaseModel, Field
-from recognizer import transcribe, AudioDecodeError
+from recognizer import transcribe, get_recognizer, AudioDecodeError
 
-app = FastAPI(title='HomeMate Local Speech')
+@asynccontextmanager
+async def lifespan(app):
+    await asyncio.to_thread(get_recognizer)
+    await asyncio.to_thread(voice)
+    yield
+
+
+app = FastAPI(title='HomeMate Local Speech', lifespan=lifespan)
 MODEL = Path(__file__).parent / 'models' / 'vi_VN-vais1000-medium.onnx'
 lock = threading.Lock()
 

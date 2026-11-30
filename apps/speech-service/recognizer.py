@@ -109,7 +109,6 @@ def _transcribe_sync(raw: bytes) -> dict[str, Any]:
 
     return {
         "text": text,
-        "confidence": 0.0,
         "language": LANGUAGE,
     }
 
