@@ -17,8 +17,7 @@ test('original HomeMate screens work after PIN login', async ({ page }) => {
     await page.screenshot({ path: `test-results/${route}.png`, fullPage: true })
   }
   await expect(page.getByRole('button', { name: /Thêm thành viên/ })).toBeVisible()
-  await page.goto('/voice-agent')
-  await expect(page.getByText(/Tính năng AI và điều khiển bằng giọng nói/)).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Bắt đầu nói với HomeMate' })).toBeVisible()
   expect(errors).toEqual([])
 })
 

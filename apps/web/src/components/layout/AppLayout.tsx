@@ -148,16 +148,7 @@ export function AppLayout() {
                 >
                   Cài đặt tài khoản
                 </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setProfileMenuOpen(false)
-                    navigate(ROUTES.voiceAgent)
-                  }}
-                  className="flex w-full items-center rounded-lg px-3 py-2 text-xs font-medium text-[#1E4D38] hover:bg-[#E2EFE5]"
-                >
-                  Mở Voice Agent
-                </button>
+
                 <button
                   type="button"
                   onClick={() => {

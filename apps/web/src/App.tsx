@@ -4,16 +4,12 @@ import { RequireAuth } from '@/components/auth/RequireAuth'
 import { AppLayout } from '@/components/layout/AppLayout'
 import { Providers } from '@/components/providers/Providers'
 import { ROUTES } from '@/config/routes'
-import { AI_ENABLED } from '@/config/features'
-import { AiPending } from '@/screens/AiPending'
 import { AssistantScreen } from '@/screens/AssistantScreen'
 import { CameraScreen } from '@/screens/CameraScreen'
-import { ClarifyDialog } from '@/screens/ClarifyDialog'
 import { Dashboard } from '@/screens/Dashboard'
 import { House3DScreen } from '@/screens/House3DScreen'
 import { DeviceScreen } from '@/screens/DeviceScreen'
 import { EnergyScreen } from '@/screens/EnergyScreen'
-import { HitlDialog } from '@/screens/HitlDialog'
 import { Login } from '@/screens/Login'
 import { RoomScreen } from '@/screens/RoomScreen'
 import { SceneManager } from '@/screens/SceneManager'
@@ -21,8 +17,6 @@ import { SceneScreen } from '@/screens/SceneScreen'
 import { ScheduleScreen } from '@/screens/ScheduleScreen'
 import { SettingScreen } from '@/screens/SettingScreen'
 import { UiKit } from '@/screens/UiKit'
-import { VoiceAgentPage } from '@/screens/VoiceAgentPage'
-import { VoicePanel } from '@/screens/VoicePanel'
 
 export default function App() {
   return (
@@ -33,7 +27,6 @@ export default function App() {
           <Route path="/" element={<Navigate to={ROUTES.dashboard} replace />} />
 
           <Route element={<RequireAuth />}>
-            <Route path={ROUTES.voiceAgent} element={AI_ENABLED ? <VoiceAgentPage /> : <AiPending />} />
 
             <Route element={<AppLayout />}>
               <Route path={ROUTES.dashboard} element={<Dashboard />} />
@@ -46,9 +39,6 @@ export default function App() {
               <Route path={ROUTES.scenes} element={<SceneScreen />} />
               <Route path={ROUTES.schedules} element={<ScheduleScreen />} />
               <Route path={ROUTES.settings} element={<SettingScreen />} />
-              <Route path={ROUTES.voice} element={AI_ENABLED ? <VoicePanel /> : <AiPending />} />
-              <Route path={ROUTES.clarify} element={AI_ENABLED ? <ClarifyDialog /> : <AiPending />} />
-              <Route path={ROUTES.hitl} element={AI_ENABLED ? <HitlDialog /> : <AiPending />} />
 
               <Route
                 path={ROUTES.scenarios}
