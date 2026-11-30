@@ -7,6 +7,21 @@ from homate.infrastructure.postgres.connection import connect
 BASE = '/api/dashboard/agent'
 
 
+def test_snapshot_exposes_semantics_without_treating_read_time_as_measurement(client, admin):
+    response = client.post(BASE + '/tools', headers=admin, json={
+        'request_id': str(uuid4()), 'tool': 'get_home_snapshot', 'arguments': {}})
+    assert response.status_code == 200, response.text
+    snapshot = response.json()
+    assert snapshot['snapshot_read_at']
+    ac = next(d for d in snapshot['devices'] if d['id'] == 'ac-bed')
+    assert ac['state_fields']['temperature']['category'] == 'setting'
+    assert ac['observation']['source'] == 'simulator'
+    assert ac['observation']['connection_status'] == 'online'
+    assert ac['observation']['state_saved_at']
+    assert ac['observation']['measured_at'] is None
+    assert ac['observation']['measurement_freshness'] == 'unknown'
+
+
 def begin(client, admin, text='Test', conversation=None, version=None, identifier=None):
     identifier = identifier or str(uuid4())
     payload = {'request_id': identifier, 'text': text, 'conversation_id': conversation, 'expected_version': version}

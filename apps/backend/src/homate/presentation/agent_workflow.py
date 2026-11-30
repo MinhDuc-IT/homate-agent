@@ -82,7 +82,18 @@ def read_step(app, user, tool, arguments, validate_only=False):
         if arguments: raise ValueError('Snapshot không nhận tham số')
         allowed = {d.id for d in store.list() if d.room in room_ids}
         rules = {key: [r for r in peers if r['device_id'] in allowed] for key, peers in store.conflict_rules().items() if key in allowed}
-        return {} if validate_only else {'rooms': rooms, 'devices': [d.model_dump(mode='json') for d in store.list() if d.room in room_ids], 'scenes': household.list_scenes(user['home_id']), 'device_conflicts': rules}
+        if validate_only:
+            return {}
+        from homate.application.device_observations import snapshot_devices
+        repository = getattr(getattr(app.state, 'device_gateway', None), 'repository', None)
+        observations = repository.observations(user['home_id']) if repository and hasattr(repository, 'observations') else {}
+        transport = getattr(app.state, 'mqtt_transport', None)
+        for identifier, observation in observations.items():
+            adapter = observation['adapter']
+            observation.update(transport.connectivity(identifier) if adapter == 'mqtt' and transport else
+                               {'status': 'online' if adapter == 'simulator' else 'unknown'})
+        return {'rooms': rooms, **snapshot_devices([d for d in store.list() if d.room in room_ids], observations),
+                'scenes': household.list_scenes(user['home_id']), 'device_conflicts': rules}
     if tool == 'get_energy_report':
         query = EnergyQuery.model_validate(arguments)
         if query.room_id and query.room_id not in room_ids: raise ValueError('Không tìm thấy phòng')

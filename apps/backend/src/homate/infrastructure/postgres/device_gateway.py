@@ -15,6 +15,15 @@ class PostgresCommandRepository:
             raise DeviceTransportError('missing_connection')
         return row['adapter'], json.loads(row['settings'])
 
+    def observations(self, home_id):
+        with connect(self.database_url) as conn:
+            rows = conn.execute('''SELECT d.id, d.last_seen_at AS state_saved_at, c.adapter
+                FROM devices d LEFT JOIN device_connections c ON c.device_id=d.id
+                WHERE d.home_id=%s''', (home_id,)).fetchall()
+        return {row['id']: {'adapter': row['adapter'],
+                'state_saved_at': row['state_saved_at']}
+                for row in rows}
+
     def begin(self, desired, adapter):
         identifier = str(uuid4())
         with connect(self.database_url) as conn:
