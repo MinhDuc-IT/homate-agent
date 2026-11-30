@@ -11,6 +11,7 @@ from homate_ai.agent.analysis import RequestAnalyzer
 from homate_ai.clients.backend import BackendClient
 from homate_ai.clients.llm import CompatibleChatModel
 from homate_ai.api.routes import router
+from homate_ai.speech.session import router as voice_router
 
 
 def create_app(settings=None, model=None, backend=None, recognizer=None, synthesizer=None, retriever=None, workflow=None):
@@ -24,7 +25,8 @@ def create_app(settings=None, model=None, backend=None, recognizer=None, synthes
             backend_tools = backend or BackendClient(software)
             app.state.agent_backend = backend_tools
             language_model = model or CompatibleChatModel(provider, settings.model, settings.api_key)
-            app.state.agent = ToolConversationAgent(language_model, backend_tools, workflow or WorkflowClient(software),
+            app.state.workflow = workflow or WorkflowClient(software)
+            app.state.agent = ToolConversationAgent(language_model, backend_tools, app.state.workflow,
                 retriever=retriever or HttpKnowledgeRetriever(rag_client))
             app.state.analyzer = RequestAnalyzer(language_model, backend_tools)
             speech_client = httpx.AsyncClient(timeout=120)
@@ -36,6 +38,7 @@ def create_app(settings=None, model=None, backend=None, recognizer=None, synthes
 
     app = FastAPI(title='HomeMate AI', lifespan=lifespan)
     app.include_router(router)
+    app.include_router(voice_router)
     @app.get('/health')
     def health(): return {'status':'ok','llm_configured':bool(settings.api_key)}
     return app
