@@ -3,8 +3,9 @@ import { apiFetch, getAccessToken, readJson } from '@/api/http'
 import { conversationKey } from '@/api/agent'
 import { useSession } from '@/context/SessionContext'
 import { pcm16, VoiceEndpoint } from '@/utils/voiceEndpoint'
+import { WakeAudio } from '@/utils/wakeAudio'
 
-export type VoicePhase = 'idle' | 'connecting' | 'listening' | 'recording' | 'transcribing' | 'thinking' | 'synthesizing' | 'speaking'
+export type VoicePhase = 'idle' | 'connecting' | 'standby' | 'listening' | 'recording' | 'transcribing' | 'thinking' | 'synthesizing' | 'speaking'
 type AudioPart = { turn: string; last: boolean; kind: string; sequence?: number; data?: ArrayBuffer; receivedAt?: number }
 
 export function useNaturalVoice() {
@@ -35,6 +36,7 @@ export function useNaturalVoice() {
   const generation = useRef(0)
   const audioGeneration = useRef(0)
   const connectTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
+  const authTimer = useRef<ReturnType<typeof setInterval> | null>(null)
 
   function changePhase(value: VoicePhase) { phaseRef.current = value; setPhase(value) }
   function send(event: Record<string, unknown>) {
@@ -50,6 +52,8 @@ export function useNaturalVoice() {
   function release() {
     if (connectTimer.current) clearTimeout(connectTimer.current)
     connectTimer.current = null
+    if (authTimer.current) clearInterval(authTimer.current)
+    authTimer.current = null
     generation.current++
     stopOutput()
     processor.current?.disconnect(); processor.current = null
@@ -84,7 +88,7 @@ export function useNaturalVoice() {
     oscillator.start(); oscillator.stop(engine.currentTime + .12)
   }
 
-  async function start() {
+  async function start(wakeWord = false) {
     if (phaseRef.current !== 'idle' || !session) return
     changePhase('connecting'); setError(''); setNotice('')
     const current = ++generation.current
@@ -110,6 +114,8 @@ export function useNaturalVoice() {
       const socket = new WebSocket(url)
       socket.binaryType = 'arraybuffer'
       connection.current = socket
+      const wakeAudio = new WakeAudio()
+      let wakeTail: Float32Array[] | null = null
       const detector = new VoiceEndpoint((kind, frame) => {
         if (socket.readyState !== WebSocket.OPEN) return
         if (kind === 'start') {
@@ -136,12 +142,36 @@ export function useNaturalVoice() {
       processor.current = node
       node.port.onmessage = event => {
         const phase = phaseRef.current
+        if (wakeTail !== null) { wakeTail.push(event.data); return }
+        if (phase === 'standby' && performance.now() >= listenAfter.current) {
+          if (socket.readyState !== WebSocket.OPEN) return
+          if (socket.bufferedAmount > 32000) { setError('Kết nối nhận Friday quá chậm. Bạn bật lại chế độ gọi nhé.'); close(); return }
+          const packet = wakeAudio.push(event.data)
+          if (packet) socket.send(packet)
+          return
+        }
         if ((phase === 'listening' || phase === 'recording' || phase === 'speaking' && outputTurn.current && outputKind.current !== 'progress') && performance.now() >= listenAfter.current) detector.push(event.data)
       }
       const muted = engine.createGain(); muted.gain.value = 0
       engine.createMediaStreamSource(stream).connect(node); node.connect(muted); muted.connect(engine.destination)
-      socket.onopen = () => socket.send(JSON.stringify({ type: 'start', audio_mode: 'segments', token: getAccessToken(),
+      socket.onopen = () => socket.send(JSON.stringify({ type: 'start', audio_mode: 'segments', wake_word: wakeWord, token: getAccessToken(),
         conversation_id: localStorage.getItem(conversationKey(session.memberId, 'voice')) || null }))
+      if (wakeWord) {
+        let renewing = false
+        let socketToken = getAccessToken()
+        authTimer.current = setInterval(() => {
+          if (renewing || generation.current !== current || socket.readyState !== WebSocket.OPEN) return
+          renewing = true
+          void apiFetch('/api/dashboard/agent/identity').then(response => readJson(response)).catch(() => {
+            if (generation.current === current) { setError('Chưa làm mới được phiên đăng nhập. Bạn mở lại chế độ gọi nhé.'); close() }
+          }).finally(() => {
+            if (generation.current === current && getAccessToken() !== socketToken) {
+              socketToken = getAccessToken(); send({ type: 'renew_auth', token: socketToken })
+            }
+            renewing = false
+          })
+        }, 60000)
+      }
       connectTimer.current = setTimeout(() => {
         if (generation.current !== current || phaseRef.current !== 'connecting') return
         setError('Kết nối trợ lý mất quá lâu. Bạn mở lại Aura để thử lại nhé.')
@@ -208,11 +238,30 @@ export function useNaturalVoice() {
         try { message = JSON.parse(event.data) } catch { return }
         if (message.type === 'state') {
           const next = message.phase as VoicePhase
-          if (message.turn_id === droppedTurn.current && next !== 'recording' && next !== 'listening') return
+          if (droppedTurn.current && message.turn_id === droppedTurn.current && next !== 'standby' && next !== 'recording' && next !== 'listening') return
           if (next === 'recording') detector.setPlayback(false)
+          if (next === 'standby') {
+            if (!Number.isInteger(message.wake_epoch)) { setError('Phiên nhận Friday không hợp lệ.'); close(); return }
+            wakeAudio.reset(Number(message.wake_epoch)); wakeTail = null; detector.setPlayback(false); detector.reset()
+            listenAfter.current = 0
+            setNotice('Micro đang bật để chờ tên “Friday”.')
+          }
           if (next === 'listening') { detector.reset(); listenAfter.current = performance.now() + 250 }
           if (next === 'listening') detector.setPlayback(false)
           changePhase(next)
+          if (next === 'listening' && wakeTail !== null) {
+            const tail = wakeTail; wakeTail = null; listenAfter.current = 0
+            for (const frame of tail) detector.push(frame)
+          }
+        } else if (message.type === 'wake_ack') {
+          if (phaseRef.current === 'standby' && message.wake_epoch === wakeAudio.epoch && wakeAudio.samples - Number(message.samples) > 16000) {
+            setError('Nhận tên Friday bị trễ. Bạn bật lại chế độ gọi nhé.'); close()
+          }
+        } else if (message.type === 'awakened') {
+          if (message.wake_epoch !== wakeAudio.epoch) return
+          try { wakeTail = wakeAudio.tail(Number(message.end_sample)) }
+          catch (cause) { setError(cause instanceof Error ? cause.message : 'Chưa chuyển được audio.'); close(); return }
+          setError(''); setNotice('Mình đang nghe bạn.'); tone()
         } else if (message.type === 'ready') {
           if (connectTimer.current) clearTimeout(connectTimer.current)
           connectTimer.current = null

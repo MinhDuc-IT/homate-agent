@@ -4,6 +4,7 @@ import { cn } from '@/utils/cn'
 
 const labels: Record<VoicePhase, string> = {
   idle: 'TRỢ LÝ GIỌNG NÓI', connecting: 'ĐANG KẾT NỐI', listening: 'ĐANG NGHE',
+  standby: 'CHỜ “FRIDAY”',
   recording: 'ĐANG NGHE BẠN NÓI', transcribing: 'ĐANG NHẬN DẠNG', thinking: 'ĐANG XỬ LÝ',
   synthesizing: 'ĐANG CHUẨN BỊ TRẢ LỜI', speaking: 'ĐANG TRẢ LỜI',
 }
@@ -33,6 +34,8 @@ export function VoiceDock({ variant = 'footer', className }: { variant?: 'footer
         </div>
       </div>
       {voice.phase === 'speaking' && <button type="button" onClick={voice.stopSpeaking} className="shrink-0 text-xs text-primary">Dừng đọc</button>}
+      {!active && <button type="button" onClick={() => void voice.start(true)}
+        className="shrink-0 text-xs text-primary" aria-label="Bật chờ tên Friday">Bật Friday</button>}
     </div>
   </section>
 }
