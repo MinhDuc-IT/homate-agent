@@ -10,15 +10,18 @@ from pathlib import Path
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from pydantic import BaseModel, Field
 from recognizer import transcribe, get_recognizer, AudioDecodeError
+from kws import router as kws_router, spotter
 
 @asynccontextmanager
 async def lifespan(app):
     await asyncio.to_thread(get_recognizer)
     await asyncio.to_thread(voice)
+    await asyncio.to_thread(spotter)
     yield
 
 
 app = FastAPI(title='HomeMate Local Speech', lifespan=lifespan)
+app.include_router(kws_router)
 MODEL = Path(__file__).parent / 'models' / 'vi_VN-vais1000-medium.onnx'
 lock = threading.Lock()
 
