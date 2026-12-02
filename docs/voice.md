@@ -1,5 +1,25 @@
 # Hội thoại giọng nói
 
+## Gọi trợ lý bằng giọng nói (mốc 7)
+
+Trên Aura ở header, chọn **Bật Friday** và cấp quyền micro một lần. Khi hiện **CHỜ “FRIDAY”**, gọi **“Friday”**, chờ tiếng báo rồi nói lệnh tiếng Việt. Có thể nói liền “Friday, điều hòa phòng khách đang đặt bao nhiêu độ?”. Trong hội thoại đã mở, các câu tiếp nối không cần gọi lại tên. Hết hội thoại hoặc user kết thúc bằng lời nói, hệ thống trở về chờ trên cùng kết nối. Nhấn Aura để tắt và giải phóng micro. Tải lại trang cần bật lại; không tự mở micro.
+
+Đã thay gate STT cũ bằng **KWS streaming chuyên dụng tiếng Anh**. Khi chờ, AudioWorklet vẫn tạo frame 20ms nhưng không chạy VAD/endpoint để tìm tên. Browser gom mỗi 100ms PCM16 mono 16kHz, gửi packet nhị phân `KWS1 + epoch uint32 little-endian + PCM` tới WebSocket AI-service. AI chuyển PCM qua WebSocket nội bộ `/kws` của speech-service (`KWS_URL`). Không chạy STT, TTS hoặc LLM để tìm Friday. KWS dùng cùng thư viện Sherpa nhưng **model riêng**: `sherpa-onnx-kws-zipformer-gigaspeech-3.3M-2024-01-01`, int8, CPU một thread. Model và SentencePiece được cài khi build; keyword FRIDAY được encode bằng BPE của chính model. Xem [model và hướng dẫn chính thức](https://k2-fsa.github.io/sherpa/onnx/kws/pretrained_models/index.html).
+
+Mỗi kết nối có decoder stream riêng, dùng chung model, tối đa 8 stream. Ngưỡng KWS hiện `.35`, keyword score `1.0`, trailing blanks `1`; đây là tham số decoder, không phải confidence STT. Khi phát hiện, server gửi `awakened` kèm mốc sample từ alignment, rồi mở lượt nghe. Browser giữ ring audio tối đa 2 giây và chuyển phần sau keyword sang VAD câu lệnh; không nhận dạng cả keyword bằng STT để tìm tên. Mốc cắt ước lượng từ timestamp token cuối +80ms, nên cần kiểm tra giọng thật khi nói liền. Frame chờ còn đang truyền có epoch/nhãn riêng và bị bỏ sau khi thức, tránh nhầm thành audio lệnh. Sau hội thoại, reset decoder và tăng epoch. Audio quá trễ vượt buffer/backpressure làm dừng phiên, không thực thi phần lệnh bị cắt.
+
+Trong chế độ chờ, micro bật và audio được truyền **liên tục**, kể cả im lặng, tới server local (khoảng 32KB/s/micro, chưa tính overhead). Không lưu audio nền hoặc đưa vào hội thoại. Tab/trình duyệt phải mở và có quyền micro; chưa hỗ trợ khi đóng browser/khóa máy, nhận diện người nói hoặc chống kích hoạt bởi TV. Phát hiện tên không thay thế xác thực: backend vẫn kiểm tra quyền và policy. Khi trở về chờ, quyền xác nhận đã nghe bị xóa; kế hoạch nhạy cảm phải được đọc lại. Client làm mới xác thực mỗi phút; server chỉ nhận token cùng user/home. Lỗi mạng, KWS/model hoặc xác thực dừng chế độ rõ ràng, không tự nối lại/gửi lại lệnh và không âm thầm quay về nhận wake bằng STT.
+
+Kiểm tra không gọi LLM và không điều khiển thiết bị:
+
+```powershell
+.venv/Scripts/python.exe tools/test_kws.py --wav path/to/friday.wav --negative path/to/negative.wav
+```
+
+Mẫu WAV mono PCM16 có thể là bản thu Friday bằng giọng của bạn; script chỉ gọi KWS, không gửi lệnh thiết bị. Test unit/WebSocket ở `test_kws.py`, browser ở `kws.spec.ts`; kiểm tra micro/loa thật vẫn cần thiết trước khi kết luận tỷ lệ kích hoạt nhầm, tiếng vọng và cách phát âm.
+
+## Mở phiên trực tiếp
+
 Nhấn Aura một lần, cho phép micro rồi nói tự nhiên. Hệ thống tự nhận biết khoảng dừng cuối câu để gửi, đọc kết quả và tự nghe câu tiếp theo. Không cần nhấn gửi hay dùng trang voice riêng. Nhấn Aura lần nữa để kết thúc phiên; **Dừng đọc** chỉ dừng audio, không hủy hay hoàn tác thao tác đã thực hiện.
 
 Ví dụ: “Điều hòa đang bao nhiêu độ?” → “Phòng nào bạn nhỉ?” → “Phòng ngủ” → câu trả lời. Agent dùng cùng hội thoại phía server, không diễn giải mỗi đoạn nói thành một yêu cầu độc lập. Chat văn bản và voice giữ ID hội thoại riêng theo tài khoản.
@@ -54,7 +74,7 @@ Quyết định được chuyển sang backend **sau khi lượt hội thoại �
 
 Khi TTS đang phát, micro vẫn hoạt động với echo cancellation/noise suppression của trình duyệt. VAD yêu cầu tiếng nói liên tục ít nhất 240ms và ngưỡng âm lượng cao hơn khi phát loa. Khi phát hiện, client dừng TTS ngay và gửi `utterance.start` kèm `interrupted_turn_id`, giữ phần đầu câu trong pre-roll. Server chỉ nhận ngắt lời cho đúng lượt đang phát, không hủy tác vụ ghi đã dispatch. Audio xác nhận bị ngắt không được đánh dấu đã nghe đủ; sự kiện playback cũ không được xác nhận kế hoạch mới.
 
-Khử vọng phụ thuộc trình duyệt, micro và loa; ngưỡng năng lượng chưa phân biệt chắc chắn tiếng người, TV hay tiếng vọng còn sót. Cần kiểm thử bằng loa/micro thật; có thể dùng tai nghe nếu loa gây ngắt nhầm. Chưa có wake word hay phân biệt nhiều người nói.
+Khử vọng phụ thuộc trình duyệt, micro và loa; ngưỡng năng lượng chưa phân biệt chắc chắn tiếng người, TV hay tiếng vọng còn sót. Cần kiểm thử bằng loa/micro thật; có thể dùng tai nghe nếu loa gây ngắt nhầm. Friday KWS chỉ phát hiện keyword, chưa phân biệt người nói hoặc ngăn TV phát tên gây đánh thức.
 
 Đầu phiên chờ 20 giây; sau câu trả lời thông thường chờ 7 giây. Khi đang hỏi rõ/xác nhận, chờ 20 giây, nhắc một lần rồi chờ thêm 20 giây trước khi tạm nghỉ. Aura hiện lý do kết thúc và giữ nội dung gần nhất. Mất mạng, micro bị ngắt hoặc kết nối mở quá 15 giây sẽ dừng phiên và cho phép mở lại; không tự gửi lại lệnh. Bắt đầu phiên lại dùng ID hội thoại đã lưu, nhưng không thừa kế quyền xác nhận một kế hoạch chưa nghe trong phiên mới.
 
@@ -94,10 +114,11 @@ Với local development, chạy thêm speech service:
 ```powershell
 .\.venv\Scripts\python.exe -m pip install -r apps/speech-service/requirements.txt
 .\.venv\Scripts\python.exe apps/speech-service/download_models.py
+.\.venv\Scripts\python.exe apps/speech-service/download_kws_models.py
 .\.venv\Scripts\python.exe -m uvicorn app:app --app-dir apps/speech-service --host 127.0.0.1 --port 9020
 ```
 
-AI service dùng `STT_URL`, `TTS_URL` trỏ tới port 9020; Docker dùng địa chỉ `http://speech-service:9020`. Xem [getting started](getting-started.md) cho các service còn lại.
+AI service dùng `STT_URL`, `TTS_URL` trỏ tới port 9020 qua HTTP và `KWS_URL=ws://127.0.0.1:9020/kws`. Docker dùng hostname `speech-service` cho cả HTTP và WebSocket KWS. Xem [getting started](getting-started.md) cho các service còn lại.
 
 Các test `test_voice_session.py`, `test_tool_agent.py`, `voice.spec.ts`, `voiceEndpoint.spec.ts` kiểm tra phiên nhiều lượt, xác thực, audio frame, ràng buộc xác nhận và endpointing mà không cần gọi LLM thật. Để thử bằng micro, nhấn Aura và lần lượt nói câu đầy đủ, câu thiếu phòng, trả lời bằng tên phòng, rồi thử một yêu cầu cần xác nhận. Quan sát rằng mỗi lần trả lời không cần nhấn lại nút gửi.
 

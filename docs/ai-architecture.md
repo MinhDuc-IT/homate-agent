@@ -19,7 +19,7 @@ flowchart LR
     A --> S[Speech: Sherpa-ONNX / Piper]
 ```
 
-Các service nội bộ trao đổi qua HTTP. STT và TTS chạy chung `speech-service`, tách process khỏi AI/backend. RAG chạy riêng, dùng schema vector riêng trong cùng PostgreSQL. Frontend gọi API qua nginx/Vite proxy; voice dùng WebSocket hai chiều tới ai-service.
+Các service nội bộ trao đổi qua HTTP cho backend/RAG/STT/TTS. KWS Friday dùng WebSocket streaming từ ai-service tới `/kws` của speech-service. KWS tiếng Anh và STT/TTS tiếng Việt chạy model riêng trong cùng `speech-service`, tách process khỏi AI/backend. RAG chạy riêng, dùng schema vector riêng trong cùng PostgreSQL. Frontend gọi API qua nginx/Vite proxy; voice dùng WebSocket hai chiều tới ai-service.
 
 ## Cấu trúc AI service
 

@@ -37,7 +37,7 @@ Chỉ điền key chưa đủ: `LLM_PROVIDER` phải chọn đúng provider. Mod
 
 ## Docker
 
-STT/TTS tiếng Việt chạy local bằng `speech-service`, được khởi động cùng Compose. Khi phát triển local, chạy thêm service ở port 9020 theo [hướng dẫn giọng nói](voice.md).
+STT/TTS tiếng Việt và model KWS tiếng Anh nhận tên Friday chạy local bằng `speech-service`, được khởi động cùng Compose. Khi phát triển local, tải các model và chạy thêm service ở port 9020 theo [hướng dẫn giọng nói](voice.md).
 
 Compose cũng chạy broker `mqtt` và `device-simulator`, hỗ trợ đủ 37 thiết bị khi `MQTT_SIMULATED_DEVICE_IDS=all`. Chọn adapter `mqtt` cho thiết bị cần thử trong bảng `homate.device_connections`; backend không tự thay đổi adapter lúc khởi động. Có thể mô phỏng công tắc vật lý bằng `docker compose exec device-simulator python control.py light-living power true` hoặc `docker compose exec device-simulator python control.py curtain-living position 40`. Xem [hướng dẫn MQTT](mqtt-simulation.md) để cấu hình DB và thử timeout, phản hồi chậm, mất kết nối.
 

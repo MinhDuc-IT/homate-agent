@@ -1,5 +1,19 @@
 # Đo độ trễ voice
 
+## Mốc 7 ngày 01/12/2026
+
+Đã thay gate VAD → STT → tìm câu gọi bằng **KWS streaming riêng cho Friday**. Browser truyền PCM 100ms liên tục khi chờ; speech-service dùng model GigaSpeech int8, CPU một thread, ngưỡng .35. Không chạy STT/LLM để tìm tên, không cần chờ hết câu. Sau khi đánh thức, buffer 2 giây chuyển phần sau keyword sang luồng STT tiếng Việt; hết hội thoại quay về chờ và reset KWS. Chi tiết và giới hạn tại [voice.md](voice.md#gọi-trợ-lý-bằng-giọng-nói-mốc-7).
+
+Kiểm tra bản KWS: 170 test AI đạt, 19 test provider tùy chọn bỏ qua; 10 test browser KWS/voice/endpoint đạt. Số test AI giảm vì bộ test gate STT cũ đã được thay bằng test transport KWS, không phải đánh dấu bỏ qua các test lỗi. Một lượt browser đầu timeout khi build đồng thời; chạy lại cả bộ đạt 10/10. Build TypeScript/Vite thành công.
+
+Smoke test qua Docker/nginx với giọng tiếng Anh tổng hợp Windows: Friday được phát hiện ở cả Microsoft David và Zira sau khi đã gửi 1,5 giây audio (bao gồm 0,5 giây im lặng đầu), trước khi hết clip; wall time của script lần lượt khoảng 1,67s và 1,88s. Bốn mẫu Monday/ready với hai giọng không kích hoạt. Script gửi PCM theo nhịp 100ms và đợi ack, nên đây không phải đo micro-to-ear hoặc ngưỡng độ trễ sản phẩm. Không gọi STT/LLM hoặc ghi thiết bị trong các smoke test này.
+
+Đã kiểm tra ghép Friday với audio tiếng Việt nói liền: phần audio sau alignment KWS được STT nhận đúng “BẬT ĐÈN PHÒNG KHÁCH”, không chạy agent hoặc ghi thiết bị. Các file audio tổng hợp và probe ở `.work` không đưa vào Git. Test browser cũng kiểm tra trạng thái standby ban đầu có `turn_id: null`, tránh bị bộ lọc lượt đã ngắt bỏ qua.
+
+Đường Edge → AudioWorklet → nginx → AI → KWS thật đã được kiểm tra với micro giả lập phát WAV Friday: chuyển standby sang listening, sau 1,8 giây không phát sinh `utterance.start`, transcript hoặc reply ngoài ý muốn. Đây là kiểm chứng pipeline browser, chưa thay thế micro/loa vật lý.
+
+Một phép thử xử lý model trực tiếp, sau khi nạp model, mất khoảng 0,40 giây wall time cho clip 2,90 giây. Đây không phải %CPU/RAM, benchmark tải dài hạn hoặc nhiều micro. Chưa đo giọng người thật, tiếng vọng/TV hay tỷ lệ false activation trong môi trường sống. Các bảng latency phía dưới vẫn là phép đo trước mốc 7, không cộng thêm độ trễ wake vào số liệu cũ.
+
 ## Kiểm tra chất lượng sau sửa ngày 30/11/2026
 
 Đã bổ sung ngữ nghĩa thuộc tính và thông tin kết nối/thời điểm lưu trạng thái vào snapshot; voice hoàn tất bằng tool có purpose và chỉ đọc xác nhận thực thi từ kế hoạch backend. Chi tiết hợp đồng và giới hạn timestamp tại [voice.md](voice.md#ngữ-nghĩa-trạng-thái-và-xác-nhận-thực-thi).
