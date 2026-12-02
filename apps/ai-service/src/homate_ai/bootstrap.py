@@ -12,6 +12,7 @@ from homate_ai.clients.backend import BackendClient
 from homate_ai.clients.llm import CompatibleChatModel
 from homate_ai.api.routes import router
 from homate_ai.speech.session import router as voice_router
+from homate_ai.speech.wake import KwsClient
 
 
 def create_app(settings=None, model=None, backend=None, recognizer=None, synthesizer=None, retriever=None, workflow=None):
@@ -22,6 +23,7 @@ def create_app(settings=None, model=None, backend=None, recognizer=None, synthes
         base = 'https://api.openai.com/v1/' if settings.llm_provider == 'openai' else 'https://openrouter.ai/api/v1/'
         async with httpx.AsyncClient(base_url=settings.backend_url, timeout=20) as software, httpx.AsyncClient(base_url=base, timeout=40) as provider, httpx.AsyncClient(base_url=settings.rag_url, timeout=120) as rag_client:
             app.state.settings = settings
+            app.state.kws_factory = lambda: KwsClient(settings.kws_url)
             backend_tools = backend or BackendClient(software)
             app.state.agent_backend = backend_tools
             language_model = model or CompatibleChatModel(provider, settings.model, settings.api_key)

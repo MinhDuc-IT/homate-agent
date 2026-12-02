@@ -14,6 +14,7 @@ class Settings(BaseSettings):
     rag_url: str = 'http://127.0.0.1:9030'
     stt_url: str = 'http://127.0.0.1:9020'
     tts_url: str = 'http://127.0.0.1:9020'
+    kws_url: str = 'ws://127.0.0.1:9020/kws'
     backend_url: str = 'http://127.0.0.1:8000'
 
     @property

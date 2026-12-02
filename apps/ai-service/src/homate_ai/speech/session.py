@@ -17,6 +17,7 @@ from homate_ai.agent.models import AgentUnavailable, BackendError
 from homate_ai.speech.chunks import speech_chunks
 from homate_ai.speech.preparation import SpeechPreparation
 from homate_ai.agent.timing import text_preview, streaming
+from homate_ai.speech.wake import WAKE_PHRASE, WAKE_HEADER
 
 router = APIRouter()
 logger = logging.getLogger(__name__)
@@ -53,7 +54,7 @@ def confirmation_text(plan):
 
 
 class VoiceSession:
-    def __init__(self, socket, speech, agent, workflow, backend):
+    def __init__(self, socket, speech, agent, workflow, backend, kws_factory=None):
         self.socket, self.speech, self.agent = socket, speech, agent
         self.workflow, self.backend = workflow, backend
         self.token = ''
@@ -77,6 +78,23 @@ class VoiceSession:
         self.send_lock = asyncio.Lock()
         self.final_sequence = None
         self.preparation = None
+        self.wake_enabled = False
+        self.kws_factory, self.kws = kws_factory, None
+        self.wake_epoch = 0
+        self.wake_samples = 0
+
+    async def standby(self):
+        await self.kws.reset()
+        self.wake_epoch += 1
+        self.wake_samples = 0
+        self.deadline = None
+        self.audio = None
+        self.heard_plan = self.offered_plan = None
+        self.close_after_audio = False
+        self.expect_reply = False
+        self.reminded = False
+        self.phase = 'standby'
+        await self.emit('state', phase='standby', wake_epoch=self.wake_epoch)
 
     async def emit(self, event_type, **data):
         if self.connected:
@@ -174,7 +192,7 @@ class VoiceSession:
         if not self.connected: return
         await self.emit('metric', stage='tts', milliseconds=round((time.perf_counter() - started) * 1000))
 
-    async def process(self, raw):
+    async def process(self, raw, recognized_text=None):
         metrics = {}
         try:
             with io.BytesIO() as output:
@@ -184,7 +202,7 @@ class VoiceSession:
                 audio = output.getvalue()
             await self.state('transcribing')
             started = time.perf_counter()
-            text = await self.speech.transcribe(self.token, audio, 'audio/wav')
+            text = recognized_text if recognized_text is not None else await self.speech.transcribe(self.token, audio, 'audio/wav')
             metrics['stt'] = round((time.perf_counter() - started) * 1000)
             if not text.strip():
                 await self.say('Mình chưa nghe rõ. Bạn nói lại nhé.', True)
@@ -260,12 +278,12 @@ class VoiceSession:
                 logger.info('voice_turn_metrics turn_id=%s timings=%s', self.turn_id, metrics)
                 await self.emit('metric', timings=metrics)
 
-    async def run_turn(self, raw):
+    async def run_turn(self, raw, recognized_text=None):
         self.stop_audio.clear()
         self.preparation = SpeechPreparation(lambda text: self.speech.synthesize(self.token, text)) if self.segmented else None
         preview_token = text_preview.set(self.preparation)
         if self.segmented: self.progress_task = asyncio.create_task(self.progress())
-        try: await asyncio.wait_for(self.process(raw), timeout=150)
+        try: await asyncio.wait_for(self.process(raw, recognized_text), timeout=150)
         except asyncio.TimeoutError:
             await self.say('Mình chưa xác định được kết quả. Bạn kiểm tra trạng thái trước khi thử lại nhé.', True)
         finally:
@@ -282,15 +300,22 @@ class VoiceSession:
                 await self.socket.close(code=4400); return
             self.token = start.get('token', '')
             self.segmented = start.get('audio_mode') == 'segments'
+            self.wake_enabled = start.get('wake_word') is True
             if not isinstance(self.token, str) or not self.token:
                 await self.socket.close(code=4401); return
-            await self.backend.identity(self.token)
+            principal = await self.backend.identity(self.token)
+            if self.wake_enabled:
+                if self.kws_factory is None: raise AgentUnavailable('Chưa cấu hình bộ nhận Friday.')
+                self.kws = self.kws_factory()
+                await self.kws.open()
             if start.get('conversation_id'):
                 self.conversation = str(UUID(start['conversation_id']))
                 await self.fetch_conversation()
-            await self.emit('ready', conversation_id=self.conversation, conversation_version=self.version)
+            await self.emit('ready', conversation_id=self.conversation, conversation_version=self.version,
+                            wake_phrase=WAKE_PHRASE if self.wake_enabled else None)
             self.deadline = time.monotonic() + INITIAL_LISTEN_SECONDS
-            await self.state('listening')
+            if self.wake_enabled: await self.standby()
+            else: await self.state('listening')
             while self.connected:
                 timeout = min(1, max(.01, self.deadline - time.monotonic())) if self.deadline else 1
                 try: message = await asyncio.wait_for(self.socket.receive(), timeout=timeout)
@@ -301,11 +326,30 @@ class VoiceSession:
                         self.deadline = None
                         self.task = asyncio.create_task(self.say('Bạn còn muốn nói tiếp không? Mình vẫn đang nghe.', True))
                         continue
+                    if self.wake_enabled:
+                        await self.standby(); continue
                     await self.emit('closed', reason='idle')
                     await self.socket.close(); break
                 if message['type'] == 'websocket.disconnect': break
                 if message.get('bytes') is not None:
                     chunk = message['bytes']
+                    if self.wake_enabled and chunk.startswith(WAKE_HEADER):
+                        if len(chunk) < 10 or len(chunk) > 3208 or len(chunk) % 2:
+                            await self.socket.close(code=4400); break
+                        epoch = int.from_bytes(chunk[4:8], 'little')
+                        if self.phase != 'standby' or epoch != self.wake_epoch: continue
+                        self.wake_samples += (len(chunk) - 8) // 2
+                        detection = await self.kws.push(chunk[8:])
+                        if detection['detected']:
+                            end = detection.get('end_sample')
+                            if type(end) is not int or not 0 <= end <= self.wake_samples:
+                                raise AgentUnavailable('Mốc audio của bộ nhận Friday không hợp lệ.')
+                            await self.backend.identity(self.token)
+                            await self.emit('awakened', wake_epoch=epoch, end_sample=end)
+                            await self.listen(True)
+                        else:
+                            await self.emit('wake_ack', wake_epoch=epoch, samples=self.wake_samples)
+                        continue
                     if self.audio is None or len(chunk) > 64000 or len(chunk) % 2 or len(self.audio) + len(chunk) > MAX_AUDIO:
                         await self.socket.close(code=4400); break
                     self.audio.extend(chunk)
@@ -314,6 +358,15 @@ class VoiceSession:
                 if not isinstance(event, dict) or len(message.get('text', '')) > 16000:
                     await self.socket.close(code=4400); break
                 kind = event.get('type')
+                if kind == 'renew_auth':
+                    candidate = event.get('token')
+                    if not isinstance(candidate, str) or not candidate or len(candidate) > 8000:
+                        await self.socket.close(code=4401); break
+                    renewed = await self.backend.identity(candidate)
+                    if (renewed.get('id'), renewed.get('home_id')) != (principal.get('id'), principal.get('home_id')):
+                        await self.socket.close(code=4403); break
+                    self.token = candidate
+                    continue
                 if kind == 'close':
                     await self.emit('closed', reason='user'); await self.socket.close(); break
                 if kind == 'utterance.start':
@@ -332,7 +385,9 @@ class VoiceSession:
                         self.close_after_audio = False
                     self.reminded = False
                     self.seen_turns.add(identifier)
-                    if len(self.seen_turns) > 100:
+                    if len(self.seen_turns) > 100 and self.wake_enabled:
+                        self.seen_turns = {identifier}
+                    elif len(self.seen_turns) > 100:
                         await self.socket.close(code=4400); break
                     self.turn_id, self.audio, self.deadline = identifier, bytearray(), time.monotonic() + 65
                     await self.state('recording')
@@ -357,6 +412,8 @@ class VoiceSession:
                     if kind == 'playback.done' and self.offered_plan: self.heard_plan = self.offered_plan
                     self.offered_plan = None
                     if self.close_after_audio and kind == 'playback.done':
+                        if self.wake_enabled:
+                            await self.standby(); continue
                         await self.emit('closed', reason='completed'); await self.socket.close(); break
                     await self.listen(self.expect_reply)
         except (WebSocketDisconnect, RuntimeError):
@@ -374,6 +431,7 @@ class VoiceSession:
             self.connected = False
             self.stop_audio.set()
             await self.stop_progress()
+            if self.kws: await self.kws.close()
             # Disconnect only closes transport. A dispatched command must finish
             # and settle its backend lease/receipt; it is never undone or replayed.
             if self.task and not self.task.done():
@@ -384,4 +442,4 @@ class VoiceSession:
 @router.websocket('/api/ai/voice/session')
 async def voice_session(socket: WebSocket):
     app = socket.app.state
-    await VoiceSession(socket, app.speech, app.agent, app.workflow, app.agent_backend).run()
+    await VoiceSession(socket, app.speech, app.agent, app.workflow, app.agent_backend, getattr(app, 'kws_factory', None)).run()

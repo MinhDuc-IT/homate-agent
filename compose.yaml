@@ -68,6 +68,7 @@ services:
       RAG_URL: http://rag-service:9030
       STT_URL: http://speech-service:9020
       TTS_URL: http://speech-service:9020
+      KWS_URL: ws://speech-service:9020/kws
       LLM_PROVIDER: ${LLM_PROVIDER:-openai}
       OPENAI_API_KEY: ${OPENAI_API_KEY:-}
       OPENAI_MODEL_NAME: ${OPENAI_MODEL_NAME:-gpt-4o-mini}
