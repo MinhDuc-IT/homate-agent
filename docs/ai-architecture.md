@@ -49,6 +49,14 @@ Graph chat: `load_dialogue → interpret → gather_data → plan_scope → grou
 
 Catalog gồm tra cứu snapshot/điện năng/kịch bản/lịch/lịch sử chạy, điều khiển thiết bị, quản lý kịch bản và lịch, chạy kịch bản và `search_knowledge`. Schema tools là hợp đồng; capability registry bổ sung quyền, tác động và dữ liệu cần đọc.
 
+Mỗi lượt text/voice chưa được cache đều đọc snapshot theo quyền user. Server đưa kết quả đọc thật vào cặp lời gọi/kết quả `get_home_snapshot` trong transcript trước khi model suy luận. Cặp này được server chủ động tạo để cấp dữ liệu, không phải bằng chứng user đã chọn một thiết bị. Snapshot cũ trong transcript được đánh dấu lịch sử; lời user và câu trả lời trước vẫn được giữ để hiểu câu ngắn/hỏi tiếp. Dữ liệu mới không tự chọn đối tượng thay người dùng.
+
+`agent/device_contract.py` sinh `supported_actions` từ controls từng thiết bị: action, tham số bắt buộc, khoảng giá trị/enum và việc có cho phép tham số phụ. Đây là mô tả hợp đồng API, không phải bảng ánh xạ câu tiếng Việt hay tên thiết bị. `agent/tool_prompt.py` chứa hướng dẫn quyết định; validator/backend vẫn là nơi kiểm tra quyền, controls, trạng thái và điều kiện thực thi. Lỗi kế hoạch trả lại cả bước bị từ chối để model sửa cách biểu diễn, giữ nguyên ý định. ID lọc tài liệu phải thuộc snapshot trước khi gọi RAG.
+
+Các thay đổi này không bảo đảm model luôn hiểu đúng ý định. Tự chọn đối tượng, từ chối nhầm hoặc thay giá trị vẫn cần được đo trên benchmark; không coi prompt là hàng rào kiểm chứng ngữ nghĩa tuyệt đối.
+
+Một lời gọi `propose_plan` duy nhất đã qua kiểm tra sẽ kết thúc vòng model ở cả text và voice, chuyển sang commit/backend. Không gọi LLM thêm để viết lời xác nhận trước commit: vòng đó vừa tăng độ trễ vừa có thể sửa/hủy kế hoạch hợp lệ ngoài ý user. Kế hoạch lỗi vẫn trả kết quả cho model để sửa hoặc hỏi rõ; thông báo thực thi/xác nhận cuối thuộc backend.
+
 Interpreter không tự gọi API ghi. Kết quả phải qua grounding/validation. Backend chuẩn bị kế hoạch, người dùng xác nhận đúng phiên bản, backend kiểm tra lại và thực thi lần lượt. Receipt lưu kết quả từng bước. Lỗi giữa chuỗi dừng phần còn lại; retry request/decision không chạy lại các bước đã nhận xử lý.
 
 `/analyze` dùng pipeline chỉ đọc, không tạo kế hoạch. `/chat` có memory hội thoại PostgreSQL, clarification, correction và cancellation. Memory này chưa lưu sở thích dài hạn.

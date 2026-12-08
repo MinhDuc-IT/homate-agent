@@ -1,4 +1,5 @@
 import asyncio
+import json
 from uuid import uuid4
 import pytest
 from homate_ai.agent.tool_agent import ToolConversationAgent, AGENT_TOOLS
@@ -99,6 +100,43 @@ def test_voice_reads_a_new_snapshot_for_each_followup_without_an_extra_model_rou
     asyncio.run(run())
 
 
+def test_text_refreshes_state_without_model_calling_a_read_tool():
+    class ChangingBackend(Backend):
+        def __init__(self): super().__init__(); self.reads=0
+        async def call(self,*args):
+            result=await super().call(*args)
+            if args[2]=='get_home_snapshot':
+                self.reads+=1
+                result['generation']=self.reads
+            return result
+    async def run():
+        backend,workflow=ChangingBackend(),Workflow()
+        model=Model([ModelReply('Lượt đầu.'),ModelReply('Lượt tiếp.')])
+        agent=ToolConversationAgent(model,backend,workflow)
+        first=await agent.chat('valid',str(uuid4()),'Đọc trạng thái',[])
+        await agent.chat('valid',str(uuid4()),'Kiểm tra lại',[],first['conversation_id'],first['conversation_version'])
+        assert backend.reads==2
+        current=model.messages[1][-1]['content']
+        assert '"generation": 2' in current
+        assert 'supported_actions' in current
+        assert not any(m.get('role')=='tool' and '"generation": 1' in m.get('content','') for m in model.messages[1])
+    asyncio.run(run())
+
+
+def test_unknown_knowledge_device_id_is_corrected_before_search():
+    class Retriever:
+        def __init__(self): self.ids=[]
+        async def retrieve(self,token,query,device_id=None):
+            self.ids.append(device_id)
+            return []
+    retriever=Retriever()
+    model=Model([call('search_knowledge',query='manual',device_id='invented-id'),
+                 call('search_knowledge',query='manual',device_id='fan-bed'),ModelReply('Chưa có nguồn.')])
+    chat(ToolConversationAgent(model,Backend(),Workflow(),retriever),'Tìm hướng dẫn cho quạt phòng ngủ')
+    assert retriever.ids==['fan-bed']
+    assert 'Unknown device_id' in model.messages[1][-1]['content']
+
+
 def test_voice_commits_a_validated_proposal_without_a_redundant_model_round():
     async def run():
         model, workflow = Model([plan()]), Workflow()
@@ -128,7 +166,7 @@ def test_unheard_plan_cannot_be_confirmed_and_text_chat_has_no_voice_tool():
     assert 'decision' not in result['_voice']
     model = Model([call('decide_pending_plan', approved=True), ModelReply('Bạn xác nhận trên thẻ thao tác nhé.')])
     result = chat(ToolConversationAgent(model, Backend(), Workflow()), 'đồng ý')
-    assert result['trace'][0]['status'] == 'error' and '_voice' not in result
+    assert {'tool':'decide_pending_plan','status':'error'} in result['trace'] and '_voice' not in result
 
 
 def test_attempting_to_revise_a_plan_invalidates_an_earlier_decision_in_same_utterance():
@@ -143,7 +181,7 @@ def test_tool_loop_observes_results_then_answers_without_interpretation_labels()
     model = Model([call('get_home_snapshot'), ModelReply('Đang đặt 26°C.')])
     workflow = Workflow()
     result = chat(ToolConversationAgent(model, Backend(), workflow), 'Điều hòa đang bao nhiêu độ?')
-    assert result['trace'] == [{'tool': 'get_home_snapshot', 'status': 'success'}]
+    assert result['trace'] == [{'tool': 'get_home_snapshot', 'status': 'success'}] * 2
     assert any(m['role'] == 'tool' and 'temperature' in m['content'] for m in model.messages[1])
     assert 'submit_interpretation' not in str(model.messages)
     assert not result['pending_actions']
@@ -173,7 +211,8 @@ def test_fragment_and_read_followup_use_saved_tool_transcript_after_reload():
     messages = model.messages[0]
     assert any(m['role'] == 'tool' for m in messages)
     assert any(m.get('content') == 'Bạn muốn xem phòng nào?' for m in messages)
-    assert messages[-1]['content'] == 'phòng ngủ'
+    assert [m['content'] for m in messages if m['role']=='user'][-1] == 'phòng ngủ'
+    assert messages[-1]['role']=='tool'
     assert second['reply'] == 'Phòng ngủ đang đặt 26°C.'
 
 
@@ -191,9 +230,9 @@ def test_invalid_tool_arguments_return_to_model_for_correction():
     model = Model([call('get_home_snapshot', home_id='foreign'), call('get_home_snapshot'), ModelReply('26°C.')])
     backend = Backend()
     result = chat(ToolConversationAgent(model, backend, Workflow()), 'Đọc thiết bị')
-    assert result['trace'][0]['status'] == 'error'
+    assert {'tool':'get_home_snapshot','status':'error'} in result['trace']
     assert 'invalid_arguments' in model.messages[1][-1]['content']
-    assert backend.calls == [('get_home_snapshot', {})]
+    assert backend.calls == [('get_home_snapshot', {})] * 2
 
 
 @pytest.mark.parametrize('device,temperature', [('foreign-device', 24), ('ac-bed', 99)])
@@ -209,13 +248,19 @@ def test_invalid_plan_never_reaches_preparation(device, temperature):
 def test_plan_batch_is_atomic_when_later_step_is_invalid():
     good, bad = plan().calls[0].arguments['steps'][0], plan(99).calls[0].arguments['steps'][0]
     workflow = Workflow()
-    result = chat(ToolConversationAgent(Model([call('propose_plan', steps=[good, bad]), ModelReply('Giá trị chưa hợp lệ.')]), Backend(), workflow), 'Hai thao tác')
+    model = Model([call('propose_plan', steps=[good, bad]), ModelReply('Giá trị chưa hợp lệ.')])
+    result = chat(ToolConversationAgent(model, Backend(), workflow), 'Hai thao tác')
     assert not result['pending_actions'] and not workflow.commits[-1]['steps']
+    failure = json.loads(model.messages[1][-1]['content'])
+    assert failure['executed'] is False
+    assert failure['execution_state'] == 'not_started'
+    assert failure['accepted_steps'] == []
+    assert failure['next'] == 'correct_full_plan_or_clarify_scope'
 
 
 def test_side_question_keeps_pending_plan_then_cancel_invalidates_it():
     workflow = Workflow()
-    model = Model([plan(), ModelReply('Chờ xác nhận'), call('get_home_snapshot'), ModelReply('Đang đặt 26°C.'),
+    model = Model([plan(), call('get_home_snapshot'), ModelReply('Đang đặt 26°C.'),
                    call('cancel_pending_request'), ModelReply('Đã hủy')])
     agent = ToolConversationAgent(model, Backend(), workflow)
     first = chat(agent, 'Đặt 24 độ')
@@ -230,7 +275,7 @@ def test_model_cannot_bypass_plan_by_calling_backend_write_tool():
     workflow = Workflow()
     result = chat(ToolConversationAgent(Model([call('control_device', device_id='ac-bed', action='turn_on', parameters={}),
                                             ModelReply('Cần đề xuất kế hoạch.')]), Backend(), workflow), 'Bật điều hòa')
-    assert result['trace'][0]['status'] == 'error' and not result['pending_actions']
+    assert {'tool':'control_device','status':'error'} in result['trace'] and not result['pending_actions']
     assert 'control_device' not in {t['function']['name'] for t in AGENT_TOOLS}
 
 
@@ -262,15 +307,23 @@ def test_http_chat_uses_native_tool_graph():
         r = client.post('/api/ai/chat', headers={'Authorization': 'Bearer valid'},
                         json={'request_id': str(uuid4()), 'text': 'Xem nhiệt độ'})
         assert r.status_code == 200
-        assert r.json()['trace'] == [{'tool': 'get_home_snapshot', 'status': 'success'}]
+        assert r.json()['trace'] == [{'tool': 'get_home_snapshot', 'status': 'success'}] * 2
         assert 'analysis' not in r.json()
 
 
 def test_invalid_revision_cannot_commit_previous_staged_plan():
     workflow = Workflow()
-    model = Model([plan(), call('propose_plan', steps=[]), ModelReply('Cần làm rõ yêu cầu.')])
+    model = Model([ModelReply('', [*plan().calls, *call('propose_plan', steps=[]).calls]), ModelReply('Cần làm rõ yêu cầu.')])
     result = chat(ToolConversationAgent(model, Backend(), workflow), 'Điều chỉnh')
     assert not result['pending_actions'] and not workflow.commits[-1]['steps']
+
+
+def test_valid_text_plan_finishes_without_another_model_decision():
+    model=Model([plan(),call('cancel_pending_request')])
+    workflow=Workflow()
+    result=chat(ToolConversationAgent(model,Backend(),workflow),'Đặt 24 độ')
+    assert len(model.messages)==1
+    assert result['pending_actions'] and workflow.commits[-1]['steps']
 
 
 def test_replayed_request_does_not_call_model_or_duplicate_plan():
