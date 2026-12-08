@@ -1,0 +1,9 @@
+{
+  "version": "ordered-chains-v1",
+  "cases": [
+    {"id":"chain-01","category":"ordered_chain","split":"dev","label":"Hai đèn khác phòng", "turns":[{"text":"Bật đèn bếp rồi tắt đèn phòng ngủ", "expect":{"steps":[{"tool":"control_device","arguments":{"device_id":"light-kitchen","action":"turn_on","parameters":{}}},{"tool":"control_device","arguments":{"device_id":"light-bed","action":"turn_off","parameters":{}}}]}}]},
+    {"id":"chain-02","category":"ordered_chain","split":"dev","label":"Rèm và loa", "turns":[{"text":"Đóng rèm phòng khách rồi đặt âm lượng loa phòng khách 20", "expect":{"steps":[{"tool":"control_device","arguments":{"device_id":"curtain-living","action":"close","parameters":{}}},{"tool":"control_device","arguments":{"device_id":"speaker-living","action":"set_volume","parameters":{"volume":20}}}]}}]},
+    {"id":"chain-03","category":"ordered_chain","split":"dev","label":"Hai điều hòa", "turns":[{"text":"Đặt điều hòa phòng ngủ 24 độ rồi đặt điều hòa phòng khách 27 độ", "expect":{"steps":[{"tool":"control_device","arguments":{"device_id":"ac-bed","action":"set_temperature","parameters":{"temperature":24}}},{"tool":"control_device","arguments":{"device_id":"ac-living","action":"set_temperature","parameters":{"temperature":27}}}]}}]},
+    {"id":"chain-04","category":"ordered_chain","split":"dev","label":"Camera và quạt", "turns":[{"text":"Dừng ghi hình camera phòng ngủ rồi đặt quạt phòng ngủ mức 3", "expect":{"steps":[{"tool":"control_device","arguments":{"device_id":"cam-bed","action":"stop_recording","parameters":{}}},{"tool":"control_device","arguments":{"device_id":"fan-bed","action":"set_speed","parameters":{"speed":3}}}]}}]}
+  ]
+}

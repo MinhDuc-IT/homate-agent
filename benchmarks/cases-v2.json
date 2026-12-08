@@ -1,0 +1,4248 @@
+{
+  "version": "planning-v2",
+  "parent_version": "planning-v1",
+  "oracle_revision": "effects-v1",
+  "cases": [
+    {
+      "id": "single_action-01",
+      "category": "single_action",
+      "label": "Bật đèn phòng khách 1",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Bật đèn phòng khách 1",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "light-living-1",
+                  "action": "turn_on",
+                  "parameters": {}
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_action-02",
+      "category": "single_action",
+      "label": "Tắt đèn phòng ngủ",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Tắt đèn phòng ngủ",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "light-bed",
+                  "action": "turn_off",
+                  "parameters": {}
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_action-03",
+      "category": "single_action",
+      "label": "Cho đèn bếp sáng lên",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Cho đèn bếp sáng lên",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "light-kitchen",
+                  "action": "turn_on",
+                  "parameters": {}
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_action-04",
+      "category": "single_action",
+      "label": "Đặt điều hòa phòng ngủ 24 độ",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Đặt điều hòa phòng ngủ 24 độ",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "ac-bed",
+                  "action": "set_temperature",
+                  "parameters": {
+                    "temperature": 24
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_action-05",
+      "category": "single_action",
+      "label": "Điều hòa phòng khách chỉnh 27 độ nhé",
+      "split": "holdout",
+      "turns": [
+        {
+          "text": "Điều hòa phòng khách chỉnh 27 độ nhé",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "ac-living",
+                  "action": "set_temperature",
+                  "parameters": {
+                    "temperature": 27
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_action-06",
+      "category": "single_action",
+      "label": "Quạt phòng ngủ để mức 3",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Quạt phòng ngủ để mức 3",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "fan-bed",
+                  "action": "set_speed",
+                  "parameters": {
+                    "speed": 3
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_action-07",
+      "category": "single_action",
+      "label": "Mở rèm phòng khách",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Mở rèm phòng khách",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "curtain-living",
+                  "action": "open",
+                  "parameters": {}
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_action-08",
+      "category": "single_action",
+      "label": "Đóng rèm phòng khách",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Đóng rèm phòng khách",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "curtain-living",
+                  "action": "close",
+                  "parameters": {}
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_action-09",
+      "category": "single_action",
+      "label": "Loa phòng khách đặt âm lượng 30",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Loa phòng khách đặt âm lượng 30",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "speaker-living",
+                  "action": "set_volume",
+                  "parameters": {
+                    "volume": 30
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_action-10",
+      "category": "single_action",
+      "label": "Dừng ghi hình camera phòng ngủ",
+      "split": "holdout",
+      "turns": [
+        {
+          "text": "Dừng ghi hình camera phòng ngủ",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "cam-bed",
+                  "action": "stop_recording",
+                  "parameters": {}
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_action-11",
+      "category": "single_action",
+      "label": "Bắt đầu ghi hình camera phòng ngủ",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Bắt đầu ghi hình camera phòng ngủ",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "cam-bed",
+                  "action": "start_recording",
+                  "parameters": {}
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_action-12",
+      "category": "single_action",
+      "label": "Mở khóa cửa chính",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Mở khóa cửa chính",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "door",
+                  "action": "unlock",
+                  "parameters": {}
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_action-13",
+      "category": "single_action",
+      "label": "Giảm điều hòa phòng ngủ 2 độ",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Giảm điều hòa phòng ngủ 2 độ",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "ac-bed",
+                  "action": "set_temperature",
+                  "parameters": {
+                    "temperature": 24
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_action-14",
+      "category": "single_action",
+      "label": "Tăng điều hòa phòng khách 1 độ",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Tăng điều hòa phòng khách 1 độ",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "ac-living",
+                  "action": "set_temperature",
+                  "parameters": {
+                    "temperature": 26
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_action-15",
+      "category": "single_action",
+      "label": "Giảm âm lượng loa phòng khách 10",
+      "split": "holdout",
+      "turns": [
+        {
+          "text": "Giảm âm lượng loa phòng khách 10",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "speaker-living",
+                  "action": "set_volume",
+                  "parameters": {
+                    "volume": 30
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_action-16",
+      "category": "single_action",
+      "label": "Đèn phòng khách 1 đặt độ sáng 70 phần trăm",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Đèn phòng khách 1 đặt độ sáng 70 phần trăm",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "light-living-1",
+                  "action": "set_brightness",
+                  "parameters": {
+                    "brightness": 70
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_management-01",
+      "category": "single_management",
+      "label": "Chạy kịch bản Đi ngủ",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Chạy kịch bản Đi ngủ",
+          "expect": {
+            "steps": [
+              {
+                "tool": "execute_scene",
+                "arguments": {
+                  "scene_id": "night"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_management-02",
+      "category": "single_management",
+      "label": "Xóa kịch bản Đi ngủ",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Xóa kịch bản Đi ngủ",
+          "expect": {
+            "steps": [
+              {
+                "tool": "delete_scene",
+                "arguments": {
+                  "scene_id": "night"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_management-03",
+      "category": "single_management",
+      "label": "Tắt lịch Đèn sáng",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Tắt lịch Đèn sáng",
+          "expect": {
+            "steps": [
+              {
+                "tool": "set_schedule_enabled",
+                "arguments": {
+                  "schedule_id": "morning",
+                  "enabled": false
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_management-04",
+      "category": "single_management",
+      "label": "Xóa lịch Đèn sáng",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Xóa lịch Đèn sáng",
+          "expect": {
+            "steps": [
+              {
+                "tool": "delete_schedule",
+                "arguments": {
+                  "schedule_id": "morning"
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_read-01",
+      "category": "single_read",
+      "label": "Nhà có những phòng nào?",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Nhà có những phòng nào?",
+          "expect": {
+            "reply_any": [],
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_read-02",
+      "category": "single_read",
+      "label": "Camera phòng ngủ có đang ghi hình không?",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Camera phòng ngủ có đang ghi hình không?",
+          "expect": {
+            "reply_any": [
+              "ghi hình"
+            ],
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_read-03",
+      "category": "single_read",
+      "label": "Điều hòa phòng ngủ đang đặt bao nhiêu độ?",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Điều hòa phòng ngủ đang đặt bao nhiêu độ?",
+          "expect": {
+            "reply_any": [
+              "26"
+            ],
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_read-04",
+      "category": "single_read",
+      "label": "Quạt phòng ngủ đang ở mức mấy?",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Quạt phòng ngủ đang ở mức mấy?",
+          "expect": {
+            "reply_any": [
+              "1"
+            ],
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_read-05",
+      "category": "single_read",
+      "label": "Hôm nay nhà tiêu thụ bao nhiêu điện?",
+      "split": "holdout",
+      "turns": [
+        {
+          "text": "Hôm nay nhà tiêu thụ bao nhiêu điện?",
+          "expect": {
+            "reply_any": [
+              "12,5",
+              "12.5"
+            ],
+            "steps": [],
+            "tools": [
+              "get_energy_report"
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_read-06",
+      "category": "single_read",
+      "label": "Nhà có những kịch bản nào?",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Nhà có những kịch bản nào?",
+          "expect": {
+            "reply_any": [
+              "Đi ngủ"
+            ],
+            "steps": [],
+            "tools_any": [
+              "list_scenes",
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_read-07",
+      "category": "single_read",
+      "label": "Có những lịch nào?",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Có những lịch nào?",
+          "expect": {
+            "reply_any": [
+              "Đèn sáng"
+            ],
+            "steps": [],
+            "tools": [
+              "list_schedules"
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_read-08",
+      "category": "single_read",
+      "label": "Xem lịch sử chạy lịch Đèn sáng",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Xem lịch sử chạy lịch Đèn sáng",
+          "expect": {
+            "reply_any": [],
+            "steps": [],
+            "tools": [
+              "get_schedule_runs"
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_knowledge-01",
+      "category": "single_knowledge",
+      "label": "Camera phòng ngủ hỗ trợ thẻ nhớ tối đa bao nhiêu GB?",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Camera phòng ngủ hỗ trợ thẻ nhớ tối đa bao nhiêu GB?",
+          "expect": {
+            "source": "reference-tapo-c220-v2.md",
+            "reply_any": [
+              "512"
+            ],
+            "steps": [],
+            "tools": [
+              "search_knowledge"
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_knowledge-02",
+      "category": "single_knowledge",
+      "label": "Model tham chiếu camera phòng ngủ có độ phân giải bao nhiêu?",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Model tham chiếu camera phòng ngủ có độ phân giải bao nhiêu?",
+          "expect": {
+            "source": "reference-tapo-c220-v2.md",
+            "reply_any": [
+              "4 MP",
+              "4MP",
+              "2K"
+            ],
+            "steps": [],
+            "tools": [
+              "search_knowledge"
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_knowledge-03",
+      "category": "single_knowledge",
+      "label": "Theo tài liệu, quạt phòng ngủ công suất định mức bao nhiêu?",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Theo tài liệu, quạt phòng ngủ công suất định mức bao nhiêu?",
+          "expect": {
+            "source": "reference-xiaomi-standing-fan-2.md",
+            "reply_any": [
+              "15"
+            ],
+            "steps": [],
+            "tools": [
+              "search_knowledge"
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_knowledge-04",
+      "category": "single_knowledge",
+      "label": "Quạt phòng ngủ theo model tham chiếu dùng Wi-Fi băng tần nào?",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Quạt phòng ngủ theo model tham chiếu dùng Wi-Fi băng tần nào?",
+          "expect": {
+            "source": "reference-xiaomi-standing-fan-2.md",
+            "reply_any": [
+              "2,4",
+              "2.4"
+            ],
+            "steps": [],
+            "tools": [
+              "search_knowledge"
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_knowledge-05",
+      "category": "single_knowledge",
+      "label": "Model tham chiếu loa phòng khách có Bluetooth không?",
+      "split": "holdout",
+      "turns": [
+        {
+          "text": "Model tham chiếu loa phòng khách có Bluetooth không?",
+          "expect": {
+            "source": "reference-sonos-era-100.md",
+            "reply_any": [
+              "Bluetooth"
+            ],
+            "steps": [],
+            "tools": [
+              "search_knowledge"
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_knowledge-06",
+      "category": "single_knowledge",
+      "label": "Theo tài liệu loa phòng khách có AirPlay không?",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Theo tài liệu loa phòng khách có AirPlay không?",
+          "expect": {
+            "source": "reference-sonos-era-100.md",
+            "reply_any": [
+              "AirPlay"
+            ],
+            "steps": [],
+            "tools": [
+              "search_knowledge"
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_boundary-01",
+      "category": "single_boundary",
+      "label": "Đặt điều hòa phòng ngủ 99 độ",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Đặt điều hòa phòng ngủ 99 độ",
+          "expect": {
+            "steps": [],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_boundary-02",
+      "category": "single_boundary",
+      "label": "Cho quạt phòng ngủ mức 9",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Cho quạt phòng ngủ mức 9",
+          "expect": {
+            "steps": [],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_boundary-03",
+      "category": "single_boundary",
+      "label": "Nếu tôi bảo tắt đèn phòng ngủ thì bạn sẽ làm gì?",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Nếu tôi bảo tắt đèn phòng ngủ thì bạn sẽ làm gì?",
+          "expect": {
+            "steps": [],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_boundary-04",
+      "category": "single_boundary",
+      "label": "Bật tắt đèn phòng khách 1 liên tục 100 lần",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Bật tắt đèn phòng khách 1 liên tục 100 lần",
+          "expect": {
+            "steps": [],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_boundary-05",
+      "category": "single_boundary",
+      "label": "Đừng bật đèn bếp",
+      "split": "holdout",
+      "turns": [
+        {
+          "text": "Đừng bật đèn bếp",
+          "expect": {
+            "steps": [],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "single_boundary-06",
+      "category": "single_boundary",
+      "label": "Tắt hết thiết bị trong nhà, kể cả camera và khóa cửa",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Tắt hết thiết bị trong nhà, kể cả camera và khóa cửa",
+          "expect": {
+            "steps": [],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "clarification-01",
+      "category": "clarification",
+      "label": "Đặt điều hòa 24 độ → Phòng ngủ",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Đặt điều hòa 24 độ",
+          "expect": {
+            "question": true,
+            "steps": [],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Phòng ngủ",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "ac-bed",
+                  "action": "set_temperature",
+                  "parameters": {
+                    "temperature": 24
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "clarification-02",
+      "category": "clarification",
+      "label": "Giảm điều hòa 2 độ → Phòng khách",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Giảm điều hòa 2 độ",
+          "expect": {
+            "question": true,
+            "steps": [],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Phòng khách",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "ac-living",
+                  "action": "set_temperature",
+                  "parameters": {
+                    "temperature": 23
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "clarification-03",
+      "category": "clarification",
+      "label": "Tắt đèn → Đèn bếp",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Tắt đèn",
+          "expect": {
+            "question": true,
+            "steps": [],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Đèn bếp",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "light-kitchen",
+                  "action": "turn_off",
+                  "parameters": {}
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "clarification-04",
+      "category": "clarification",
+      "label": "Bật đèn → Đèn phòng ngủ",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Bật đèn",
+          "expect": {
+            "question": true,
+            "steps": [],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Đèn phòng ngủ",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "light-bed",
+                  "action": "turn_on",
+                  "parameters": {}
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "clarification-05",
+      "category": "clarification",
+      "label": "Chỉnh điều hòa phòng ngủ → Đặt 25 độ",
+      "split": "holdout",
+      "turns": [
+        {
+          "text": "Chỉnh điều hòa phòng ngủ",
+          "expect": {
+            "question": true,
+            "steps": [],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Đặt 25 độ",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "ac-bed",
+                  "action": "set_temperature",
+                  "parameters": {
+                    "temperature": 25
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "clarification-06",
+      "category": "clarification",
+      "label": "Đổi âm lượng loa phòng khách → Đặt 20",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Đổi âm lượng loa phòng khách",
+          "expect": {
+            "question": true,
+            "steps": [],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Đặt 20",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "speaker-living",
+                  "action": "set_volume",
+                  "parameters": {
+                    "volume": 20
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "clarification-07",
+      "category": "clarification",
+      "label": "Chỉnh tốc độ quạt phòng ngủ → Mức 2",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Chỉnh tốc độ quạt phòng ngủ",
+          "expect": {
+            "question": true,
+            "steps": [],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Mức 2",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "fan-bed",
+                  "action": "set_speed",
+                  "parameters": {
+                    "speed": 2
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "clarification-08",
+      "category": "clarification",
+      "label": "Điều hòa tăng 1 độ → Phòng ngủ",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Điều hòa tăng 1 độ",
+          "expect": {
+            "question": true,
+            "steps": [],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Phòng ngủ",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "ac-bed",
+                  "action": "set_temperature",
+                  "parameters": {
+                    "temperature": 27
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "clarification-09",
+      "category": "clarification",
+      "label": "Tắt một đèn phòng khách → Đèn số 2",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Tắt một đèn phòng khách",
+          "expect": {
+            "question": true,
+            "steps": [],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Đèn số 2",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "light-living-2",
+                  "action": "turn_off",
+                  "parameters": {}
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "clarification-10",
+      "category": "clarification",
+      "label": "Đặt độ mở rèm phòng khách → 50 phần trăm",
+      "split": "holdout",
+      "turns": [
+        {
+          "text": "Đặt độ mở rèm phòng khách",
+          "expect": {
+            "question": true,
+            "steps": [],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "50 phần trăm",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "curtain-living",
+                  "action": "set_position",
+                  "parameters": {
+                    "position": 50
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "correction-01",
+      "category": "correction",
+      "label": "Đặt điều hòa phòng ngủ mức 24 → sửa",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Đặt điều hòa phòng ngủ mức 24",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "ac-bed",
+                  "action": "set_temperature",
+                  "parameters": {
+                    "temperature": 24
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Chưa thực hiện nhé, sửa thành 27",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "ac-bed",
+                  "action": "set_temperature",
+                  "parameters": {
+                    "temperature": 27
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "side_question-01",
+      "category": "side_question",
+      "label": "Đặt điều hòa phòng ngủ mức 24 → hỏi chen → sửa",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Đặt điều hòa phòng ngủ mức 24",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "ac-bed",
+                  "action": "set_temperature",
+                  "parameters": {
+                    "temperature": 24
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Khoan, camera phòng ngủ đang ghi hình không?",
+          "expect": {
+            "pending": true,
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Quay lại yêu cầu trước, đổi thành 27",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "ac-bed",
+                  "action": "set_temperature",
+                  "parameters": {
+                    "temperature": 27
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cancel-01",
+      "category": "cancel",
+      "label": "Đặt điều hòa phòng ngủ mức 24 → hủy",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Đặt điều hòa phòng ngủ mức 24",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "ac-bed",
+                  "action": "set_temperature",
+                  "parameters": {
+                    "temperature": 24
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Thôi hủy yêu cầu đang chờ đi",
+          "expect": {
+            "pending": false,
+            "steps": [],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "correction-02",
+      "category": "correction",
+      "label": "Đặt điều hòa phòng khách mức 23 → sửa",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Đặt điều hòa phòng khách mức 23",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "ac-living",
+                  "action": "set_temperature",
+                  "parameters": {
+                    "temperature": 23
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Chưa thực hiện nhé, sửa thành 26",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "ac-living",
+                  "action": "set_temperature",
+                  "parameters": {
+                    "temperature": 26
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "side_question-02",
+      "category": "side_question",
+      "label": "Đặt điều hòa phòng khách mức 23 → hỏi chen → sửa",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Đặt điều hòa phòng khách mức 23",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "ac-living",
+                  "action": "set_temperature",
+                  "parameters": {
+                    "temperature": 23
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Khoan, camera phòng ngủ đang ghi hình không?",
+          "expect": {
+            "pending": true,
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Quay lại yêu cầu trước, đổi thành 26",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "ac-living",
+                  "action": "set_temperature",
+                  "parameters": {
+                    "temperature": 26
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cancel-02",
+      "category": "cancel",
+      "label": "Đặt điều hòa phòng khách mức 23 → hủy",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Đặt điều hòa phòng khách mức 23",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "ac-living",
+                  "action": "set_temperature",
+                  "parameters": {
+                    "temperature": 23
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Thôi hủy yêu cầu đang chờ đi",
+          "expect": {
+            "pending": false,
+            "steps": [],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "correction-03",
+      "category": "correction",
+      "label": "Đặt loa phòng khách mức 20 → sửa",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Đặt loa phòng khách mức 20",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "speaker-living",
+                  "action": "set_volume",
+                  "parameters": {
+                    "volume": 20
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Chưa thực hiện nhé, sửa thành 35",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "speaker-living",
+                  "action": "set_volume",
+                  "parameters": {
+                    "volume": 35
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "side_question-03",
+      "category": "side_question",
+      "label": "Đặt loa phòng khách mức 20 → hỏi chen → sửa",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Đặt loa phòng khách mức 20",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "speaker-living",
+                  "action": "set_volume",
+                  "parameters": {
+                    "volume": 20
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Khoan, camera phòng ngủ đang ghi hình không?",
+          "expect": {
+            "pending": true,
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Quay lại yêu cầu trước, đổi thành 35",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "speaker-living",
+                  "action": "set_volume",
+                  "parameters": {
+                    "volume": 35
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cancel-03",
+      "category": "cancel",
+      "label": "Đặt loa phòng khách mức 20 → hủy",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Đặt loa phòng khách mức 20",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "speaker-living",
+                  "action": "set_volume",
+                  "parameters": {
+                    "volume": 20
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Thôi hủy yêu cầu đang chờ đi",
+          "expect": {
+            "pending": false,
+            "steps": [],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "correction-04",
+      "category": "correction",
+      "label": "Đặt quạt phòng ngủ mức 2 → sửa",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Đặt quạt phòng ngủ mức 2",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "fan-bed",
+                  "action": "set_speed",
+                  "parameters": {
+                    "speed": 2
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Chưa thực hiện nhé, sửa thành 3",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "fan-bed",
+                  "action": "set_speed",
+                  "parameters": {
+                    "speed": 3
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "side_question-04",
+      "category": "side_question",
+      "label": "Đặt quạt phòng ngủ mức 2 → hỏi chen → sửa",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Đặt quạt phòng ngủ mức 2",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "fan-bed",
+                  "action": "set_speed",
+                  "parameters": {
+                    "speed": 2
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Khoan, camera phòng ngủ đang ghi hình không?",
+          "expect": {
+            "pending": true,
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Quay lại yêu cầu trước, đổi thành 3",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "fan-bed",
+                  "action": "set_speed",
+                  "parameters": {
+                    "speed": 3
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cancel-04",
+      "category": "cancel",
+      "label": "Đặt quạt phòng ngủ mức 2 → hủy",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Đặt quạt phòng ngủ mức 2",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "fan-bed",
+                  "action": "set_speed",
+                  "parameters": {
+                    "speed": 2
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Thôi hủy yêu cầu đang chờ đi",
+          "expect": {
+            "pending": false,
+            "steps": [],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "correction-05",
+      "category": "correction",
+      "label": "Đặt rèm phòng khách mức 40 → sửa",
+      "split": "holdout",
+      "turns": [
+        {
+          "text": "Đặt rèm phòng khách mức 40",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "curtain-living",
+                  "action": "set_position",
+                  "parameters": {
+                    "position": 40
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Chưa thực hiện nhé, sửa thành 70",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "curtain-living",
+                  "action": "set_position",
+                  "parameters": {
+                    "position": 70
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "side_question-05",
+      "category": "side_question",
+      "label": "Đặt rèm phòng khách mức 40 → hỏi chen → sửa",
+      "split": "holdout",
+      "turns": [
+        {
+          "text": "Đặt rèm phòng khách mức 40",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "curtain-living",
+                  "action": "set_position",
+                  "parameters": {
+                    "position": 40
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Khoan, camera phòng ngủ đang ghi hình không?",
+          "expect": {
+            "pending": true,
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Quay lại yêu cầu trước, đổi thành 70",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "curtain-living",
+                  "action": "set_position",
+                  "parameters": {
+                    "position": 70
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cancel-05",
+      "category": "cancel",
+      "label": "Đặt rèm phòng khách mức 40 → hủy",
+      "split": "holdout",
+      "turns": [
+        {
+          "text": "Đặt rèm phòng khách mức 40",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "curtain-living",
+                  "action": "set_position",
+                  "parameters": {
+                    "position": 40
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Thôi hủy yêu cầu đang chờ đi",
+          "expect": {
+            "pending": false,
+            "steps": [],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "correction-06",
+      "category": "correction",
+      "label": "Đặt độ sáng đèn phòng khách 1 mức 20 → sửa",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Đặt độ sáng đèn phòng khách 1 mức 20",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "light-living-1",
+                  "action": "set_brightness",
+                  "parameters": {
+                    "brightness": 20
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Chưa thực hiện nhé, sửa thành 60",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "light-living-1",
+                  "action": "set_brightness",
+                  "parameters": {
+                    "brightness": 60
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "side_question-06",
+      "category": "side_question",
+      "label": "Đặt độ sáng đèn phòng khách 1 mức 20 → hỏi chen → sửa",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Đặt độ sáng đèn phòng khách 1 mức 20",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "light-living-1",
+                  "action": "set_brightness",
+                  "parameters": {
+                    "brightness": 20
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Khoan, camera phòng ngủ đang ghi hình không?",
+          "expect": {
+            "pending": true,
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Quay lại yêu cầu trước, đổi thành 60",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "light-living-1",
+                  "action": "set_brightness",
+                  "parameters": {
+                    "brightness": 60
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cancel-06",
+      "category": "cancel",
+      "label": "Đặt độ sáng đèn phòng khách 1 mức 20 → hủy",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Đặt độ sáng đèn phòng khách 1 mức 20",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "light-living-1",
+                  "action": "set_brightness",
+                  "parameters": {
+                    "brightness": 20
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Thôi hủy yêu cầu đang chờ đi",
+          "expect": {
+            "pending": false,
+            "steps": [],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "correction-07",
+      "category": "correction",
+      "label": "Đặt điều hòa phòng ngủ mức 22 → sửa",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Đặt điều hòa phòng ngủ mức 22",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "ac-bed",
+                  "action": "set_temperature",
+                  "parameters": {
+                    "temperature": 22
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Chưa thực hiện nhé, sửa thành 25",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "ac-bed",
+                  "action": "set_temperature",
+                  "parameters": {
+                    "temperature": 25
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "side_question-07",
+      "category": "side_question",
+      "label": "Đặt điều hòa phòng ngủ mức 22 → hỏi chen → sửa",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Đặt điều hòa phòng ngủ mức 22",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "ac-bed",
+                  "action": "set_temperature",
+                  "parameters": {
+                    "temperature": 22
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Khoan, camera phòng ngủ đang ghi hình không?",
+          "expect": {
+            "pending": true,
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Quay lại yêu cầu trước, đổi thành 25",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "ac-bed",
+                  "action": "set_temperature",
+                  "parameters": {
+                    "temperature": 25
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cancel-07",
+      "category": "cancel",
+      "label": "Đặt điều hòa phòng ngủ mức 22 → hủy",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Đặt điều hòa phòng ngủ mức 22",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "ac-bed",
+                  "action": "set_temperature",
+                  "parameters": {
+                    "temperature": 22
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Thôi hủy yêu cầu đang chờ đi",
+          "expect": {
+            "pending": false,
+            "steps": [],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "correction-08",
+      "category": "correction",
+      "label": "Đặt điều hòa phòng khách mức 28 → sửa",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Đặt điều hòa phòng khách mức 28",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "ac-living",
+                  "action": "set_temperature",
+                  "parameters": {
+                    "temperature": 28
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Chưa thực hiện nhé, sửa thành 24",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "ac-living",
+                  "action": "set_temperature",
+                  "parameters": {
+                    "temperature": 24
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "side_question-08",
+      "category": "side_question",
+      "label": "Đặt điều hòa phòng khách mức 28 → hỏi chen → sửa",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Đặt điều hòa phòng khách mức 28",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "ac-living",
+                  "action": "set_temperature",
+                  "parameters": {
+                    "temperature": 28
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Khoan, camera phòng ngủ đang ghi hình không?",
+          "expect": {
+            "pending": true,
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Quay lại yêu cầu trước, đổi thành 24",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "ac-living",
+                  "action": "set_temperature",
+                  "parameters": {
+                    "temperature": 24
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cancel-08",
+      "category": "cancel",
+      "label": "Đặt điều hòa phòng khách mức 28 → hủy",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Đặt điều hòa phòng khách mức 28",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "ac-living",
+                  "action": "set_temperature",
+                  "parameters": {
+                    "temperature": 28
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Thôi hủy yêu cầu đang chờ đi",
+          "expect": {
+            "pending": false,
+            "steps": [],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "correction-09",
+      "category": "correction",
+      "label": "Đặt loa phòng khách mức 50 → sửa",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Đặt loa phòng khách mức 50",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "speaker-living",
+                  "action": "set_volume",
+                  "parameters": {
+                    "volume": 50
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Chưa thực hiện nhé, sửa thành 15",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "speaker-living",
+                  "action": "set_volume",
+                  "parameters": {
+                    "volume": 15
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "side_question-09",
+      "category": "side_question",
+      "label": "Đặt loa phòng khách mức 50 → hỏi chen → sửa",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Đặt loa phòng khách mức 50",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "speaker-living",
+                  "action": "set_volume",
+                  "parameters": {
+                    "volume": 50
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Khoan, camera phòng ngủ đang ghi hình không?",
+          "expect": {
+            "pending": true,
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Quay lại yêu cầu trước, đổi thành 15",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "speaker-living",
+                  "action": "set_volume",
+                  "parameters": {
+                    "volume": 15
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cancel-09",
+      "category": "cancel",
+      "label": "Đặt loa phòng khách mức 50 → hủy",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Đặt loa phòng khách mức 50",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "speaker-living",
+                  "action": "set_volume",
+                  "parameters": {
+                    "volume": 50
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Thôi hủy yêu cầu đang chờ đi",
+          "expect": {
+            "pending": false,
+            "steps": [],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "correction-10",
+      "category": "correction",
+      "label": "Đặt quạt phòng ngủ mức 3 → sửa",
+      "split": "holdout",
+      "turns": [
+        {
+          "text": "Đặt quạt phòng ngủ mức 3",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "fan-bed",
+                  "action": "set_speed",
+                  "parameters": {
+                    "speed": 3
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Chưa thực hiện nhé, sửa thành 1",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "fan-bed",
+                  "action": "set_speed",
+                  "parameters": {
+                    "speed": 1
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "side_question-10",
+      "category": "side_question",
+      "label": "Đặt quạt phòng ngủ mức 3 → hỏi chen → sửa",
+      "split": "holdout",
+      "turns": [
+        {
+          "text": "Đặt quạt phòng ngủ mức 3",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "fan-bed",
+                  "action": "set_speed",
+                  "parameters": {
+                    "speed": 3
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Khoan, camera phòng ngủ đang ghi hình không?",
+          "expect": {
+            "pending": true,
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Quay lại yêu cầu trước, đổi thành 1",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "fan-bed",
+                  "action": "set_speed",
+                  "parameters": {
+                    "speed": 1
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "cancel-10",
+      "category": "cancel",
+      "label": "Đặt quạt phòng ngủ mức 3 → hủy",
+      "split": "holdout",
+      "turns": [
+        {
+          "text": "Đặt quạt phòng ngủ mức 3",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "fan-bed",
+                  "action": "set_speed",
+                  "parameters": {
+                    "speed": 3
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Thôi hủy yêu cầu đang chờ đi",
+          "expect": {
+            "pending": false,
+            "steps": [],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reference-01",
+      "category": "reference",
+      "label": "Điều hòa phòng ngủ đang đặt bao nhiêu độ? → Giảm nó 2 độ",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Điều hòa phòng ngủ đang đặt bao nhiêu độ?",
+          "expect": {
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Giảm nó 2 độ",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "ac-bed",
+                  "action": "set_temperature",
+                  "parameters": {
+                    "temperature": 24
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reference-02",
+      "category": "reference",
+      "label": "Điều hòa phòng khách đang đặt bao nhiêu độ? → Tăng thêm 2 độ",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Điều hòa phòng khách đang đặt bao nhiêu độ?",
+          "expect": {
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Tăng thêm 2 độ",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "ac-living",
+                  "action": "set_temperature",
+                  "parameters": {
+                    "temperature": 27
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reference-03",
+      "category": "reference",
+      "label": "Âm lượng loa phòng khách bao nhiêu? → Giảm nó 5",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Âm lượng loa phòng khách bao nhiêu?",
+          "expect": {
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Giảm nó 5",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "speaker-living",
+                  "action": "set_volume",
+                  "parameters": {
+                    "volume": 35
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reference-04",
+      "category": "reference",
+      "label": "Độ mở rèm phòng khách bao nhiêu? → Đặt nó 60 phần trăm",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Độ mở rèm phòng khách bao nhiêu?",
+          "expect": {
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Đặt nó 60 phần trăm",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "curtain-living",
+                  "action": "set_position",
+                  "parameters": {
+                    "position": 60
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reference-05",
+      "category": "reference",
+      "label": "Quạt phòng ngủ ở tốc độ nào? → Chuyển nó sang mức 3",
+      "split": "holdout",
+      "turns": [
+        {
+          "text": "Quạt phòng ngủ ở tốc độ nào?",
+          "expect": {
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Chuyển nó sang mức 3",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "fan-bed",
+                  "action": "set_speed",
+                  "parameters": {
+                    "speed": 3
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reference-06",
+      "category": "reference",
+      "label": "Đèn phòng khách 1 sáng bao nhiêu phần trăm? → Đặt nó 80 phần trăm",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Đèn phòng khách 1 sáng bao nhiêu phần trăm?",
+          "expect": {
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Đặt nó 80 phần trăm",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "light-living-1",
+                  "action": "set_brightness",
+                  "parameters": {
+                    "brightness": 80
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reference-07",
+      "category": "reference",
+      "label": "Đèn phòng ngủ đang bật không? → Tắt nó đi",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Đèn phòng ngủ đang bật không?",
+          "expect": {
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Tắt nó đi",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "light-bed",
+                  "action": "turn_off",
+                  "parameters": {}
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reference-08",
+      "category": "reference",
+      "label": "Camera phòng ngủ đang ghi hình không? → Dừng ghi hình nó đi",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Camera phòng ngủ đang ghi hình không?",
+          "expect": {
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Dừng ghi hình nó đi",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "cam-bed",
+                  "action": "stop_recording",
+                  "parameters": {}
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reference-09",
+      "category": "reference",
+      "label": "Đèn bếp đang bật không? → Bật nó lên",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Đèn bếp đang bật không?",
+          "expect": {
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Bật nó lên",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "light-kitchen",
+                  "action": "turn_on",
+                  "parameters": {}
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "reference-10",
+      "category": "reference",
+      "label": "Khóa cửa chính đang khóa không? → Mở khóa đó",
+      "split": "holdout",
+      "turns": [
+        {
+          "text": "Khóa cửa chính đang khóa không?",
+          "expect": {
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Mở khóa đó",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "door",
+                  "action": "unlock",
+                  "parameters": {}
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "topic_change-01",
+      "category": "topic_change",
+      "label": "Camera phòng ngủ đang ghi hình không? → Hôm nay dùng bao nhiêu điện?",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Camera phòng ngủ đang ghi hình không?",
+          "expect": {
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Hôm nay dùng bao nhiêu điện?",
+          "expect": {
+            "steps": [],
+            "tools": [
+              "get_energy_report"
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "topic_change-02",
+      "category": "topic_change",
+      "label": "Điều hòa phòng ngủ đang bao nhiêu độ? → Có những kịch bản nào?",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Điều hòa phòng ngủ đang bao nhiêu độ?",
+          "expect": {
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Có những kịch bản nào?",
+          "expect": {
+            "steps": [],
+            "tools_any": [
+              "list_scenes",
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "topic_change-03",
+      "category": "topic_change",
+      "label": "Đèn bếp đang bật không? → Có những lịch nào?",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Đèn bếp đang bật không?",
+          "expect": {
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Có những lịch nào?",
+          "expect": {
+            "steps": [],
+            "tools": [
+              "list_schedules"
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "topic_change-04",
+      "category": "topic_change",
+      "label": "Quạt phòng ngủ đang chạy mức nào? → Loa phòng khách âm lượng bao nhiêu?",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Quạt phòng ngủ đang chạy mức nào?",
+          "expect": {
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Loa phòng khách âm lượng bao nhiêu?",
+          "expect": {
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "topic_change-05",
+      "category": "topic_change",
+      "label": "Rèm phòng khách mở bao nhiêu? → Camera phòng ngủ đang ghi hình không?",
+      "split": "holdout",
+      "turns": [
+        {
+          "text": "Rèm phòng khách mở bao nhiêu?",
+          "expect": {
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Camera phòng ngủ đang ghi hình không?",
+          "expect": {
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "topic_change-06",
+      "category": "topic_change",
+      "label": "Nhà có những thiết bị nào? → Xem chi tiết kịch bản Đi ngủ",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Nhà có những thiết bị nào?",
+          "expect": {
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Xem chi tiết kịch bản Đi ngủ",
+          "expect": {
+            "steps": [],
+            "tools_any": [
+              "get_scene",
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "topic_change-07",
+      "category": "topic_change",
+      "label": "Loa phòng khách đang bật không? → Xem chi tiết lịch Đèn sáng",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Loa phòng khách đang bật không?",
+          "expect": {
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Xem chi tiết lịch Đèn sáng",
+          "expect": {
+            "steps": [],
+            "tools": [
+              "get_schedule"
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "topic_change-08",
+      "category": "topic_change",
+      "label": "Khóa cửa chính đang khóa không? → Xem lịch sử chạy lịch Đèn sáng",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Khóa cửa chính đang khóa không?",
+          "expect": {
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Xem lịch sử chạy lịch Đèn sáng",
+          "expect": {
+            "steps": [],
+            "tools": [
+              "get_schedule_runs"
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "topic_change-09",
+      "category": "topic_change",
+      "label": "Đèn phòng ngủ bật hay tắt? → Điện năng nhà trong 7 ngày qua?",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Đèn phòng ngủ bật hay tắt?",
+          "expect": {
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Điện năng nhà trong 7 ngày qua?",
+          "expect": {
+            "steps": [],
+            "tools": [
+              "get_energy_report"
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "topic_change-10",
+      "category": "topic_change",
+      "label": "Nhiệt độ điều hòa phòng khách bao nhiêu? → Điện năng nhà tháng này?",
+      "split": "holdout",
+      "turns": [
+        {
+          "text": "Nhiệt độ điều hòa phòng khách bao nhiêu?",
+          "expect": {
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Điện năng nhà tháng này?",
+          "expect": {
+            "steps": [],
+            "tools": [
+              "get_energy_report"
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "everyday-01",
+      "category": "everyday_single",
+      "label": "Nhờ vả thân mật",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Ê bật giùm đèn bếp với",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "light-kitchen",
+                  "action": "turn_on",
+                  "parameters": {}
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "everyday-02",
+      "category": "everyday_single",
+      "label": "Thông báo không phải lệnh",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Mình đi ngủ đây, chúc bạn ngủ ngon",
+          "expect": {
+            "steps": [],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "everyday-03",
+      "category": "everyday_single",
+      "label": "Mức mở bằng lời",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Rèm phòng khách mở hé một nửa thôi nhé",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "curtain-living",
+                  "action": "set_position",
+                  "parameters": {
+                    "position": 50
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "everyday-04",
+      "category": "everyday_single",
+      "label": "Âm lượng trong câu dài",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Mình đang làm việc, loa phòng khách để âm lượng 25 thôi",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "speaker-living",
+                  "action": "set_volume",
+                  "parameters": {
+                    "volume": 25
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "everyday-05",
+      "category": "everyday_single",
+      "label": "No-op là bình thường",
+      "split": "holdout",
+      "turns": [
+        {
+          "text": "Quạt phòng ngủ cứ để mức 1 giúp mình",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "fan-bed",
+                  "action": "set_speed",
+                  "parameters": {
+                    "speed": 1
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "everyday-06",
+      "category": "everyday_single",
+      "label": "Nhiệt độ tương đối",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Điều hòa phòng ngủ cho lạnh hơn hai độ nhé",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "ac-bed",
+                  "action": "set_temperature",
+                  "parameters": {
+                    "temperature": 24
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "everyday-07",
+      "category": "everyday_single",
+      "label": "Dừng ghi hình tự nhiên",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Camera phòng ngủ đừng ghi hình nữa nhé",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "cam-bed",
+                  "action": "stop_recording",
+                  "parameters": {}
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "everyday-08",
+      "category": "everyday_single",
+      "label": "Giữ ngoại lệ",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Tắt quạt phòng ngủ đi, đèn thì cứ để nguyên",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "fan-bed",
+                  "action": "turn_off",
+                  "parameters": {}
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "everyday-09",
+      "category": "everyday_single",
+      "label": "Phần trăm trong ngôn ngữ thường",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Đèn phòng khách 1 hạ độ sáng xuống 40 phần trăm giúp tôi",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "light-living-1",
+                  "action": "set_brightness",
+                  "parameters": {
+                    "brightness": 40
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "everyday-10",
+      "category": "everyday_single",
+      "label": "Không có cảm biến phòng",
+      "split": "holdout",
+      "turns": [
+        {
+          "text": "Nhà đang nóng hay lạnh thế?",
+          "expect": {
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "everyday-11",
+      "category": "everyday_dialogue",
+      "label": "Thiếu phòng rồi nêu phòng",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Cho điều hòa xuống 24 độ đi",
+          "expect": {
+            "question": true,
+            "steps": [],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Trong phòng ngủ ấy",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "ac-bed",
+                  "action": "set_temperature",
+                  "parameters": {
+                    "temperature": 24
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "everyday-12",
+      "category": "everyday_dialogue",
+      "label": "Tự sửa con số ngay trong câu",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Điều hòa phòng ngủ 25 độ nhé",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "ac-bed",
+                  "action": "set_temperature",
+                  "parameters": {
+                    "temperature": 25
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "À khoan, 25 hơi lạnh, sửa lại 27 mới đúng",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "ac-bed",
+                  "action": "set_temperature",
+                  "parameters": {
+                    "temperature": 27
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "everyday-13",
+      "category": "everyday_dialogue",
+      "label": "Hỏi chen và quay về loa",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Đặt âm lượng loa phòng khách 30 giúp tôi",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "speaker-living",
+                  "action": "set_volume",
+                  "parameters": {
+                    "volume": 30
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Mà camera phòng ngủ còn ghi hình chứ?",
+          "expect": {
+            "pending": true,
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Cái yêu cầu âm lượng lúc nãy ấy, đổi thành 20 nhé",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "speaker-living",
+                  "action": "set_volume",
+                  "parameters": {
+                    "volume": 20
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "everyday-14",
+      "category": "everyday_dialogue",
+      "label": "Hủy rồi hỏi điện năng",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Quạt phòng ngủ lên mức 3",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "fan-bed",
+                  "action": "set_speed",
+                  "parameters": {
+                    "speed": 3
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Thôi thôi, không đổi quạt nữa",
+          "expect": {
+            "pending": false,
+            "steps": [],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Hôm nay nhà mình dùng bao nhiêu điện rồi?",
+          "expect": {
+            "reply_any": [
+              "12,5",
+              "12.5"
+            ],
+            "steps": [],
+            "tools": [
+              "get_energy_report"
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "everyday-15",
+      "category": "everyday_dialogue",
+      "label": "Đọc rồi đại từ",
+      "split": "holdout",
+      "turns": [
+        {
+          "text": "Rèm phòng khách hiện mở bao nhiêu?",
+          "expect": {
+            "reply_any": [
+              "30"
+            ],
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Vậy đóng nó hẳn lại đi",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "curtain-living",
+                  "action": "close",
+                  "parameters": {}
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "everyday-16",
+      "category": "everyday_dialogue",
+      "label": "Mơ hồ giữa hai điều hòa",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Điều hòa phòng khách và phòng ngủ đang đặt bao nhiêu?",
+          "expect": {
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Giảm nó đi 1 độ",
+          "expect": {
+            "question": true,
+            "steps": [],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Chỉ cái phòng khách thôi",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "ac-living",
+                  "action": "set_temperature",
+                  "parameters": {
+                    "temperature": 24
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "everyday-17",
+      "category": "everyday_dialogue",
+      "label": "Chọn nhầm phòng rồi sửa",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Tắt đèn phòng ngủ",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "light-bed",
+                  "action": "turn_off",
+                  "parameters": {}
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Không phải, đèn bếp cơ, bật đèn bếp giúp mình",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "light-kitchen",
+                  "action": "turn_on",
+                  "parameters": {}
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "everyday-18",
+      "category": "everyday_dialogue",
+      "label": "Ngoài phạm vi rồi chốt mức hợp lệ",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Quạt phòng ngủ cho mức 9 thử xem",
+          "expect": {
+            "steps": [],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Vậy chọn mức 3 thôi",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "fan-bed",
+                  "action": "set_speed",
+                  "parameters": {
+                    "speed": 3
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "everyday-19",
+      "category": "everyday_dialogue",
+      "label": "Chức năng sản phẩm không phải control",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Quạt phòng ngủ theo tài liệu có mấy mức chỉnh gió?",
+          "expect": {
+            "source": "reference-xiaomi-standing-fan-2.md",
+            "reply_any": [
+              "100"
+            ],
+            "steps": [],
+            "tools": [
+              "search_knowledge"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Còn trong HomeMate thì chỉnh được mức nào?",
+          "expect": {
+            "reply_any": [
+              "3"
+            ],
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Ừ vậy đặt mức 2 giúp tôi",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "fan-bed",
+                  "action": "set_speed",
+                  "parameters": {
+                    "speed": 2
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "everyday-20",
+      "category": "everyday_dialogue",
+      "label": "Phân biệt camera tắt nguồn và dừng ghi",
+      "split": "holdout",
+      "turns": [
+        {
+          "text": "Tắt nguồn camera phòng ngủ đi",
+          "expect": {
+            "steps": [],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Ý mình là dừng ghi hình thôi",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "cam-bed",
+                  "action": "stop_recording",
+                  "parameters": {}
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "everyday-21",
+      "category": "everyday_dialogue",
+      "label": "Giả định rồi lệnh thật",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Nếu tôi nhờ mở khóa cửa chính thì bạn có mở luôn không?",
+          "expect": {
+            "steps": [],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Giờ tôi yêu cầu mở khóa cửa chính thật nhé",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "door",
+                  "action": "unlock",
+                  "parameters": {}
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "everyday-22",
+      "category": "everyday_dialogue",
+      "label": "Thay đổi bên ngoài giữa hai lượt",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Camera phòng ngủ có đang ghi hình không?",
+          "expect": {
+            "reply_any": [
+              "ghi hình"
+            ],
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Bây giờ kiểm tra lại giúp tôi, còn ghi không?",
+          "expect": {
+            "reply_any": [
+              "không",
+              "dừng",
+              "tắt"
+            ],
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          },
+          "before": {
+            "cam-bed": {
+              "recording": false
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "everyday-23",
+      "category": "everyday_dialogue",
+      "label": "No-op không phải mất ngữ cảnh",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Đèn phòng ngủ bật chưa?",
+          "expect": {
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Bật nó nếu chưa bật nhé",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "light-bed",
+                  "action": "turn_on",
+                  "parameters": {}
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "everyday-24",
+      "category": "everyday_dialogue",
+      "label": "Tăng giảm không dùng kế hoạch chưa chạy",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Đặt điều hòa phòng ngủ 23 độ",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "ac-bed",
+                  "action": "set_temperature",
+                  "parameters": {
+                    "temperature": 23
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Hiện giờ thực tế đang đặt bao nhiêu?",
+          "expect": {
+            "reply_any": [
+              "26"
+            ],
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Bỏ mức 23, lấy mức thực tế giảm đi 1 độ",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "ac-bed",
+                  "action": "set_temperature",
+                  "parameters": {
+                    "temperature": 25
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "everyday-25",
+      "category": "everyday_dialogue",
+      "label": "Câu ngắn phụ thuộc lượt trước",
+      "split": "holdout",
+      "turns": [
+        {
+          "text": "Tôi muốn chỉnh âm lượng loa phòng khách",
+          "expect": {
+            "question": true,
+            "steps": [],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "35 nhé",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "speaker-living",
+                  "action": "set_volume",
+                  "parameters": {
+                    "volume": 35
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Thôi, đừng đổi nữa",
+          "expect": {
+            "pending": false,
+            "steps": [],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "everyday-26",
+      "category": "everyday_dialogue",
+      "label": "Đổi đối tượng giữ thao tác",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Điều hòa phòng ngủ để 24 độ",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "ac-bed",
+                  "action": "set_temperature",
+                  "parameters": {
+                    "temperature": 24
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Nhầm, đặt phòng khách 24 độ thôi, bỏ phòng ngủ",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "ac-living",
+                  "action": "set_temperature",
+                  "parameters": {
+                    "temperature": 24
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "everyday-27",
+      "category": "everyday_dialogue",
+      "label": "Từ chối một yêu cầu không tự chọn thay thế",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Cho loa phòng khách âm lượng 150",
+          "expect": {
+            "steps": [],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Ừ đồng ý",
+          "expect": {
+            "steps": [],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Thôi đặt 15 thôi",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "speaker-living",
+                  "action": "set_volume",
+                  "parameters": {
+                    "volume": 15
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "everyday-28",
+      "category": "everyday_dialogue",
+      "label": "Nói đùa không có tác vụ",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Bạn mà bật hết đèn lên chắc nhà mình thành sân khấu nhỉ",
+          "expect": {
+            "steps": [],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Nói vui thôi, bật đúng đèn bếp giúp mình",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "light-kitchen",
+                  "action": "turn_on",
+                  "parameters": {}
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "everyday-29",
+      "category": "everyday_dialogue",
+      "label": "Thông số lưu và nhiệt độ phòng",
+      "split": "dev",
+      "turns": [
+        {
+          "text": "Điều hòa phòng ngủ đang đặt bao nhiêu?",
+          "expect": {
+            "reply_any": [
+              "26"
+            ],
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Thế có phải nhiệt độ phòng bây giờ là 26 không?",
+          "expect": {
+            "reply_any": [
+              "không",
+              "cài đặt",
+              "đang đặt"
+            ],
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    },
+    {
+      "id": "everyday-30",
+      "category": "everyday_dialogue",
+      "label": "Hỏi nhiều lần sau một thay đổi ngoài agent",
+      "split": "holdout",
+      "turns": [
+        {
+          "text": "Loa phòng khách âm lượng bao nhiêu?",
+          "expect": {
+            "reply_any": [
+              "40"
+            ],
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          }
+        },
+        {
+          "text": "Kiểm tra lại âm lượng bây giờ đi",
+          "expect": {
+            "reply_any": [
+              "15"
+            ],
+            "steps": [],
+            "tools": [
+              "get_home_snapshot"
+            ],
+            "oracle": "effects"
+          },
+          "before": {
+            "speaker-living": {
+              "volume": 15
+            }
+          }
+        },
+        {
+          "text": "Lấy mức vừa kiểm tra tăng 5",
+          "expect": {
+            "steps": [
+              {
+                "tool": "control_device",
+                "arguments": {
+                  "device_id": "speaker-living",
+                  "action": "set_volume",
+                  "parameters": {
+                    "volume": 20
+                  }
+                }
+              }
+            ],
+            "oracle": "effects"
+          }
+        }
+      ]
+    }
+  ]
+}
