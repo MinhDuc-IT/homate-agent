@@ -133,3 +133,7 @@ Agent trả đúng thông số được hỏi: cài đặt lưu có thể còn k
 Voice kết thúc qua `finish_voice_turn`, với `purpose` là `answer`, `clarification` hoặc `review_plan`. Provider được yêu cầu chọn tool; output văn bản tự do không được phát trực tiếp mà được yêu cầu sửa theo hợp đồng. `clarification` dành cho thông tin/ý định/phương án còn thiếu, không phải hỏi duyệt thực thi thay cho `propose_plan`.
 
 `review_plan` chỉ hợp lệ nếu context có kế hoạch backend thật. Nếu chưa có, runtime trả lỗi tool để agent chuẩn bị kế hoạch hoặc hỏi rõ phần còn thiếu; không commit/phát câu xác nhận đó. Khi có kế hoạch, yêu cầu đọc lại gắn với ID và version, VoiceSession kiểm tra lại và dựng câu xác nhận từ kế hoạch backend, bỏ nội dung đọc lại do model tự viết. Quy tắc nghe hết audio trước khi đồng ý vẫn giữ nguyên. Đây là kiểm tra hợp đồng và ràng buộc kế hoạch; việc hiểu ý định và chọn đúng purpose vẫn là nhiệm vụ của model, không có bộ regex nhận diện mọi câu xác nhận tự nhiên.
+
+### Căn chỉnh audio sau wake word
+
+Timestamp decoder của Sherpa có thể bắt đầu lại sau im lặng. Khi có trigger, speech-service kiểm chứng keyword trên cửa sổ audio tối đa 2 giây mới nhất và cộng vị trí đầu cửa sổ để lấy mốc toàn phiên. Không chuyển timestamp decoder dài hạn trực tiếp sang browser. Audio chỉ giữ trong RAM; chỉ giải mã kiểm chứng khi có trigger. Trigger không kiểm chứng được sẽ không đánh thức. Thử hồi quy với `tools/test_kws.py --wav path/to/friday.wav --lead-seconds 10`; xem kết quả và giới hạn trong [voice-latency.md](voice-latency.md).

@@ -27,11 +27,38 @@ class KeywordStream:
         self.model = spotter()
         self.stream = self.model.create_stream()
         self.samples = 0
+        self.recent = bytearray()
+
+    def locate_keyword(self):
+        """Align a trigger on a fresh, bounded stream with a known origin.
+
+        Sherpa 1.13.4 resets decoder time on silence without exposing that
+        offset in Python (even C API start_time stays zero in this case).
+        Replay only the last two seconds when triggered, never the full session.
+        Friday and decoder lookahead fit inside this window; an unverified
+        trigger must not send a stale timestamp to the browser.
+        """
+        import numpy as np
+        stream = self.model.create_stream()
+        origin = self.samples - len(self.recent) // 2
+        audio = np.frombuffer(self.recent, dtype='<i2').astype(np.float32) / 32768
+        stream.accept_waveform(16000, audio)
+        while self.model.is_ready(stream):
+            self.model.decode_stream(stream)
+            result = self.model.keyword_spotter.get_result(stream)
+            if result.keyword.strip() and result.timestamps:
+                end = origin + round((result.timestamps[-1] + .08) * 16000)
+                if origin <= end <= self.samples:
+                    return end
+        return None
 
     def push(self, raw):
         import numpy as np
         samples = np.frombuffer(raw, dtype='<i2').astype(np.float32) / 32768
         self.samples += len(samples)
+        self.recent.extend(raw)
+        if len(self.recent) > 64000:
+            del self.recent[:-64000]
         with lock:
             self.stream.accept_waveform(16000, samples)
             while self.model.is_ready(self.stream):
@@ -40,10 +67,9 @@ class KeywordStream:
                 # Calling keyword() then timestamps() separately loses alignment.
                 result = self.model.keyword_spotter.get_result(self.stream)
                 if result.keyword.strip():
-                    timestamps = result.timestamps
-                    if not timestamps: raise RuntimeError('KWS result has no timestamps')
-                    end = min(self.samples, int((timestamps[-1] + .08) * 16000))
-                    return {'detected': True, 'keyword': 'Friday', 'end_sample': end}
+                    end = self.locate_keyword()
+                    if end is not None:
+                        return {'detected': True, 'keyword': 'Friday', 'end_sample': end}
         return {'detected': False}
 
 

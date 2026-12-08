@@ -1,5 +1,19 @@
 # Đo độ trễ voice
 
+## Sửa mốc audio KWS ngày 02/12/2026
+
+Sherpa 1.13.4 reset timestamp decoder sau im lặng; Python không trả offset và C API `start_time` cũng bằng 0 trong ca đã tái hiện. Bản cũ dùng timestamp này trực tiếp nên sau 10 giây chờ trả mốc khoảng giây 1, nằm ngoài ring 2 giây của browser.
+
+Khi phát hiện keyword, speech-service giải mã kiểm chứng riêng trên tối đa 2 giây audio gần nhất, rồi cộng vị trí đầu cửa sổ để trả `end_sample` trên đồng hồ toàn phiên. Chỉ gửi sự kiện đánh thức nếu kiểm chứng được mốc. Không tăng ring browser, không chạy STT/LLM, không lưu audio xuống đĩa. Giải mã bổ sung chỉ diễn ra khi có trigger, có thêm chi phí xử lý lúc đánh thức.
+
+Kiểm tra bằng giọng tổng hợp David/Zira sau 1 và 10 giây im lặng: cả bốn ca nhận được Friday với mốc đúng trong ring. Test qua nginx/AI sau 10 giây đạt; audio nói liền sau Friday vẫn được STT nhận đúng “BẬT ĐÈN PHÒNG KHÁCH”, không thực thi thiết bị. Các clip sau 30/60 giây im lặng không được model nhận diện trong lượt thử này (bản cũ cũng bỏ sót ở 30 giây); đây là giới hạn nhận diện còn tồn tại, không coi là test đạt. Chưa xác nhận bằng micro thật. Bảy test hồi quy alignment và transport AI đều đạt.
+
+Chạy hồi quy bằng WAV:
+
+```bash
+.venv/Scripts/python.exe tools/test_kws.py --wav path/to/friday.wav --lead-seconds 10
+```
+
 ## Mốc 7 ngày 01/12/2026
 
 Đã thay gate VAD → STT → tìm câu gọi bằng **KWS streaming riêng cho Friday**. Browser truyền PCM 100ms liên tục khi chờ; speech-service dùng model GigaSpeech int8, CPU một thread, ngưỡng .35. Không chạy STT/LLM để tìm tên, không cần chờ hết câu. Sau khi đánh thức, buffer 2 giây chuyển phần sau keyword sang luồng STT tiếng Việt; hết hội thoại quay về chờ và reset KWS. Chi tiết và giới hạn tại [voice.md](voice.md#gọi-trợ-lý-bằng-giọng-nói-mốc-7).

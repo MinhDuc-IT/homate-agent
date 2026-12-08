@@ -13,14 +13,14 @@ import httpx
 import websockets
 
 
-def pcm(path):
+def pcm(path, lead_seconds=.5):
     with wave.open(str(path)) as wav:
         if wav.getnchannels() != 1 or wav.getsampwidth() != 2:
             raise ValueError('Use mono PCM16 WAV')
         raw = wav.readframes(wav.getnframes())
         if wav.getframerate() != 16000:
             raw = audioop.ratecv(raw, 2, 1, wav.getframerate(), 16000, None)[0]
-    return b'\0\0' * 8000 + raw + b'\0\0' * 16000
+    return b'\0\0' * round(16000 * lead_seconds) + raw + b'\0\0' * 16000
 
 
 async def main(args):
@@ -37,11 +37,15 @@ async def main(args):
                 await socket.send(json.dumps({'type': 'start', 'token': token, 'wake_word': True}))
                 assert (await event())['wake_phrase'] == 'Friday'
                 epoch = (await event())['wake_epoch']
-                raw = pcm(path); hit = None; started = time.perf_counter()
+                raw = pcm(path, args.lead_seconds); hit = None; started = time.perf_counter()
                 for offset in range(0, len(raw), 3200):
                     await socket.send(b'KWS1' + epoch.to_bytes(4, 'little') + raw[offset:offset + 3200])
                     result = await event()
                     if result['type'] == 'awakened':
+                        end = result['end_sample']
+                        sent = (offset + len(raw[offset:offset + 3200])) // 2
+                        assert args.lead_seconds * 16000 <= end <= sent, 'KWS timestamp lost its absolute offset'
+                        assert sent - end < 32000, 'Command tail fell outside the browser ring'
                         assert (await event())['phase'] == 'listening'
                         hit = (offset + len(raw[offset:offset + 3200])) / 32000
                         break
@@ -59,4 +63,6 @@ if __name__ == '__main__':
     parser.add_argument('--wav', type=Path, required=True)
     parser.add_argument('--negative', type=Path, action='append', default=[])
     parser.add_argument('--base', default='http://127.0.0.1:5173')
+    parser.add_argument('--lead-seconds', type=float, default=.5,
+                        help='Silence before keyword; use 10 or 60 to test decoder resets')
     asyncio.run(main(parser.parse_args()))
