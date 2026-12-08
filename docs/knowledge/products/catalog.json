@@ -1,0 +1,114 @@
+{
+  "verified_at": "2026-12-03",
+  "assignment_type": "simulation_reference",
+  "products": [
+    {
+      "id": "daikin-ftkf25zvmv", "brand": "Daikin", "model": "FTKF25ZVMV/RKF25ZVMV", "region": "VN", "kind": "snowflake",
+      "sources": ["https://www.daikin.com.vn/shop/san-pham/loai-2-dan-roi/dieu-hoa-inverter-ftkf25zvmv-1hp", "https://www.daikin.com.vn/truyen-thong/tin-tuc/huong-dan-su-dung-hieu-qua-remote-dieu-hoa-daikin-ftkf-ftkb"],
+      "sections": {
+        "Thông số và chức năng": "Daikin FTKF25ZVMV/RKF25ZVMV là bộ điều hòa Inverter 1 HP thuộc danh mục Việt Nam. 1 HP ở tên sản phẩm không phải điện năng tiêu thụ hiện tại. Không dùng mức công suất này để tính hóa đơn khi chưa có dữ liệu đo.",
+        "Sử dụng remote": "Hướng dẫn dòng FTKF/FTKB của Daikin mô tả ON/OFF, COOL làm lạnh, DRY khử ẩm và FAN ONLY chỉ chạy quạt. Nút FAN điều chỉnh gió; SWING điều chỉnh hướng gió. Hướng dẫn dòng nêu bước chỉnh nhiệt độ 0,5°C, không đồng nghĩa HomeMate hỗ trợ bước đó.",
+        "Tra cứu và hỗ trợ": "Khi cần manual hoặc xử lý mã lỗi, tra đúng mã dàn lạnh FTKF25ZVMV và dàn nóng RKF25ZVMV trên cổng tài liệu Daikin. Hồ sơ này chưa xác minh bảng mã lỗi, chu kỳ bảo dưỡng hay phụ kiện điều khiển mạng của bộ máy. Không áp dụng mã lỗi của model khác."
+      }
+    },
+    {
+      "id": "tapo-l530e-v1", "brand": "TP-Link Tapo", "model": "L530E V1", "region": "Global 220–240V", "kind": "bulb",
+      "sources": ["https://www.tapo.com/en/product/tapo-l530e-smart-light-bulb/v1/1-pack", "https://www.tapo.com/en/product/tapo-l530e-smart-light-bulb/v1/1-pack/specs"],
+      "sections": {
+        "Thông số": "Tapo L530E V1 là bóng LED thông minh đa màu. Hãng công bố độ sáng trắng tối đa 806 lumen, chỉnh sáng 1–100% và khoảng 16 triệu màu. Mức tương đương bóng sợi đốt 60 W không có nghĩa bóng tiêu thụ 60 W.",
+        "Kết nối và sử dụng": "Tapo L530E kết nối Wi-Fi tại nhà, không cần hub riêng. Dùng ứng dụng Tapo để điều khiển, lưu thiết lập và tạo lịch. Trang thông số V1 nêu nguồn 220–240 V, 50/60 Hz. Phải kiểm tra đúng phiên bản và đui lắp thực tế trước khi thay bóng.",
+        "Giới hạn tham chiếu": "L530E được chọn làm tham chiếu chức năng chiếu sáng; không xác nhận mọi đèn trần, đèn gương hoặc đèn ngoài ban công trong cảnh 3D đều lắp bóng này. Khả năng chỉnh màu của L530E không tự xuất hiện trong API HomeMate. Hồ sơ chưa xác minh cấp chống nước cho vị trí lắp cụ thể."
+      }
+    },
+    {
+      "id": "xiaomi-standing-fan-2", "brand": "Xiaomi", "model": "Mi Smart Standing Fan 2 / BPLDS02DM", "region": "Global", "kind": "fan",
+      "sources": ["https://www.mi.com/global/product/mi-smart-standing-fan-2/specs/", "https://www.mi.com/global/product/mi-smart-standing-fan-2/", "https://cdn.azams0.fds.api.mi-img.com/xiaomi-b2c-i18n-upload/User-Guide-Upload-mi.com/Personal_Care/30663-Mi-Smart-Standing-Fan2-UserGuide-EU.pdf"],
+      "sections": {
+        "Thông số": "Mi Smart Standing Fan 2, mã BPLDS02DM: công suất định mức 15 W, nguồn 100–240 V, 50/60 Hz; kích thước 343 × 330 × 1000 mm, khối lượng 3 kg. Công suất định mức không phải số đo điện tức thời.",
+        "Chế độ và kết nối": "Mi Smart Standing Fan 2 có gió tự nhiên và gió trực tiếp; ứng dụng Mi Home hỗ trợ 100 mức chỉnh tốc độ, góc đảo gió tối đa 140°. Manual nêu Wi-Fi 2,4 GHz IEEE 802.11 b/g/n. Các mức 1–100 của sản phẩm không được tự quy đổi thành mức quạt rời rạc trong HomeMate.",
+        "Lắp đặt và tra cứu": "Mi Smart Standing Fan 2 có thể bố trí dạng quạt bàn hoặc quạt đứng theo cách lắp trong manual. Tra manual BPLDS02DM khi tháo lắp, vệ sinh hoặc khôi phục kết nối; không dùng hướng dẫn của Fan 2S hoặc Fan 2 Pro thay thế. Chưa xác minh lịch bảo dưỡng định kỳ riêng."
+      }
+    },
+    {
+      "id": "xiaomi-space-heater-s", "brand": "Xiaomi", "model": "Mi Smart Space Heater S", "region": "Global 230V", "kind": "flame",
+      "sources": ["https://www.mi.com/global/product/mi-space-heater-s/specs/", "https://www.mi.com/global/product/mi-space-heater-s/"],
+      "sections": {
+        "Thông số": "Mi Smart Space Heater S là máy sưởi đối lưu, công suất định mức 2200 W, nguồn 230 V 50 Hz; kích thước 780 × 216 × 526 mm, nặng 5,7 kg. Công suất định mức không chứng minh máy luôn tiêu thụ 2200 W.",
+        "Điều khiển": "Mi Smart Space Heater S có các mốc nhiệt độ 18, 20, 22, 24, 26 và 28°C. Hẹn giờ trực tiếp trên máy gồm 1, 3, 5 hoặc 9 giờ; ứng dụng hỗ trợ khoảng 0–12 giờ. Kết nối Wi-Fi 2,4 GHz. Đây là chức năng sản phẩm, không phải danh sách API đã tích hợp.",
+        "Giới hạn sử dụng trong mô phỏng": "Hồ sơ chưa xác nhận thiết bị tham chiếu phù hợp lắp ở vị trí máy sưởi phòng tắm trong cảnh 3D. Không suy ra chống nước hoặc khuyến nghị bố trí từ tên phòng. Không lấy nhiệt độ cài đặt làm nhiệt độ phòng; phải tra cảm biến riêng nếu có."
+      }
+    },
+    {
+      "id": "aqara-curtain-e1-track", "brand": "Aqara", "model": "Curtain Driver E1 (Track Version)", "region": "Global", "kind": "curtain", "exclude_device_ids": ["curtain-bed-roller"],
+      "sources": ["https://www.aqara.com/us/product/curtain-driver-e1-track-version", "https://cdn.aqara.com/cdn/website/mainland/static/docs/Curtain-Driver-E1-%28Track%20Version%29_User%20Manual.pdf"],
+      "sections": {
+        "Thông số và tương thích": "Aqara Curtain Driver E1 Track Version là bộ kéo rèm gắn vào ray có sẵn; hỗ trợ ray chữ U/I theo điều kiện lắp của hãng. Tải kéo tối đa hãng công bố 12 kg. Pin sạc 6000 mAh, sạc USB-C; thời lượng phụ thuộc tải rèm và ma sát.",
+        "Kết nối và sử dụng": "Curtain Driver E1 dùng Zigbee 3.0, cần hub Aqara tương thích. Cài đặt trong Aqara Home và thiết lập hành trình theo manual. Manual mô tả một lần nhấn nút để mở, đóng hoặc dừng tùy trạng thái. Không coi bộ kéo rèm ray này là motor rèm cuốn dây hạt.",
+        "Bảo trì và giới hạn": "Manual Curtain Driver E1 yêu cầu ngắt nguồn khi vệ sinh, bảo trì hoặc thay bộ phận. Hồ sơ không cung cấp quy trình sửa motor. Kiểm tra ray, loại con chạy và điều kiện lắp trong manual trước khi chọn phần cứng; hình học mô hình 3D không đủ xác minh khả năng lắp."
+      }
+    },
+    {
+      "id": "aqara-roller-e1", "brand": "Aqara", "model": "Roller Shade Driver E1", "region": "EU/Global", "device_ids": ["curtain-bed-roller"],
+      "sources": ["https://eu.aqara.com/products/aqara-roller-shade-driver-e1", "https://cdn.aqara.com/cdn/website/mainland/static/docs/Roller_Shade_Driver_E1_User_Manual.pdf"],
+      "sections": {
+        "Cơ chế": "Aqara Roller Shade Driver E1 điều khiển dây kéo dạng chuỗi hạt của rèm cuốn. Đây là bộ dẫn động dây hạt, khác Curtain Driver E1 kéo rèm trên ray; không hoán đổi manual giữa hai loại.",
+        "Thông số và kết nối": "Roller Shade Driver E1 sử dụng Zigbee 3.0 và cần hub Aqara Zigbee 3.0. Trang EU nêu kích thước 42 × 37 × 165 mm, khối lượng 234 g, pin lithium không thay thế. Thiết lập các vị trí hành trình theo manual trước khi điều khiển phần trăm mở.",
+        "Giới hạn": "Liên kết với Rèm cuốn phòng ngủ là lựa chọn tham chiếu cho demo, chưa chứng minh rèm thực tế có chuỗi hạt hoặc tương thích cơ khí. Hồ sơ không cung cấp thông số motor rèm âm trần, tải rèm hay mã lỗi không được nguồn xác minh."
+      }
+    },
+    {
+      "id": "tapo-c220-v2", "brand": "TP-Link Tapo", "model": "C220 V2", "region": "Global", "kind": "camera",
+      "sources": ["https://www.tapo.com/en/product/tapo-c220-security-camera/v2/1-pack"],
+      "sections": {
+        "Thông số và tính năng": "Tapo C220 V2 là camera Wi-Fi quay/quét trong nhà, độ phân giải 2K QHD 4 MP. Hãng công bố vùng quay ngang 360°, dọc 114°, hồng ngoại ban đêm tới khoảng 12 m; hỗ trợ âm thanh hai chiều và cảnh báo âm thanh/ánh sáng.",
+        "Lưu trữ": "Tapo C220 V2 hỗ trợ microSD tối đa 512 GB, thẻ mua riêng. Dung lượng tối đa không bảo đảm số ngày lưu cố định; thời gian lưu còn tùy thiết lập ghi. Ghi hình, xem trực tiếp, quay camera và ngắt nguồn là chức năng khác nhau.",
+        "Phạm vi": "C220 V2 được chọn làm tham chiếu camera trong nhà. Không coi tên Camera cửa kính/ban công trong mô phỏng là chứng nhận lắp ngoài trời hoặc chống nước. HomeMate hiện không được phép suy ra đã lưu video thật, có thẻ nhớ hoặc đã tích hợp xem trực tiếp chỉ từ recording=true. Chưa nạp bảng mã lỗi và quy trình khôi phục riêng."
+      }
+    },
+    {
+      "id": "aqara-u200", "brand": "Aqara", "model": "Smart Lock U200", "region": "EU", "kind": "lock",
+      "sources": ["https://eu.aqara.com/products/aqara-smart-lock-u200", "https://www.aqara.com/wp-content/uploads/2024/07/EN_U200-User-Manual-.pdf"],
+      "sections": {
+        "Cơ chế và tương thích": "Aqara Smart Lock U200 là khóa nâng cấp vận hành lõi khóa sẵn có; cần đối chiếu loại lõi và cửa với hướng dẫn tương thích của hãng. Không suy ra lắp được vào mọi cửa chỉ vì cùng loại khóa thông minh.",
+        "Kết nối và truy cập": "U200 hỗ trợ Matter over Thread; ứng dụng Aqara có kết nối Bluetooth. Sản phẩm có các phương thức như vân tay, mã PIN và Apple home key theo điều kiện hệ sinh thái. Tích hợp Matter cần hạ tầng tương thích; đây không phải bằng chứng U200 dùng MQTT trực tiếp.",
+        "Thiết lập và giới hạn": "Thực hiện lắp đặt, hiệu chuẩn và thiết lập truy cập theo manual U200. Trạng thái khóa không chứng minh cánh cửa đã đóng hoặc có người đi qua. HomeMate không tự có quản lý vân tay, PIN hoặc home key vì hồ sơ đã mô tả các chức năng này. Không cung cấp mã truy cập mẫu hay hướng dẫn vượt khóa."
+      }
+    },
+    {
+      "id": "tapo-p110-v1", "brand": "TP-Link Tapo", "model": "P110 V1", "region": "EU 220–240V", "kind": "plug",
+      "sources": ["https://www.tapo.com/en/product/smart-plug/tapo-p110/v1/"],
+      "sections": {
+        "Thông số": "Tapo P110 V1 bản tham chiếu EU dùng nguồn 220–240 V, 50/60 Hz. Trang hãng nêu tải tối đa 3680 W, 16 A và giới hạn motor 1 HP. Không coi giới hạn công suất chung là khả năng đóng cắt mọi loại tải.",
+        "Kết nối và sử dụng": "P110 kết nối Wi-Fi 2,4 GHz IEEE 802.11 b/g/n, không cần hub riêng. Dùng ứng dụng Tapo để ghép nối, điều khiển nguồn, lập lịch và theo dõi điện năng. Nút nguồn và đèn trạng thái có trên thiết bị.",
+        "Phạm vi và sự cố": "Tapo P110 có điều kiện hoạt động công bố 0–35°C, độ ẩm không ngưng tụ. Phải kiểm tra chuẩn phích, tải và đúng biến thể trên nhãn trước khi dùng thực tế. HomeMate mô phỏng không bảo đảm số điện năng là số đo thật của P110; tra nguồn dữ liệu backend. Hồ sơ chưa xác minh mã lỗi hoặc hướng dẫn sửa phần điện."
+      }
+    },
+    {
+      "id": "sonos-era-100", "brand": "Sonos", "model": "Era 100", "region": "Global", "kind": "speaker",
+      "sources": ["https://www.sonos.com/en-us/guides/era100", "https://assets.sonos.com/media-kits/hardware/era-100/era100factsheet.pdf"],
+      "sections": {
+        "Kết nối": "Sonos Era 100 hỗ trợ phát qua Wi-Fi, Bluetooth và Apple AirPlay 2. Nguồn âm thanh analog cần Sonos Line-In Adapter cùng dây phù hợp, không cắm trực tiếp jack 3,5 mm vào USB-C. Không coi loa là thiết bị MQTT gốc.",
+        "Thao tác": "Era 100 có thanh chỉnh âm lượng và điều khiển phát/tạm dừng. Ghép Bluetooth bằng nút ở mặt sau theo user guide; cấu hình hệ thống bằng ứng dụng Sonos. Phát nhạc, tạm dừng và tắt nguồn là trạng thái khác nhau.",
+        "Quyền riêng tư và giới hạn": "Era 100 có điều khiển microphone theo hướng dẫn hãng; tắt micro không phải tắt âm lượng loa. Hồ sơ không xác minh công suất đầu ra RMS, dịch vụ nhạc theo khu vực hoặc bảo hành Việt Nam. HomeMate chưa mặc nhiên có streaming Sonos, AirPlay hay voice Sonos; danh sách điều khiển thực tế phải đọc backend."
+      }
+    },
+    {
+      "id": "samsung-du8000-43", "brand": "Samsung", "model": "UA43DU8000KXXV", "region": "VN", "kind": "tv",
+      "sources": ["https://www.samsung.com/vn/tvs/uhd-4k-tv/du8000-43-inch-crystal-uhd-4k-tizen-os-smart-tv-ua43du8000kxxv/", "https://www.samsung.com/vn/support/model/UA43DU8000KXXV/"],
+      "sections": {
+        "Thông số": "Samsung UA43DU8000KXXV là TV Crystal UHD DU8000 43 inch, bản Việt Nam 2024. Thông số công bố: 4K 3840 × 2160, tần số quét 50 Hz, âm thanh 2 kênh tổng RMS 20 W, hệ điều hành Tizen Smart TV.",
+        "Cổng và sử dụng": "UA43DU8000KXXV có 3 cổng HDMI và 2 USB-A. Chọn đúng nguồn vào khi dùng thiết bị HDMI; khả năng hình ảnh phụ thuộc cả nguồn phát. 20 W là đầu ra âm thanh RMS, không phải công suất điện tiêu thụ của TV.",
+        "Tra cứu và giới hạn": "Trang hỗ trợ UA43DU8000KXXV cung cấp tài liệu và firmware. Chỉ dùng bản cập nhật đúng mã model/khu vực; hồ sơ không hướng dẫn cập nhật tự động. Tính năng ứng dụng, điều khiển mạng và chuyển nguồn chỉ sử dụng qua HomeMate nếu backend có hỗ trợ; không suy ra từ tên Smart TV."
+      }
+    },
+    {
+      "id": "ariston-andris2-top-wifi-30", "brand": "Ariston", "model": "AN2 TOP WIFI 30", "region": "VN", "kind": "droplet",
+      "sources": ["https://www.ariston.com/vi-vn/san-pham/binh-nuoc-nong-gian-tiep/andris/andris2-top-wifi-15-30"],
+      "sections": {
+        "Thông số": "Ariston AN2 TOP WIFI 30 thuộc dòng ANDRIS2 TOP WIFI, bình nước nóng gián tiếp 30 lít. Hãng công bố công suất 2,5 kW, nguồn 220 V; kích thước 447 × 447 × 380 mm, khối lượng tịnh 13 kg.",
+        "Gia nhiệt và vận hành": "AN2 TOP WIFI 30 có thời gian gia nhiệt công bố 40 phút khi chênh nhiệt ΔT=45°C. Đây là điều kiện thử, không phải cam kết mọi lần bật đều đủ nóng sau 40 phút. Nhiệt độ làm việc tối đa 80°C và áp suất tối đa 0,8 MPa là giới hạn kỹ thuật, không phải mức khuyến nghị cài đặt.",
+        "Kết nối và giới hạn": "AN2 TOP WIFI có Wi-Fi, ECO EVO, màn hình cảm ứng và đèn báo nước nóng sẵn sàng; cấp bảo vệ công bố IPX1. Hồ sơ không thay hướng dẫn lắp đặt điện/nước, chống giật hoặc bảo trì của hãng. Không kết luận nước hiện đã nóng từ power=true; HomeMate cần dữ liệu nhiệt độ phù hợp."
+      }
+    }
+  ]
+}

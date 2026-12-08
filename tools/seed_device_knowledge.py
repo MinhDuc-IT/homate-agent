@@ -22,6 +22,64 @@ KINDS = {'snowflake':'Điều hòa', 'bulb':'Đèn', 'fan':'Quạt', 'lock':'Kh�
 def number(value): return f'{value:g}' if isinstance(value, (float,int)) else str(value)
 
 
+def reference_sections(device, identity):
+    """Static guidance about HomeMate semantics, never invented hardware specs."""
+    controls = {control['key']: control for control in device['controls']}
+    paragraphs = [f'## Ý nghĩa trạng thái và hành động của {device["name"]}']
+    meanings = {
+        'power': 'power=true là bật nguồn trong mô phỏng, false là tắt. API dùng turn_on/turn_off. Tắt không có nghĩa mất kết nối; online/offline là trạng thái giao tiếp riêng.',
+        'recording': 'recording=true/false là bật/dừng ghi hình mô phỏng; API dùng start_recording/stop_recording. Dừng ghi hình không phải tắt nguồn, ngắt mạng hoặc xóa video. Không suy ra có bản ghi thật từ trạng thái này.',
+        'temperature': 'temperature là nhiệt độ cài đặt được lưu, không phải nhiệt độ phòng đo được. Thiết bị tắt vẫn có thể giữ mức cài đặt này; muốn biết mức hiện tại phải đọc backend mới.',
+        'brightness': 'brightness là mức sáng điều khiển trong ứng dụng, không phải độ rọi lux đo được. Không suy ra công suất tiêu thụ hay màu ánh sáng từ mức sáng.',
+        'volume': 'volume là mức âm lượng điều khiển, không phải độ ồn dB đo được. Bật nguồn hoặc tăng âm lượng không đồng nghĩa đã phát nhạc; chỉ điều khiển phát/dừng khi controls thực tế có chức năng tương ứng.',
+        'position': 'position là phần trăm mở rèm: 0 đóng, 100 mở hết. Vị trí không phải góc motor, số giây chạy hoặc số centimet; không dùng turn_off thay cho close.',
+        'speed': 'speed là mức tốc độ theo đúng controls của thiết bị; không phải vòng/phút hoặc phần trăm trừ khi cấu hình nói rõ. Với control level có mức 0, mức 0 là tắt.',
+        'locked': 'locked là trạng thái khóa được lưu; khóa/mở khóa khác bật/tắt nguồn. Không suy ra cửa đang đóng/mở hoặc có người đi qua chỉ từ locked.',
+        'mode': 'mode là mã chế độ trong các lựa chọn đã liệt kê. Chỉ chọn giá trị có trong controls; cùng tên loại thiết bị không bảo đảm có cùng chế độ.',
+        'playing': 'playing là trạng thái phát mô phỏng. Tạm dừng khác tắt nguồn; không suy ra nội dung, nguồn nhạc hoặc dịch vụ streaming nếu chưa có thông tin đó.',
+    }
+    for key in controls:
+        if key in meanings:
+            paragraphs.append(f'{identity}: {meanings[key]}')
+    if 'power' not in controls:
+        paragraphs.append(f'{identity} không có control power trong cấu hình này. Không gửi turn_off/turn_on như một nút nguồn chung. '
+            'Quạt có control level chứa mức 0 có thể bật/tắt qua mức tốc độ; các chức năng khác như dừng ghi hình, đóng rèm hoặc khóa cửa không tự tương đương tắt nguồn.')
+    paragraphs.append(f'## Ví dụ yêu cầu cho {device["name"]}')
+    if 'power' in controls:
+        paragraphs.append(f'Với {identity}, ví dụ yêu cầu rõ: “Bật {device["name"]}”, “Tắt {device["name"]}”. Đây là ví dụ cách nói, không phải trạng thái hay yêu cầu cần tự thực hiện.')
+    if 'recording' in controls:
+        paragraphs.append(f'Với {identity}, nói “Bắt đầu ghi hình {device["name"]}” hoặc “Dừng ghi hình {device["name"]}”. Nếu chỉ nói “tắt camera”, cần làm rõ có muốn dừng ghi hình không; không tự thay ý nghĩa.')
+    for key, control in controls.items():
+        if control['type'] in {'range', 'step'}:
+            paragraphs.append(f'Với {identity}, khi chỉnh {control["label"]}, nêu giá trị trong khoảng {number(control["min"])}–{number(control["max"])} {control.get("unit") or ""} và đúng bước đã liệt kê. '
+                f'Ví dụ “Đặt {control["label"].lower()} {device["name"]} ở mức {number(control["min"])}”. Ví dụ là giá trị hợp lệ theo cấu hình, không phải mức khuyến nghị sử dụng thực tế.')
+        elif control['type'] == 'enum':
+            choices = ', '.join(option['label'] for option in control['options'])
+            paragraphs.append(f'Với {identity}, khi chọn {control["label"]}, nói rõ một lựa chọn: {choices}. Không tự đoán lựa chọn cho câu “chỉnh hợp lý”.')
+        elif control['type'] == 'level':
+            paragraphs.append(f'Với {identity}, khi chỉnh {control["label"]}, chọn đúng mức {", ".join(map(str, control["levels"]))}. Không quy đổi tùy ý từ phần trăm sang mức rời rạc.')
+    paragraphs += [f'## Kết nối và kiểm tra kết quả của {device["name"]}',
+        f'{identity}: adapter simulator mô phỏng trong hệ thống; adapter MQTT gửi yêu cầu tới thiết bị MQTT tương ứng, có thể là container giả lập, không mặc nhiên là phần cứng thật. '
+        'Xem adapter và trạng thái kết nối từ backend hiện tại; tài liệu không xác nhận thiết bị này đang dùng adapter nào.',
+        f'{identity}: gửi yêu cầu, chuẩn bị kế hoạch hoặc chờ duyệt chưa phải thực thi thành công. Với MQTT, cần kết quả phản hồi/ACK và trạng thái backend; timeout hoặc mất kết nối không chứng minh thao tác đã thành công. '
+        'Không tự gửi lặp liên tục khi chưa rõ kết quả; tra cứu trạng thái trước khi thử lại.',
+        f'{identity}: nếu offline, kiểm tra service/thiết bị, broker MQTT và cấu hình kết nối tương ứng. Với simulator, kiểm tra backend và adapter. '
+        'Nếu dữ liệu lần cuối còn lưu, phải nói đó là trạng thái đã lưu, không coi là số đo mới hoặc thiết bị đang online.',
+        f'{identity}: mô hình 3D chỉ minh họa trạng thái đã đồng bộ. Hiệu ứng 3D không chứng minh thiết bị vật lý đã hoạt động, không thay thế kết quả backend. '
+        'Nếu giao diện và mô hình khác nhau, đọc lại state backend rồi kiểm tra binding và luồng đồng bộ.',
+        f'## Câu hỏi thường gặp về {device["name"]}',
+        f'{identity}: vì sao lệnh bị từ chối? Đối chiếu control, giá trị, bước chỉnh, điều kiện thao tác, quyền và xung đột từ backend. '
+        'Không tự vượt kiểm tra bằng đổi ID, chia nhỏ kế hoạch hay thay hành động khác nghĩa.',
+        f'{identity}: vì sao phải xác nhận? Backend quyết định theo chính sách thực thi và phạm vi kế hoạch, không phải mọi lệnh đều cần duyệt. '
+        'Nếu toàn bộ kế hoạch bị từ chối thì không nói phần còn lại đang chạy. Khi có phần không hỗ trợ, hỏi rõ phương án trước khi bỏ phần đó.',
+        f'{identity}: hỏi trạng thái, điện năng hoặc có đang hoạt động không phải đọc backend mới. Hỏi giới hạn, ý nghĩa thông số và cách dùng có thể tra tài liệu này. '
+        'Không lấy thông số giả định trong ví dụ làm trạng thái thực tế.',
+        f'## Thông tin chưa được xác minh của {device["name"]}',
+        f'{identity}: chưa có hãng, model phần cứng, serial, firmware, điện áp, công suất định mức, chuẩn Wi-Fi/Zigbee/Bluetooth, địa chỉ mạng, chứng nhận, bảo hành hoặc manual nhà sản xuất được xác minh. '
+        'Không suy ra các thông tin đó từ tên thiết bị, adapter MQTT hay mô hình 3D. Muốn bổ sung cần tài liệu đúng hãng/model và liên kết với đúng device_id.']
+    return paragraphs
+
+
 def render(device, room):
     name, identifier = device['name'], device['id']
     controls = device['controls']
@@ -57,7 +115,7 @@ def render(device, room):
     if device['kind'] == 'snowflake':
         paragraphs += [f'{identity}: chế độ cool được ứng dụng đặt nhãn Làm lạnh; dry là Hút ẩm; fan là Quạt. '
             'Đây là các lựa chọn chế độ trong mô phỏng, không phải xác nhận hiệu năng của điều hòa thực tế.']
-        if 'fan' not in keys:
+        if 'speed' not in keys:
             paragraphs.append(f'{identity} không có control thay đổi tốc độ quạt riêng. Chế độ fan (Quạt) trong mục Chế độ không đồng nghĩa có nút điều chỉnh tốc độ quạt.')
     if device['kind'] == 'bulb' and 'brightness' not in keys:
         paragraphs.append(f'{identity} chỉ có bật/tắt nguồn, chưa có control chỉnh độ sáng. Không áp dụng hướng dẫn dimming của đèn khác cho thiết bị này.')
@@ -87,6 +145,7 @@ def render(device, room):
         f'Tài liệu {identity} không lưu trạng thái đang bật/tắt, nhiệt độ đang đặt, vị trí hiện tại hoặc điện năng hôm nay. '
         'Các thông tin thay đổi theo thời gian phải tra cứu qua backend tools.',
         f'Nguồn biên soạn: snapshot backend HomeMate (tên, phòng, loại, controls) và quy tắc điều khiển trong mã nguồn ứng dụng. Mã cấu hình: {digest}.']
+    paragraphs += reference_sections(device, identity)
     return '\n\n'.join(paragraphs)+'\n'
 
 

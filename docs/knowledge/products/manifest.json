@@ -1,0 +1,205 @@
+[
+  {
+    "product_id": "daikin-ftkf25zvmv",
+    "filename": "reference-daikin-ftkf25zvmv.md",
+    "brand": "Daikin",
+    "model": "FTKF25ZVMV/RKF25ZVMV",
+    "assignment_type": "simulation_reference",
+    "verified_at": "2026-12-03",
+    "source_urls": [
+      "https://www.daikin.com.vn/shop/san-pham/loai-2-dan-roi/dieu-hoa-inverter-ftkf25zvmv-1hp",
+      "https://www.daikin.com.vn/truyen-thong/tin-tuc/huong-dan-su-dung-hieu-qua-remote-dieu-hoa-daikin-ftkf-ftkb"
+    ],
+    "device_ids": [
+      "ac-bed",
+      "ac-living",
+      "ac-office"
+    ]
+  },
+  {
+    "product_id": "tapo-l530e-v1",
+    "filename": "reference-tapo-l530e-v1.md",
+    "brand": "TP-Link Tapo",
+    "model": "L530E V1",
+    "assignment_type": "simulation_reference",
+    "verified_at": "2026-12-03",
+    "source_urls": [
+      "https://www.tapo.com/en/product/tapo-l530e-smart-light-bulb/v1/1-pack",
+      "https://www.tapo.com/en/product/tapo-l530e-smart-light-bulb/v1/1-pack/specs"
+    ],
+    "device_ids": [
+      "light-balcony",
+      "light-bath",
+      "light-bath-mirror",
+      "light-bed",
+      "light-bed-2",
+      "light-kitchen",
+      "light-living",
+      "light-living-3",
+      "light-living-5",
+      "light-living-6",
+      "light-living-7",
+      "light-living-8",
+      "light-office"
+    ]
+  },
+  {
+    "product_id": "xiaomi-standing-fan-2",
+    "filename": "reference-xiaomi-standing-fan-2.md",
+    "brand": "Xiaomi",
+    "model": "Mi Smart Standing Fan 2 / BPLDS02DM",
+    "assignment_type": "simulation_reference",
+    "verified_at": "2026-12-03",
+    "source_urls": [
+      "https://www.mi.com/global/product/mi-smart-standing-fan-2/specs/",
+      "https://www.mi.com/global/product/mi-smart-standing-fan-2/",
+      "https://cdn.azams0.fds.api.mi-img.com/xiaomi-b2c-i18n-upload/User-Guide-Upload-mi.com/Personal_Care/30663-Mi-Smart-Standing-Fan2-UserGuide-EU.pdf"
+    ],
+    "device_ids": [
+      "fan-bath",
+      "fan-bed",
+      "fan-kitchen"
+    ]
+  },
+  {
+    "product_id": "xiaomi-space-heater-s",
+    "filename": "reference-xiaomi-space-heater-s.md",
+    "brand": "Xiaomi",
+    "model": "Mi Smart Space Heater S",
+    "assignment_type": "simulation_reference",
+    "verified_at": "2026-12-03",
+    "source_urls": [
+      "https://www.mi.com/global/product/mi-space-heater-s/specs/",
+      "https://www.mi.com/global/product/mi-space-heater-s/"
+    ],
+    "device_ids": [
+      "heater-living"
+    ]
+  },
+  {
+    "product_id": "aqara-curtain-e1-track",
+    "filename": "reference-aqara-curtain-e1-track.md",
+    "brand": "Aqara",
+    "model": "Curtain Driver E1 (Track Version)",
+    "assignment_type": "simulation_reference",
+    "verified_at": "2026-12-03",
+    "source_urls": [
+      "https://www.aqara.com/us/product/curtain-driver-e1-track-version",
+      "https://cdn.aqara.com/cdn/website/mainland/static/docs/Curtain-Driver-E1-%28Track%20Version%29_User%20Manual.pdf"
+    ],
+    "device_ids": [
+      "curtain",
+      "curtain-bath",
+      "curtain-kitchen",
+      "curtain-living"
+    ]
+  },
+  {
+    "product_id": "aqara-roller-e1",
+    "filename": "reference-aqara-roller-e1.md",
+    "brand": "Aqara",
+    "model": "Roller Shade Driver E1",
+    "assignment_type": "simulation_reference",
+    "verified_at": "2026-12-03",
+    "source_urls": [
+      "https://eu.aqara.com/products/aqara-roller-shade-driver-e1",
+      "https://cdn.aqara.com/cdn/website/mainland/static/docs/Roller_Shade_Driver_E1_User_Manual.pdf"
+    ],
+    "device_ids": [
+      "curtain-bed-roller"
+    ]
+  },
+  {
+    "product_id": "tapo-c220-v2",
+    "filename": "reference-tapo-c220-v2.md",
+    "brand": "TP-Link Tapo",
+    "model": "C220 V2",
+    "assignment_type": "simulation_reference",
+    "verified_at": "2026-12-03",
+    "source_urls": [
+      "https://www.tapo.com/en/product/tapo-c220-security-camera/v2/1-pack"
+    ],
+    "device_ids": [
+      "cam-balcony",
+      "cam-bed",
+      "cam-entrance",
+      "cam-kitchen",
+      "cam-living",
+      "cam-tv"
+    ]
+  },
+  {
+    "product_id": "aqara-u200",
+    "filename": "reference-aqara-u200.md",
+    "brand": "Aqara",
+    "model": "Smart Lock U200",
+    "assignment_type": "simulation_reference",
+    "verified_at": "2026-12-03",
+    "source_urls": [
+      "https://eu.aqara.com/products/aqara-smart-lock-u200",
+      "https://www.aqara.com/wp-content/uploads/2024/07/EN_U200-User-Manual-.pdf"
+    ],
+    "device_ids": [
+      "door"
+    ]
+  },
+  {
+    "product_id": "tapo-p110-v1",
+    "filename": "reference-tapo-p110-v1.md",
+    "brand": "TP-Link Tapo",
+    "model": "P110 V1",
+    "assignment_type": "simulation_reference",
+    "verified_at": "2026-12-03",
+    "source_urls": [
+      "https://www.tapo.com/en/product/smart-plug/tapo-p110/v1/"
+    ],
+    "device_ids": [
+      "plug-kitchen",
+      "plug-office"
+    ]
+  },
+  {
+    "product_id": "sonos-era-100",
+    "filename": "reference-sonos-era-100.md",
+    "brand": "Sonos",
+    "model": "Era 100",
+    "assignment_type": "simulation_reference",
+    "verified_at": "2026-12-03",
+    "source_urls": [
+      "https://www.sonos.com/en-us/guides/era100",
+      "https://assets.sonos.com/media-kits/hardware/era-100/era100factsheet.pdf"
+    ],
+    "device_ids": [
+      "speaker-living"
+    ]
+  },
+  {
+    "product_id": "samsung-du8000-43",
+    "filename": "reference-samsung-du8000-43.md",
+    "brand": "Samsung",
+    "model": "UA43DU8000KXXV",
+    "assignment_type": "simulation_reference",
+    "verified_at": "2026-12-03",
+    "source_urls": [
+      "https://www.samsung.com/vn/tvs/uhd-4k-tv/du8000-43-inch-crystal-uhd-4k-tizen-os-smart-tv-ua43du8000kxxv/",
+      "https://www.samsung.com/vn/support/model/UA43DU8000KXXV/"
+    ],
+    "device_ids": [
+      "tv-living"
+    ]
+  },
+  {
+    "product_id": "ariston-andris2-top-wifi-30",
+    "filename": "reference-ariston-andris2-top-wifi-30.md",
+    "brand": "Ariston",
+    "model": "AN2 TOP WIFI 30",
+    "assignment_type": "simulation_reference",
+    "verified_at": "2026-12-03",
+    "source_urls": [
+      "https://www.ariston.com/vi-vn/san-pham/binh-nuoc-nong-gian-tiep/andris/andris2-top-wifi-15-30"
+    ],
+    "device_ids": [
+      "heater-bath"
+    ]
+  }
+]

@@ -2,6 +2,10 @@
 
 `rag-service` sở hữu toàn bộ ingestion, chia đoạn, embedding local, lưu/tìm vector, metadata và file tài liệu. Không còn `embedding-service` riêng hoặc trang Knowledge trên giao diện. Chat và Aura vẫn hiển thị nguồn đã truy xuất.
 
+## Kiến thức thiết bị và model tham chiếu
+
+Ngoài hướng dẫn mô phỏng trong `docs/knowledge/devices`, bộ [hồ sơ sản phẩm tham chiếu](knowledge/products/README.md) có 12 model thật với nguồn hãng, ngày kiểm tra và liên kết cho 37 thiết bị của snapshot hiện tại. Chạy `tools/seed_product_knowledge.py --ingest` để nạp hoặc cập nhật; script hỏi PIN hoặc dùng `HOMATE_ACCESS_TOKEN`. Hồ sơ không thay đổi hãng/model vật lý, adapter hoặc controls backend. Các khả năng của sản phẩm chỉ phục vụ kiến thức; thao tác thực vẫn phải kiểm tra backend. Không cần migration DB.
+
 ## Cấu trúc theo luồng RAG
 
 ```text
