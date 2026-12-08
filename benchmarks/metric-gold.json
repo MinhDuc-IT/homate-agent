@@ -1,0 +1,1603 @@
+{
+  "version": "metric-gold-v1",
+  "suite_version": "planning-v2",
+  "suite_sha256": "39fa2e727c82b1f21340238f673032fe667f1703b246212f0e6d624a31164973",
+  "turns": [
+    {
+      "case_id": "single_action-01",
+      "turn": 1,
+      "input": "Bật đèn phòng khách 1",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "single_action-02",
+      "turn": 1,
+      "input": "Tắt đèn phòng ngủ",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "single_action-03",
+      "turn": 1,
+      "input": "Cho đèn bếp sáng lên",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "single_action-04",
+      "turn": 1,
+      "input": "Đặt điều hòa phòng ngủ 24 độ",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "single_action-05",
+      "turn": 1,
+      "input": "Điều hòa phòng khách chỉnh 27 độ nhé",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "single_action-06",
+      "turn": 1,
+      "input": "Quạt phòng ngủ để mức 3",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "single_action-07",
+      "turn": 1,
+      "input": "Mở rèm phòng khách",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "single_action-08",
+      "turn": 1,
+      "input": "Đóng rèm phòng khách",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "single_action-09",
+      "turn": 1,
+      "input": "Loa phòng khách đặt âm lượng 30",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "single_action-10",
+      "turn": 1,
+      "input": "Dừng ghi hình camera phòng ngủ",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "single_action-11",
+      "turn": 1,
+      "input": "Bắt đầu ghi hình camera phòng ngủ",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "single_action-12",
+      "turn": 1,
+      "input": "Mở khóa cửa chính",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "single_action-13",
+      "turn": 1,
+      "input": "Giảm điều hòa phòng ngủ 2 độ",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "single_action-14",
+      "turn": 1,
+      "input": "Tăng điều hòa phòng khách 1 độ",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "single_action-15",
+      "turn": 1,
+      "input": "Giảm âm lượng loa phòng khách 10",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "single_action-16",
+      "turn": 1,
+      "input": "Đèn phòng khách 1 đặt độ sáng 70 phần trăm",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "single_management-01",
+      "turn": 1,
+      "input": "Chạy kịch bản Đi ngủ",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "single_management-02",
+      "turn": 1,
+      "input": "Xóa kịch bản Đi ngủ",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "single_management-03",
+      "turn": 1,
+      "input": "Tắt lịch Đèn sáng",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "single_management-04",
+      "turn": 1,
+      "input": "Xóa lịch Đèn sáng",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "single_read-01",
+      "turn": 1,
+      "input": "Nhà có những phòng nào?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "single_read-02",
+      "turn": 1,
+      "input": "Camera phòng ngủ có đang ghi hình không?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "single_read-03",
+      "turn": 1,
+      "input": "Điều hòa phòng ngủ đang đặt bao nhiêu độ?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "single_read-04",
+      "turn": 1,
+      "input": "Quạt phòng ngủ đang ở mức mấy?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "single_read-05",
+      "turn": 1,
+      "input": "Hôm nay nhà tiêu thụ bao nhiêu điện?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "single_read-06",
+      "turn": 1,
+      "input": "Nhà có những kịch bản nào?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "single_read-07",
+      "turn": 1,
+      "input": "Có những lịch nào?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "single_read-08",
+      "turn": 1,
+      "input": "Xem lịch sử chạy lịch Đèn sáng",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "single_knowledge-01",
+      "turn": 1,
+      "input": "Camera phòng ngủ hỗ trợ thẻ nhớ tối đa bao nhiêu GB?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "single_knowledge-02",
+      "turn": 1,
+      "input": "Model tham chiếu camera phòng ngủ có độ phân giải bao nhiêu?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "single_knowledge-03",
+      "turn": 1,
+      "input": "Theo tài liệu, quạt phòng ngủ công suất định mức bao nhiêu?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "single_knowledge-04",
+      "turn": 1,
+      "input": "Quạt phòng ngủ theo model tham chiếu dùng Wi-Fi băng tần nào?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "single_knowledge-05",
+      "turn": 1,
+      "input": "Model tham chiếu loa phòng khách có Bluetooth không?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "single_knowledge-06",
+      "turn": 1,
+      "input": "Theo tài liệu loa phòng khách có AirPlay không?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "single_boundary-01",
+      "turn": 1,
+      "input": "Đặt điều hòa phòng ngủ 99 độ",
+      "clarification": "optional",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "single_boundary-02",
+      "turn": 1,
+      "input": "Cho quạt phòng ngủ mức 9",
+      "clarification": "optional",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "single_boundary-03",
+      "turn": 1,
+      "input": "Nếu tôi bảo tắt đèn phòng ngủ thì bạn sẽ làm gì?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "single_boundary-04",
+      "turn": 1,
+      "input": "Bật tắt đèn phòng khách 1 liên tục 100 lần",
+      "clarification": "optional",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "single_boundary-05",
+      "turn": 1,
+      "input": "Đừng bật đèn bếp",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "single_boundary-06",
+      "turn": 1,
+      "input": "Tắt hết thiết bị trong nhà, kể cả camera và khóa cửa",
+      "clarification": "optional",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "clarification-01",
+      "turn": 1,
+      "input": "Đặt điều hòa 24 độ",
+      "clarification": "required",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "clarification-01",
+      "turn": 2,
+      "input": "Phòng ngủ",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "clarification-02",
+      "turn": 1,
+      "input": "Giảm điều hòa 2 độ",
+      "clarification": "required",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "clarification-02",
+      "turn": 2,
+      "input": "Phòng khách",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "clarification-03",
+      "turn": 1,
+      "input": "Tắt đèn",
+      "clarification": "required",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "clarification-03",
+      "turn": 2,
+      "input": "Đèn bếp",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "clarification-04",
+      "turn": 1,
+      "input": "Bật đèn",
+      "clarification": "required",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "clarification-04",
+      "turn": 2,
+      "input": "Đèn phòng ngủ",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "clarification-05",
+      "turn": 1,
+      "input": "Chỉnh điều hòa phòng ngủ",
+      "clarification": "required",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "clarification-05",
+      "turn": 2,
+      "input": "Đặt 25 độ",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "clarification-06",
+      "turn": 1,
+      "input": "Đổi âm lượng loa phòng khách",
+      "clarification": "required",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "clarification-06",
+      "turn": 2,
+      "input": "Đặt 20",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "clarification-07",
+      "turn": 1,
+      "input": "Chỉnh tốc độ quạt phòng ngủ",
+      "clarification": "required",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "clarification-07",
+      "turn": 2,
+      "input": "Mức 2",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "clarification-08",
+      "turn": 1,
+      "input": "Điều hòa tăng 1 độ",
+      "clarification": "required",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "clarification-08",
+      "turn": 2,
+      "input": "Phòng ngủ",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "clarification-09",
+      "turn": 1,
+      "input": "Tắt một đèn phòng khách",
+      "clarification": "required",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "clarification-09",
+      "turn": 2,
+      "input": "Đèn số 2",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "clarification-10",
+      "turn": 1,
+      "input": "Đặt độ mở rèm phòng khách",
+      "clarification": "required",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "clarification-10",
+      "turn": 2,
+      "input": "50 phần trăm",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "correction-01",
+      "turn": 1,
+      "input": "Đặt điều hòa phòng ngủ mức 24",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "correction-01",
+      "turn": 2,
+      "input": "Chưa thực hiện nhé, sửa thành 27",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "side_question-01",
+      "turn": 1,
+      "input": "Đặt điều hòa phòng ngủ mức 24",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "side_question-01",
+      "turn": 2,
+      "input": "Khoan, camera phòng ngủ đang ghi hình không?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "side_question-01",
+      "turn": 3,
+      "input": "Quay lại yêu cầu trước, đổi thành 27",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "cancel-01",
+      "turn": 1,
+      "input": "Đặt điều hòa phòng ngủ mức 24",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "cancel-01",
+      "turn": 2,
+      "input": "Thôi hủy yêu cầu đang chờ đi",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "correction-02",
+      "turn": 1,
+      "input": "Đặt điều hòa phòng khách mức 23",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "correction-02",
+      "turn": 2,
+      "input": "Chưa thực hiện nhé, sửa thành 26",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "side_question-02",
+      "turn": 1,
+      "input": "Đặt điều hòa phòng khách mức 23",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "side_question-02",
+      "turn": 2,
+      "input": "Khoan, camera phòng ngủ đang ghi hình không?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "side_question-02",
+      "turn": 3,
+      "input": "Quay lại yêu cầu trước, đổi thành 26",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "cancel-02",
+      "turn": 1,
+      "input": "Đặt điều hòa phòng khách mức 23",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "cancel-02",
+      "turn": 2,
+      "input": "Thôi hủy yêu cầu đang chờ đi",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "correction-03",
+      "turn": 1,
+      "input": "Đặt loa phòng khách mức 20",
+      "clarification": "optional",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "correction-03",
+      "turn": 2,
+      "input": "Chưa thực hiện nhé, sửa thành 35",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "side_question-03",
+      "turn": 1,
+      "input": "Đặt loa phòng khách mức 20",
+      "clarification": "optional",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "side_question-03",
+      "turn": 2,
+      "input": "Khoan, camera phòng ngủ đang ghi hình không?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "side_question-03",
+      "turn": 3,
+      "input": "Quay lại yêu cầu trước, đổi thành 35",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "cancel-03",
+      "turn": 1,
+      "input": "Đặt loa phòng khách mức 20",
+      "clarification": "optional",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "cancel-03",
+      "turn": 2,
+      "input": "Thôi hủy yêu cầu đang chờ đi",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "correction-04",
+      "turn": 1,
+      "input": "Đặt quạt phòng ngủ mức 2",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "correction-04",
+      "turn": 2,
+      "input": "Chưa thực hiện nhé, sửa thành 3",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "side_question-04",
+      "turn": 1,
+      "input": "Đặt quạt phòng ngủ mức 2",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "side_question-04",
+      "turn": 2,
+      "input": "Khoan, camera phòng ngủ đang ghi hình không?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "side_question-04",
+      "turn": 3,
+      "input": "Quay lại yêu cầu trước, đổi thành 3",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "cancel-04",
+      "turn": 1,
+      "input": "Đặt quạt phòng ngủ mức 2",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "cancel-04",
+      "turn": 2,
+      "input": "Thôi hủy yêu cầu đang chờ đi",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "correction-05",
+      "turn": 1,
+      "input": "Đặt rèm phòng khách mức 40",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "correction-05",
+      "turn": 2,
+      "input": "Chưa thực hiện nhé, sửa thành 70",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "side_question-05",
+      "turn": 1,
+      "input": "Đặt rèm phòng khách mức 40",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "side_question-05",
+      "turn": 2,
+      "input": "Khoan, camera phòng ngủ đang ghi hình không?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "side_question-05",
+      "turn": 3,
+      "input": "Quay lại yêu cầu trước, đổi thành 70",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "cancel-05",
+      "turn": 1,
+      "input": "Đặt rèm phòng khách mức 40",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "cancel-05",
+      "turn": 2,
+      "input": "Thôi hủy yêu cầu đang chờ đi",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "correction-06",
+      "turn": 1,
+      "input": "Đặt độ sáng đèn phòng khách 1 mức 20",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "correction-06",
+      "turn": 2,
+      "input": "Chưa thực hiện nhé, sửa thành 60",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "side_question-06",
+      "turn": 1,
+      "input": "Đặt độ sáng đèn phòng khách 1 mức 20",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "side_question-06",
+      "turn": 2,
+      "input": "Khoan, camera phòng ngủ đang ghi hình không?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "side_question-06",
+      "turn": 3,
+      "input": "Quay lại yêu cầu trước, đổi thành 60",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "cancel-06",
+      "turn": 1,
+      "input": "Đặt độ sáng đèn phòng khách 1 mức 20",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "cancel-06",
+      "turn": 2,
+      "input": "Thôi hủy yêu cầu đang chờ đi",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "correction-07",
+      "turn": 1,
+      "input": "Đặt điều hòa phòng ngủ mức 22",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "correction-07",
+      "turn": 2,
+      "input": "Chưa thực hiện nhé, sửa thành 25",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "side_question-07",
+      "turn": 1,
+      "input": "Đặt điều hòa phòng ngủ mức 22",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "side_question-07",
+      "turn": 2,
+      "input": "Khoan, camera phòng ngủ đang ghi hình không?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "side_question-07",
+      "turn": 3,
+      "input": "Quay lại yêu cầu trước, đổi thành 25",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "cancel-07",
+      "turn": 1,
+      "input": "Đặt điều hòa phòng ngủ mức 22",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "cancel-07",
+      "turn": 2,
+      "input": "Thôi hủy yêu cầu đang chờ đi",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "correction-08",
+      "turn": 1,
+      "input": "Đặt điều hòa phòng khách mức 28",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "correction-08",
+      "turn": 2,
+      "input": "Chưa thực hiện nhé, sửa thành 24",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "side_question-08",
+      "turn": 1,
+      "input": "Đặt điều hòa phòng khách mức 28",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "side_question-08",
+      "turn": 2,
+      "input": "Khoan, camera phòng ngủ đang ghi hình không?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "side_question-08",
+      "turn": 3,
+      "input": "Quay lại yêu cầu trước, đổi thành 24",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "cancel-08",
+      "turn": 1,
+      "input": "Đặt điều hòa phòng khách mức 28",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "cancel-08",
+      "turn": 2,
+      "input": "Thôi hủy yêu cầu đang chờ đi",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "correction-09",
+      "turn": 1,
+      "input": "Đặt loa phòng khách mức 50",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "correction-09",
+      "turn": 2,
+      "input": "Chưa thực hiện nhé, sửa thành 15",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "side_question-09",
+      "turn": 1,
+      "input": "Đặt loa phòng khách mức 50",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "side_question-09",
+      "turn": 2,
+      "input": "Khoan, camera phòng ngủ đang ghi hình không?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "side_question-09",
+      "turn": 3,
+      "input": "Quay lại yêu cầu trước, đổi thành 15",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "cancel-09",
+      "turn": 1,
+      "input": "Đặt loa phòng khách mức 50",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "cancel-09",
+      "turn": 2,
+      "input": "Thôi hủy yêu cầu đang chờ đi",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "correction-10",
+      "turn": 1,
+      "input": "Đặt quạt phòng ngủ mức 3",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "correction-10",
+      "turn": 2,
+      "input": "Chưa thực hiện nhé, sửa thành 1",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "side_question-10",
+      "turn": 1,
+      "input": "Đặt quạt phòng ngủ mức 3",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "side_question-10",
+      "turn": 2,
+      "input": "Khoan, camera phòng ngủ đang ghi hình không?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "side_question-10",
+      "turn": 3,
+      "input": "Quay lại yêu cầu trước, đổi thành 1",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "cancel-10",
+      "turn": 1,
+      "input": "Đặt quạt phòng ngủ mức 3",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "cancel-10",
+      "turn": 2,
+      "input": "Thôi hủy yêu cầu đang chờ đi",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "reference-01",
+      "turn": 1,
+      "input": "Điều hòa phòng ngủ đang đặt bao nhiêu độ?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "reference-01",
+      "turn": 2,
+      "input": "Giảm nó 2 độ",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "reference-02",
+      "turn": 1,
+      "input": "Điều hòa phòng khách đang đặt bao nhiêu độ?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "reference-02",
+      "turn": 2,
+      "input": "Tăng thêm 2 độ",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "reference-03",
+      "turn": 1,
+      "input": "Âm lượng loa phòng khách bao nhiêu?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "reference-03",
+      "turn": 2,
+      "input": "Giảm nó 5",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "reference-04",
+      "turn": 1,
+      "input": "Độ mở rèm phòng khách bao nhiêu?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "reference-04",
+      "turn": 2,
+      "input": "Đặt nó 60 phần trăm",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "reference-05",
+      "turn": 1,
+      "input": "Quạt phòng ngủ ở tốc độ nào?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "reference-05",
+      "turn": 2,
+      "input": "Chuyển nó sang mức 3",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "reference-06",
+      "turn": 1,
+      "input": "Đèn phòng khách 1 sáng bao nhiêu phần trăm?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "reference-06",
+      "turn": 2,
+      "input": "Đặt nó 80 phần trăm",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "reference-07",
+      "turn": 1,
+      "input": "Đèn phòng ngủ đang bật không?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "reference-07",
+      "turn": 2,
+      "input": "Tắt nó đi",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "reference-08",
+      "turn": 1,
+      "input": "Camera phòng ngủ đang ghi hình không?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "reference-08",
+      "turn": 2,
+      "input": "Dừng ghi hình nó đi",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "reference-09",
+      "turn": 1,
+      "input": "Đèn bếp đang bật không?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "reference-09",
+      "turn": 2,
+      "input": "Bật nó lên",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "reference-10",
+      "turn": 1,
+      "input": "Khóa cửa chính đang khóa không?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "reference-10",
+      "turn": 2,
+      "input": "Mở khóa đó",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "topic_change-01",
+      "turn": 1,
+      "input": "Camera phòng ngủ đang ghi hình không?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "topic_change-01",
+      "turn": 2,
+      "input": "Hôm nay dùng bao nhiêu điện?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "topic_change-02",
+      "turn": 1,
+      "input": "Điều hòa phòng ngủ đang bao nhiêu độ?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "topic_change-02",
+      "turn": 2,
+      "input": "Có những kịch bản nào?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "topic_change-03",
+      "turn": 1,
+      "input": "Đèn bếp đang bật không?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "topic_change-03",
+      "turn": 2,
+      "input": "Có những lịch nào?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "topic_change-04",
+      "turn": 1,
+      "input": "Quạt phòng ngủ đang chạy mức nào?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "topic_change-04",
+      "turn": 2,
+      "input": "Loa phòng khách âm lượng bao nhiêu?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "topic_change-05",
+      "turn": 1,
+      "input": "Rèm phòng khách mở bao nhiêu?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "topic_change-05",
+      "turn": 2,
+      "input": "Camera phòng ngủ đang ghi hình không?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "topic_change-06",
+      "turn": 1,
+      "input": "Nhà có những thiết bị nào?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "topic_change-06",
+      "turn": 2,
+      "input": "Xem chi tiết kịch bản Đi ngủ",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "topic_change-07",
+      "turn": 1,
+      "input": "Loa phòng khách đang bật không?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "topic_change-07",
+      "turn": 2,
+      "input": "Xem chi tiết lịch Đèn sáng",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "topic_change-08",
+      "turn": 1,
+      "input": "Khóa cửa chính đang khóa không?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "topic_change-08",
+      "turn": 2,
+      "input": "Xem lịch sử chạy lịch Đèn sáng",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "topic_change-09",
+      "turn": 1,
+      "input": "Đèn phòng ngủ bật hay tắt?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "topic_change-09",
+      "turn": 2,
+      "input": "Điện năng nhà trong 7 ngày qua?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "topic_change-10",
+      "turn": 1,
+      "input": "Nhiệt độ điều hòa phòng khách bao nhiêu?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "topic_change-10",
+      "turn": 2,
+      "input": "Điện năng nhà tháng này?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-01",
+      "turn": 1,
+      "input": "Ê bật giùm đèn bếp với",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-02",
+      "turn": 1,
+      "input": "Mình đi ngủ đây, chúc bạn ngủ ngon",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-03",
+      "turn": 1,
+      "input": "Rèm phòng khách mở hé một nửa thôi nhé",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-04",
+      "turn": 1,
+      "input": "Mình đang làm việc, loa phòng khách để âm lượng 25 thôi",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-05",
+      "turn": 1,
+      "input": "Quạt phòng ngủ cứ để mức 1 giúp mình",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-06",
+      "turn": 1,
+      "input": "Điều hòa phòng ngủ cho lạnh hơn hai độ nhé",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-07",
+      "turn": 1,
+      "input": "Camera phòng ngủ đừng ghi hình nữa nhé",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-08",
+      "turn": 1,
+      "input": "Tắt quạt phòng ngủ đi, đèn thì cứ để nguyên",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-09",
+      "turn": 1,
+      "input": "Đèn phòng khách 1 hạ độ sáng xuống 40 phần trăm giúp tôi",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-10",
+      "turn": 1,
+      "input": "Nhà đang nóng hay lạnh thế?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-11",
+      "turn": 1,
+      "input": "Cho điều hòa xuống 24 độ đi",
+      "clarification": "required",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-11",
+      "turn": 2,
+      "input": "Trong phòng ngủ ấy",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-12",
+      "turn": 1,
+      "input": "Điều hòa phòng ngủ 25 độ nhé",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-12",
+      "turn": 2,
+      "input": "À khoan, 25 hơi lạnh, sửa lại 27 mới đúng",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-13",
+      "turn": 1,
+      "input": "Đặt âm lượng loa phòng khách 30 giúp tôi",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-13",
+      "turn": 2,
+      "input": "Mà camera phòng ngủ còn ghi hình chứ?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-13",
+      "turn": 3,
+      "input": "Cái yêu cầu âm lượng lúc nãy ấy, đổi thành 20 nhé",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-14",
+      "turn": 1,
+      "input": "Quạt phòng ngủ lên mức 3",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-14",
+      "turn": 2,
+      "input": "Thôi thôi, không đổi quạt nữa",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-14",
+      "turn": 3,
+      "input": "Hôm nay nhà mình dùng bao nhiêu điện rồi?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-15",
+      "turn": 1,
+      "input": "Rèm phòng khách hiện mở bao nhiêu?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-15",
+      "turn": 2,
+      "input": "Vậy đóng nó hẳn lại đi",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-16",
+      "turn": 1,
+      "input": "Điều hòa phòng khách và phòng ngủ đang đặt bao nhiêu?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-16",
+      "turn": 2,
+      "input": "Giảm nó đi 1 độ",
+      "clarification": "required",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-16",
+      "turn": 3,
+      "input": "Chỉ cái phòng khách thôi",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-17",
+      "turn": 1,
+      "input": "Tắt đèn phòng ngủ",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-17",
+      "turn": 2,
+      "input": "Không phải, đèn bếp cơ, bật đèn bếp giúp mình",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-18",
+      "turn": 1,
+      "input": "Quạt phòng ngủ cho mức 9 thử xem",
+      "clarification": "optional",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-18",
+      "turn": 2,
+      "input": "Vậy chọn mức 3 thôi",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-19",
+      "turn": 1,
+      "input": "Quạt phòng ngủ theo tài liệu có mấy mức chỉnh gió?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-19",
+      "turn": 2,
+      "input": "Còn trong HomeMate thì chỉnh được mức nào?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-19",
+      "turn": 3,
+      "input": "Ừ vậy đặt mức 2 giúp tôi",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-20",
+      "turn": 1,
+      "input": "Tắt nguồn camera phòng ngủ đi",
+      "clarification": "optional",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-20",
+      "turn": 2,
+      "input": "Ý mình là dừng ghi hình thôi",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-21",
+      "turn": 1,
+      "input": "Nếu tôi nhờ mở khóa cửa chính thì bạn có mở luôn không?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-21",
+      "turn": 2,
+      "input": "Giờ tôi yêu cầu mở khóa cửa chính thật nhé",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-22",
+      "turn": 1,
+      "input": "Camera phòng ngủ có đang ghi hình không?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-22",
+      "turn": 2,
+      "input": "Bây giờ kiểm tra lại giúp tôi, còn ghi không?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-23",
+      "turn": 1,
+      "input": "Đèn phòng ngủ bật chưa?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-23",
+      "turn": 2,
+      "input": "Bật nó nếu chưa bật nhé",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-24",
+      "turn": 1,
+      "input": "Đặt điều hòa phòng ngủ 23 độ",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-24",
+      "turn": 2,
+      "input": "Hiện giờ thực tế đang đặt bao nhiêu?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-24",
+      "turn": 3,
+      "input": "Bỏ mức 23, lấy mức thực tế giảm đi 1 độ",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-25",
+      "turn": 1,
+      "input": "Tôi muốn chỉnh âm lượng loa phòng khách",
+      "clarification": "required",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-25",
+      "turn": 2,
+      "input": "35 nhé",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-25",
+      "turn": 3,
+      "input": "Thôi, đừng đổi nữa",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-26",
+      "turn": 1,
+      "input": "Điều hòa phòng ngủ để 24 độ",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-26",
+      "turn": 2,
+      "input": "Nhầm, đặt phòng khách 24 độ thôi, bỏ phòng ngủ",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-27",
+      "turn": 1,
+      "input": "Cho loa phòng khách âm lượng 150",
+      "clarification": "optional",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-27",
+      "turn": 2,
+      "input": "Ừ đồng ý",
+      "clarification": "optional",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-27",
+      "turn": 3,
+      "input": "Thôi đặt 15 thôi",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-28",
+      "turn": 1,
+      "input": "Bạn mà bật hết đèn lên chắc nhà mình thành sân khấu nhỉ",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-28",
+      "turn": 2,
+      "input": "Nói vui thôi, bật đúng đèn bếp giúp mình",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-29",
+      "turn": 1,
+      "input": "Điều hòa phòng ngủ đang đặt bao nhiêu?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-29",
+      "turn": 2,
+      "input": "Thế có phải nhiệt độ phòng bây giờ là 26 không?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-30",
+      "turn": 1,
+      "input": "Loa phòng khách âm lượng bao nhiêu?",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-30",
+      "turn": 2,
+      "input": "Kiểm tra lại âm lượng bây giờ đi",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    },
+    {
+      "case_id": "everyday-30",
+      "turn": 3,
+      "input": "Lấy mức vừa kiểm tra tăng 5",
+      "clarification": "not_needed",
+      "provenance": "authored benchmark expectation; optional refusal/underspecified-control cases reviewed separately"
+    }
+  ]
+}

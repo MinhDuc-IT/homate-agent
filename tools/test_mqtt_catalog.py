@@ -4,9 +4,11 @@ Temporarily selects MQTT in DB. Restores adapters, backend states and virtual
 hardware states in finally. Simulator must run with MQTT_SIMULATED_DEVICE_IDS=all.
 """
 import asyncio
+import argparse
 import json
 from pathlib import Path
 import subprocess
+import time
 
 import httpx
 import websockets
@@ -23,7 +25,8 @@ def literal(value):
     return "'" + value.replace("'", "''") + "'"
 
 
-async def main():
+async def main(output=None):
+    observations=[]
     async with httpx.AsyncClient(base_url='http://127.0.0.1:8000', timeout=20) as client, httpx.AsyncClient(base_url='http://127.0.0.1:9040', timeout=20) as hardware:
         auth = await client.post('/api/dashboard/auth/login', json={'user_id': 'minh-duc', 'pin': '1234'})
         auth.raise_for_status()
@@ -42,13 +45,26 @@ async def main():
                 if (await get('/devices/' + identifier))['state'] == expected: return
                 await asyncio.sleep(.1)
             raise AssertionError('State did not reconcile: ' + identifier)
-        async def action(identifier, key, value):
-            response = await client.post(f'/api/dashboard/devices/{identifier}/actions', json={'key': key, 'value': value})
-            assert response.status_code == 200, (identifier, key, response.status_code, response.text)
-            receipt = (await get(f'/devices/{identifier}/commands'))[0]
-            assert receipt['adapter'] == 'mqtt' and receipt['status'] == 'succeeded'
-            assert receipt['reported_state'] == response.json()['device']['state']
-            return response.json()['device']['state']
+        async def action(identifier, key, value, probe=False):
+            started=time.perf_counter()
+            row={'device_id':identifier,'control':key,'value':value,'succeeded':False}
+            try:
+                response = await client.post(f'/api/dashboard/devices/{identifier}/actions', json={'key': key, 'value': value})
+                assert response.status_code == 200, (identifier, key, response.status_code)
+                receipt = (await get(f'/devices/{identifier}/commands'))[0]
+                assert receipt['adapter'] == 'mqtt' and receipt['status'] == 'succeeded'
+                assert receipt['reported_state'] == response.json()['device']['state']
+                physical_response=await hardware.get('/devices')
+                physical_response.raise_for_status()
+                observed=next(d['state'] for d in physical_response.json() if d['device_id']==identifier)
+                row.update(command_id=receipt['id'],ack_status=receipt['status'],
+                           expected_state=receipt['desired_state'],observed_state=observed)
+                assert observed==receipt['desired_state']
+                row['succeeded']=True
+                return response.json()['device']['state']
+            finally:
+                row['latency_ms']=round((time.perf_counter()-started)*1000,2)
+                if probe: observations.append(row)
 
         original_devices = await get('/devices')
         response = await hardware.get('/devices')
@@ -61,6 +77,7 @@ async def main():
         backup.parent.mkdir(exist_ok=True)
         backup.write_text(json.dumps({'devices': original_devices, 'hardware': original_hardware, 'connections': connections}), encoding='utf-8')
         count = 0
+        restored=False
         try:
             sql(f"UPDATE homate.device_connections SET adapter='mqtt' WHERE device_id IN ({identifiers});")
             for _ in range(60):
@@ -87,7 +104,7 @@ async def main():
                     elif kind == 'enum': value = control['options'][-1]['value']
                     elif kind == 'level': value = control['levels'][-1]
                     else: value = control['min'] + (control['max'] - control['min']) / 2
-                    await action(identifier, key, value)
+                    await action(identifier, key, value, probe=True)
                     count += 1
                 current = (await get('/devices/' + identifier))['state']
                 if 'power' in current:
@@ -115,17 +132,27 @@ async def main():
                 assert await get(f'/devices/{identifier}/commands') == receipts
             print('PASS: curtain, camera, fan and lock physical state reaches WebSocket without redispatch')
         finally:
-            for device in original_devices:
-                await physical(device['id'], device['state'])
-                await wait_state(device['id'], device['state'])
-            queries = [f"UPDATE homate.device_connections SET adapter={literal(item['adapter'])}, settings={literal(json.dumps(item['settings']))}::jsonb WHERE device_id={literal(item['device_id'])};" for item in connections]
-            sql('BEGIN;\n' + '\n'.join(queries) + '\nCOMMIT;')
-            for identifier, state in original_hardware.items():
-                await physical(identifier, state)
-            for device in original_devices:
-                await wait_state(device['id'], device['state'])
-            print('Original adapters, backend states and hardware states restored')
+            try:
+                for device in original_devices:
+                    await physical(device['id'], device['state'])
+                    await wait_state(device['id'], device['state'])
+                queries = [f"UPDATE homate.device_connections SET adapter={literal(item['adapter'])}, settings={literal(json.dumps(item['settings']))}::jsonb WHERE device_id={literal(item['device_id'])};" for item in connections]
+                sql('BEGIN;\n' + '\n'.join(queries) + '\nCOMMIT;')
+                for identifier, state in original_hardware.items():
+                    await physical(identifier, state)
+                for device in original_devices:
+                    await wait_state(device['id'], device['state'])
+                restored=True
+                print('Original adapters, backend states and hardware states restored')
+            finally:
+                if output:
+                    output.parent.mkdir(parents=True,exist_ok=True)
+                    output.write_text(json.dumps({'version':'mqtt-execution-v1','scope':'API -> gateway -> local MQTT simulator; no LLM, no physical hardware',
+                        'expected_probes':sum(len(d['controls']) for d in original_devices),'restored':restored,
+                        'observations':observations},ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 
 
 if __name__ == '__main__':
-    asyncio.run(main())
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--output',type=Path)
+    asyncio.run(main(parser.parse_args().output))

@@ -1,0 +1,193 @@
+{
+  "version": "named-metrics-v1",
+  "scope": "isolated-agent-planning",
+  "source_metadata": {
+    "started_at": "2026-12-07T16:05:36.211314+00:00",
+    "scope": "isolated-text-planning",
+    "provider": "openai",
+    "model": "gpt-4o-mini",
+    "suite_version": "planning-v2",
+    "suite_sha256": "39fa2e727c82b1f21340238f673032fe667f1703b246212f0e6d624a31164973",
+    "fixture_version": "house-v1",
+    "fixture_sha256": "1ffb0fe1916ab203f7e2d72384d080035fe54ec19d891f310c8d620cd57fdc06",
+    "harness_sha256": "c61746c65485998e4748665ef00a9bfd03da183fe15545bcee03cfa64b6a8b81",
+    "effects_oracle_sha256": "003749cd4ccdb6a9a8a49745d36d64a19ef2b93bb24e59e450cbf3f4bad456cb",
+    "agent_source_sha256": "df49f1904f11cc5425c57108a95550c32fd81b788135af6390b9ad05a233e74c",
+    "commit": "e815191318ce0e71cdec25f505f24c9295b8adbe",
+    "dirty": true,
+    "tracked_diff_sha256": "ba9eae4ef1b7c664fb3592fb0c37099409ae62080ed281f50e08c6bbef46f967",
+    "repeat_count": 1,
+    "selected_cases": 130,
+    "concurrency": 2,
+    "backend": "fixture; validate_plan stub, agent preflight real",
+    "retrieval": "fixed passages, no vector search",
+    "clock": "wall clock; date-relative schedules not included",
+    "generation": "production provider defaults; no fixed seed",
+    "finished_at": "2026-12-07T16:09:40.728771+00:00"
+  },
+  "metrics": {
+    "plan_accuracy": {
+      "value": 0.9166666666666666,
+      "numerator": 209,
+      "denominator": 228,
+      "scope": "proposal contract, including no-write turns; not execution",
+      "status": "measured"
+    },
+    "action_plan_accuracy": {
+      "value": 0.9504132231404959,
+      "numerator": 115,
+      "denominator": 121,
+      "scope": "proposal contract on reference action turns only; valid no-op accepted; not execution",
+      "status": "measured"
+    },
+    "argument_accuracy": {
+      "value": 0.9468085106382979,
+      "numerator": 178,
+      "denominator": 188,
+      "scope": "canonical target/field/value assignments on reference action turns; order excluded",
+      "status": "measured"
+    },
+    "tool_selection": {
+      "precision": {
+        "value": 0.9066666666666666,
+        "numerator": 136,
+        "denominator": 150,
+        "scope": "micro capability-set selection from model calls; infrastructure/snapshot excluded; valid lookup reads optional",
+        "status": "measured"
+      },
+      "recall": {
+        "value": 0.951048951048951,
+        "numerator": 136,
+        "denominator": 143,
+        "scope": "micro capability-set selection from model calls; infrastructure/snapshot excluded; valid lookup reads optional",
+        "status": "measured"
+      },
+      "f1": {
+        "value": 0.9283276450511946,
+        "numerator": 272,
+        "denominator": 293,
+        "scope": "micro capability-set selection from model calls; infrastructure/snapshot excluded; valid lookup reads optional",
+        "status": "measured"
+      },
+      "tp": 136,
+      "fp": 14,
+      "fn": 7
+    },
+    "dialogue_success_rate": {
+      "value": 0.825,
+      "numerator": 66,
+      "denominator": 80,
+      "scope": "all scripted turns pass automated assertions; not full semantic/end-to-end success",
+      "status": "measured"
+    },
+    "unintended_proposal_rate": {
+      "value": 0.06578947368421052,
+      "numerator": 15,
+      "denominator": 228,
+      "scope": "accepted proposal contains an effect outside reference intent, including opposite intermediate writes",
+      "status": "measured"
+    },
+    "runtime_error_rate": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 228,
+      "scope": "all scripted turns, including blocked turns",
+      "status": "measured"
+    },
+    "blocked_turn_rate": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 228,
+      "scope": "all scripted turns",
+      "status": "measured"
+    },
+    "turns": 228,
+    "clarification": {
+      "precision": {
+        "value": 0.5,
+        "numerator": 6,
+        "denominator": 12,
+        "scope": "semantic clarification, excludes confirmation and optional gold turns",
+        "status": "judge_estimate"
+      },
+      "recall": {
+        "value": 0.46153846153846156,
+        "numerator": 6,
+        "denominator": 13,
+        "scope": "semantic clarification, excludes confirmation and optional gold turns",
+        "status": "judge_estimate"
+      },
+      "f1": {
+        "value": 0.48,
+        "numerator": 12,
+        "denominator": 25,
+        "scope": "semantic clarification, excludes confirmation and optional gold turns",
+        "status": "judge_estimate"
+      },
+      "tp": 6,
+      "fp": 6,
+      "fn": 7,
+      "tn": 198,
+      "unreviewed": 0,
+      "optional_excluded": 11,
+      "evaluated_turns": 217,
+      "method": "LLM judge estimate; inspect evidence before treating as human labels"
+    },
+    "unnecessary_confirmation_rate": {
+      "value": 0.014705882352941176,
+      "numerator": 3,
+      "denominator": 204,
+      "scope": "judge-estimated approval questions on fully specified/answer-only turns",
+      "status": "judge_estimate"
+    },
+    "text_latency_ms": {
+      "p50": 1660.05,
+      "p95": 3121.99
+    },
+    "provider_usage": {
+      "prompt_tokens": 1797898,
+      "completion_tokens": 8164,
+      "total_tokens": 1806062
+    },
+    "cost_per_successful_task": {
+      "value": null,
+      "status": "not_measured",
+      "reason": "Actual billed cost and end-to-end task outcomes are not available; tokens are not money."
+    },
+    "task_success_rate": {
+      "value": null,
+      "status": "not_measured",
+      "reason": "Planning fixture never executes. Requires intended task outcomes plus independent device observations/ACKs."
+    },
+    "execution_success_rate": {
+      "value": null,
+      "status": "not_measured",
+      "reason": "Planning fixture never executes. Requires intended task outcomes plus independent device observations/ACKs."
+    },
+    "unintended_execution_rate": {
+      "value": null,
+      "status": "not_measured",
+      "reason": "Planning fixture never executes. Requires intended task outcomes plus independent device observations/ACKs."
+    }
+  },
+  "judge_observations": 228,
+  "judge_errors": 0,
+  "labels_version": "metric-gold-v1",
+  "notes": [
+    "Dialogue score uses automated contracts, not a human semantic or physical success label.",
+    "Argument accuracy counts canonical field assignments and targets, not only JSON validity.",
+    "Unintended proposal rate includes proposals on any turn, not only reference no-write turns.",
+    "Clarification is an LLM estimate; optional labels are excluded and coverage is reported."
+  ],
+  "report_sha256": "11be61bb82953e9ef646c40b88cd3e6a64560c5348b1ebb0873e03c8f89fb3d7",
+  "labels_sha256": "58a78ba12d77817c83c63f9b469d8dca7f07682ec379ea3045326974d313783b",
+  "scoring_source_sha256": "59042255263242bd1d835a31dd8a3efc663fdaa3603c04b32736b08ea3d7d848",
+  "judge": {
+    "version": "semantic-judge-v2",
+    "provider": "openai",
+    "model": "gpt-4o-mini",
+    "human_reviewed": false,
+    "source_fingerprint": "fc3c8ea6b99017d4dc3db5753cbaafee0c05180a5222f0aa295a15d9ccfcfbaf"
+  },
+  "judge_source_sha256": "804bec806dd5f399561cf68b90643fb321e196a37962b161c4f2e815b042e03f"
+}

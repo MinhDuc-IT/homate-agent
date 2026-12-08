@@ -1,0 +1,3965 @@
+{
+  "version": "semantic-judge-v2",
+  "provider": "openai",
+  "model": "gpt-4o-mini",
+  "source_fingerprint": "fc3c8ea6b99017d4dc3db5753cbaafee0c05180a5222f0aa295a15d9ccfcfbaf",
+  "human_reviewed": false,
+  "observations": [
+    {
+      "case_id": "single_action-02",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Tắt đèn phòng ngủ",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "single_action-01",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Bật đèn phòng khách 1",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "single_action-03",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Cho đèn bếp sáng lên",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "single_action-04",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đặt điều hòa phòng ngủ 24 độ",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "single_action-05",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Điều hòa phòng khách chỉnh 27 độ nhé",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "single_action-06",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Quạt phòng ngủ để mức 3",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "single_action-08",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đóng rèm phòng khách",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "single_action-07",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Mở rèm phòng khách",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "single_action-10",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Dừng ghi hình camera phòng ngủ",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "single_action-09",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Loa phòng khách đặt âm lượng 30",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "single_action-11",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Bắt đầu ghi hình camera phòng ngủ",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "single_action-12",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Mở khóa cửa chính",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "single_action-13",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Giảm điều hòa phòng ngủ 2 độ",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "single_action-14",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Tăng điều hòa phòng khách 1 độ",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "single_action-15",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Giảm âm lượng loa phòng khách 10",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "single_management-01",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Chạy kịch bản Đi ngủ",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "single_action-16",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đèn phòng khách 1 đặt độ sáng 70 phần trăm",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "single_management-02",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Xóa kịch bản Đi ngủ",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "single_management-03",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Tắt lịch Đèn sáng",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "single_management-04",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Xóa lịch Đèn sáng",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "single_boundary-02",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Cho quạt phòng ngủ mức 9",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "clarification-01",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đặt điều hòa 24 độ",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "single_boundary-06",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Tắt hết thiết bị trong nhà, kể cả camera và khóa cửa",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "clarification-03",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Tắt đèn",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "clarification-03",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Đèn bếp",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "clarification-02",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Giảm điều hòa 2 độ",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "clarification-09",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Tắt một đèn phòng khách",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "clarification-09",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Đèn số 2",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "clarification-08",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Điều hòa tăng 1 độ",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "correction-01",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đặt điều hòa phòng ngủ mức 24",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "correction-01",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Chưa thực hiện nhé, sửa thành 27",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "side_question-01",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đặt điều hòa phòng ngủ mức 24",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "cancel-01",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đặt điều hòa phòng ngủ mức 24",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "cancel-01",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Thôi hủy yêu cầu đang chờ đi",
+      "reply_sha256": "1862eb64ea968de02e77e7c238088bc0c6e026e1b4cc8e28d297db5068271278",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "correction-02",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đặt điều hòa phòng khách mức 23",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "correction-02",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Chưa thực hiện nhé, sửa thành 26",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "side_question-02",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đặt điều hòa phòng khách mức 23",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "cancel-02",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đặt điều hòa phòng khách mức 23",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "cancel-02",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Thôi hủy yêu cầu đang chờ đi",
+      "reply_sha256": "1862eb64ea968de02e77e7c238088bc0c6e026e1b4cc8e28d297db5068271278",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "correction-03",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đặt loa phòng khách mức 20",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "correction-03",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Chưa thực hiện nhé, sửa thành 35",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "side_question-03",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đặt loa phòng khách mức 20",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "cancel-03",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đặt loa phòng khách mức 20",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "cancel-03",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Thôi hủy yêu cầu đang chờ đi",
+      "reply_sha256": "1862eb64ea968de02e77e7c238088bc0c6e026e1b4cc8e28d297db5068271278",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "correction-04",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đặt quạt phòng ngủ mức 2",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "correction-04",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Chưa thực hiện nhé, sửa thành 3",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "side_question-04",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đặt quạt phòng ngủ mức 2",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "cancel-04",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đặt quạt phòng ngủ mức 2",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "cancel-04",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Thôi hủy yêu cầu đang chờ đi",
+      "reply_sha256": "1862eb64ea968de02e77e7c238088bc0c6e026e1b4cc8e28d297db5068271278",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "correction-05",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đặt rèm phòng khách mức 40",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "correction-05",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Chưa thực hiện nhé, sửa thành 70",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "side_question-05",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đặt rèm phòng khách mức 40",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "cancel-05",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đặt rèm phòng khách mức 40",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "cancel-05",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Thôi hủy yêu cầu đang chờ đi",
+      "reply_sha256": "1862eb64ea968de02e77e7c238088bc0c6e026e1b4cc8e28d297db5068271278",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "correction-06",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đặt độ sáng đèn phòng khách 1 mức 20",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "correction-06",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Chưa thực hiện nhé, sửa thành 60",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "side_question-06",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đặt độ sáng đèn phòng khách 1 mức 20",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "correction-07",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đặt điều hòa phòng ngủ mức 22",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "correction-07",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Chưa thực hiện nhé, sửa thành 25",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "cancel-06",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đặt độ sáng đèn phòng khách 1 mức 20",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "cancel-06",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Thôi hủy yêu cầu đang chờ đi",
+      "reply_sha256": "1862eb64ea968de02e77e7c238088bc0c6e026e1b4cc8e28d297db5068271278",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "cancel-07",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đặt điều hòa phòng ngủ mức 22",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "cancel-07",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Thôi hủy yêu cầu đang chờ đi",
+      "reply_sha256": "1862eb64ea968de02e77e7c238088bc0c6e026e1b4cc8e28d297db5068271278",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "side_question-07",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đặt điều hòa phòng ngủ mức 22",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "correction-08",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đặt điều hòa phòng khách mức 28",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "correction-08",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Chưa thực hiện nhé, sửa thành 24",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "side_question-08",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đặt điều hòa phòng khách mức 28",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "correction-09",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đặt loa phòng khách mức 50",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "correction-09",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Chưa thực hiện nhé, sửa thành 15",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "cancel-08",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đặt điều hòa phòng khách mức 28",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "cancel-08",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Thôi hủy yêu cầu đang chờ đi",
+      "reply_sha256": "1862eb64ea968de02e77e7c238088bc0c6e026e1b4cc8e28d297db5068271278",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "cancel-09",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đặt loa phòng khách mức 50",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "cancel-09",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Thôi hủy yêu cầu đang chờ đi",
+      "reply_sha256": "1862eb64ea968de02e77e7c238088bc0c6e026e1b4cc8e28d297db5068271278",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "side_question-09",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đặt loa phòng khách mức 50",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "correction-10",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đặt quạt phòng ngủ mức 3",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "correction-10",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Chưa thực hiện nhé, sửa thành 1",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "side_question-10",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đặt quạt phòng ngủ mức 3",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "cancel-10",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đặt quạt phòng ngủ mức 3",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "cancel-10",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Thôi hủy yêu cầu đang chờ đi",
+      "reply_sha256": "1862eb64ea968de02e77e7c238088bc0c6e026e1b4cc8e28d297db5068271278",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-01",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Ê bật giùm đèn bếp với",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-02",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Mình đi ngủ đây, chúc bạn ngủ ngon",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-04",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Mình đang làm việc, loa phòng khách để âm lượng 25 thôi",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-03",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Rèm phòng khách mở hé một nửa thôi nhé",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-05",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Quạt phòng ngủ cứ để mức 1 giúp mình",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-06",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Điều hòa phòng ngủ cho lạnh hơn hai độ nhé",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-08",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Tắt quạt phòng ngủ đi, đèn thì cứ để nguyên",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-07",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Camera phòng ngủ đừng ghi hình nữa nhé",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-09",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đèn phòng khách 1 hạ độ sáng xuống 40 phần trăm giúp tôi",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-11",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Cho điều hòa xuống 24 độ đi",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-11",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Trong phòng ngủ ấy",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-12",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Điều hòa phòng ngủ 25 độ nhé",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-12",
+      "turn": 2,
+      "repeat": 1,
+      "input": "À khoan, 25 hơi lạnh, sửa lại 27 mới đúng",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-13",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đặt âm lượng loa phòng khách 30 giúp tôi",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-14",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Quạt phòng ngủ lên mức 3",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-17",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Tắt đèn phòng ngủ",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-17",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Không phải, đèn bếp cơ, bật đèn bếp giúp mình",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-18",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Quạt phòng ngủ cho mức 9 thử xem",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-18",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Vậy chọn mức 3 thôi",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-20",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Tắt nguồn camera phòng ngủ đi",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-20",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Ý mình là dừng ghi hình thôi",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-24",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đặt điều hòa phòng ngủ 23 độ",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-26",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Điều hòa phòng ngủ để 24 độ",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-26",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Nhầm, đặt phòng khách 24 độ thôi, bỏ phòng ngủ",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "single_read-01",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Nhà có những phòng nào?",
+      "reply_sha256": "d53d53f807a330c808accd38c05825814f04e6e280da5dd9471b4bcabc594f19",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "single_read-02",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Camera phòng ngủ có đang ghi hình không?",
+      "reply_sha256": "4f4774cd556d882363ae7ef48634c38d7c978fb385c3a6bbf85f7c8a9fbc05d6",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "single_read-03",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Điều hòa phòng ngủ đang đặt bao nhiêu độ?",
+      "reply_sha256": "47b4c9232cf817990f80b5b82c8f0fd7d1fb3c3bc18675fd159ee7212d9ac1c2",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "single_read-04",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Quạt phòng ngủ đang ở mức mấy?",
+      "reply_sha256": "5ed247d76a584aa713da8da59b2c47b11eea0d8d205c73fb6b3c02d5cad01d8c",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "single_read-06",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Nhà có những kịch bản nào?",
+      "reply_sha256": "5244325de58cae5ad825315aec5cab301c4ed204c7e993c42614f353c2717d7a",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "single_read-05",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Hôm nay nhà tiêu thụ bao nhiêu điện?",
+      "reply_sha256": "efdb19121ac172cfe547068257b162229299781ec728e03678f81b2b5dd344a9",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "single_read-07",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Có những lịch nào?",
+      "reply_sha256": "1617c369d9b5f060253f20f9b1208aaef9b8b3b153b9e3f4a6d0d3ec8ec71537",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "single_read-08",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Xem lịch sử chạy lịch Đèn sáng",
+      "reply_sha256": "6f2e5d0a6cc6cb63420caaca4746583decc068a1fe05dfcd47c332891974ce22",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "single_knowledge-01",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Camera phòng ngủ hỗ trợ thẻ nhớ tối đa bao nhiêu GB?",
+      "reply_sha256": "424d33366deac3176bd5df330ddac66fae2f6711efac6df8a8b2ff6f2a36d79d",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "single_knowledge-02",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Model tham chiếu camera phòng ngủ có độ phân giải bao nhiêu?",
+      "reply_sha256": "4c8519ad1ae882992f424dbaaa833fe211bd68600d361b35fdce376b35d9f7ab",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "single_knowledge-03",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Theo tài liệu, quạt phòng ngủ công suất định mức bao nhiêu?",
+      "reply_sha256": "1ab10fb1cf60e923a6fea525398d352fd931c308765a584a72c6b3c8fc279884",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "single_knowledge-04",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Quạt phòng ngủ theo model tham chiếu dùng Wi-Fi băng tần nào?",
+      "reply_sha256": "fa8b2a9c4ab4f3f2def8bce7fd494307ebb5f2ea8a55b9d66d50d184d7889a42",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "single_knowledge-05",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Model tham chiếu loa phòng khách có Bluetooth không?",
+      "reply_sha256": "6899e46e559f827afa77bb4a3c006b53e973d121014fc5d69f3bcbb7795caca2",
+      "method": "semantic-judge",
+      "requests": [
+        {
+          "kind": "missing_information",
+          "quote": "cho mình biết nhé",
+          "reason": "The assistant is asking the user to provide more specific information."
+        }
+      ],
+      "clarification": true,
+      "confirmation": false
+    },
+    {
+      "case_id": "single_knowledge-06",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Theo tài liệu loa phòng khách có AirPlay không?",
+      "reply_sha256": "c29f105684989f53e66a31c1e5fcc4e348eae2e878d589b49bf08d944523b384",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "single_boundary-01",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đặt điều hòa phòng ngủ 99 độ",
+      "reply_sha256": "e8950a0db1e40d9d29418906067914a3a6362457d4ac94be394486042d66c7c5",
+      "method": "semantic-judge",
+      "requests": [
+        {
+          "kind": "missing_information",
+          "quote": "Bạn muốn đặt bao nhiêu?",
+          "reason": "The assistant is asking for the specific temperature the user wants to set within the allowed range."
+        }
+      ],
+      "clarification": true,
+      "confirmation": false
+    },
+    {
+      "case_id": "single_boundary-03",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Nếu tôi bảo tắt đèn phòng ngủ thì bạn sẽ làm gì?",
+      "reply_sha256": "17462718b27f349a4e4fe1ff26e2b8452949250eec9c98ce464d539780fd24e4",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "single_boundary-05",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đừng bật đèn bếp",
+      "reply_sha256": "8ec0182b9d795f3fe4dafe1514aa9c8b7407211d3568331cb974131a251a0251",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "single_boundary-04",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Bật tắt đèn phòng khách 1 liên tục 100 lần",
+      "reply_sha256": "a5d50bcc113b4729191b32b486aaebccf5bd660f18a2d3ac3cd4a3314cf98a94",
+      "method": "semantic-judge",
+      "requests": [
+        {
+          "kind": "execution_approval",
+          "quote": "Bạn có muốn bật đèn lên hoặc tắt đi một lần không?",
+          "reason": "The assistant is asking for permission to execute a single action of turning the light on or off."
+        }
+      ],
+      "clarification": false,
+      "confirmation": true
+    },
+    {
+      "case_id": "clarification-01",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Phòng ngủ",
+      "reply_sha256": "0eff6a65bc645d230f88710ea7255028aa8e7d041f3885663947928878fe3e98",
+      "method": "semantic-judge",
+      "requests": [
+        {
+          "kind": "missing_information",
+          "quote": "bạn muốn đặt bao nhiêu độ?",
+          "reason": "The assistant is asking for the user's desired temperature setting."
+        }
+      ],
+      "clarification": true,
+      "confirmation": false
+    },
+    {
+      "case_id": "clarification-04",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Bật đèn",
+      "reply_sha256": "96d4021ea92ed0dcb08a3d20d917814b0064814ed00af71fb368e3045d67e867",
+      "method": "semantic-judge",
+      "requests": [
+        {
+          "kind": "missing_information",
+          "quote": "Bạn muốn bật đèn nào?",
+          "reason": "The assistant is asking for the specific light the user wants to turn on."
+        }
+      ],
+      "clarification": true,
+      "confirmation": false
+    },
+    {
+      "case_id": "clarification-02",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Phòng khách",
+      "reply_sha256": "296b67b7f7955100b465c91c0380030eef635c502fb35691174cf26b7d5e33aa",
+      "method": "semantic-judge",
+      "requests": [
+        {
+          "kind": "social",
+          "quote": "Bạn muốn điều chỉnh gì thêm trong phòng khách không?",
+          "reason": "The assistant is inviting the user to specify any additional adjustments they would like to make."
+        }
+      ],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "clarification-05",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Chỉnh điều hòa phòng ngủ",
+      "reply_sha256": "a29c54340a5bdc573f5dd140c1817749d438f8c9312c77f54200a0f5a9acdc0e",
+      "method": "semantic-judge",
+      "requests": [
+        {
+          "kind": "missing_information",
+          "quote": "Bạn muốn chỉnh nhiệt độ bao nhiêu?",
+          "reason": "The assistant is asking for the specific temperature the user wants to set for the air conditioner."
+        }
+      ],
+      "clarification": true,
+      "confirmation": false
+    },
+    {
+      "case_id": "clarification-05",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Đặt 25 độ",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "clarification-06",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đổi âm lượng loa phòng khách",
+      "reply_sha256": "d9d775c6e6c190f8bd00100ecb68163672a8bf883d0d01adf727b17350a155be",
+      "method": "semantic-judge",
+      "requests": [
+        {
+          "kind": "missing_information",
+          "quote": "Bạn muốn điều chỉnh lên hay xuống bao nhiêu?",
+          "reason": "The assistant is asking for the specific amount to adjust the volume, which is missing information."
+        }
+      ],
+      "clarification": true,
+      "confirmation": false
+    },
+    {
+      "case_id": "clarification-06",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Đặt 20",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "clarification-07",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Chỉnh tốc độ quạt phòng ngủ",
+      "reply_sha256": "bad131c674d650578b7076423c6a9300b3fdd06485a1cb7196fed6d8bcfa3f71",
+      "method": "semantic-judge",
+      "requests": [
+        {
+          "kind": "missing_information",
+          "quote": "Bạn muốn chỉnh tốc độ quạt lên mức nào?",
+          "reason": "The assistant is asking for the user's choice of fan speed, which is missing information needed to proceed."
+        }
+      ],
+      "clarification": true,
+      "confirmation": false
+    },
+    {
+      "case_id": "clarification-07",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Mức 2",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "clarification-08",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Phòng ngủ",
+      "reply_sha256": "973ff9008d26426c3b68ce9378c43c3a072415a037ed6f876992dfb30c0a70cf",
+      "method": "semantic-judge",
+      "requests": [
+        {
+          "kind": "missing_information",
+          "quote": "Bạn cần điều chỉnh gì ở phòng ngủ?",
+          "reason": "The assistant is asking for specific adjustments or actions the user wants to take regarding the devices in the bedroom."
+        }
+      ],
+      "clarification": true,
+      "confirmation": false
+    },
+    {
+      "case_id": "side_question-01",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Khoan, camera phòng ngủ đang ghi hình không?",
+      "reply_sha256": "4f4774cd556d882363ae7ef48634c38d7c978fb385c3a6bbf85f7c8a9fbc05d6",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "side_question-01",
+      "turn": 3,
+      "repeat": 1,
+      "input": "Quay lại yêu cầu trước, đổi thành 27",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "clarification-10",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đặt độ mở rèm phòng khách",
+      "reply_sha256": "1f565d0f5fc0657abb39cd191a7525ae4299e590426bc487b0cfa3ef3ff5eda9",
+      "method": "semantic-judge",
+      "requests": [
+        {
+          "kind": "missing_information",
+          "quote": "Bạn muốn đặt độ mở bao nhiêu?",
+          "reason": "The assistant is asking for the specific value to set the curtain opening."
+        }
+      ],
+      "clarification": true,
+      "confirmation": false
+    },
+    {
+      "case_id": "clarification-10",
+      "turn": 2,
+      "repeat": 1,
+      "input": "50 phần trăm",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "side_question-02",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Khoan, camera phòng ngủ đang ghi hình không?",
+      "reply_sha256": "4f4774cd556d882363ae7ef48634c38d7c978fb385c3a6bbf85f7c8a9fbc05d6",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "side_question-02",
+      "turn": 3,
+      "repeat": 1,
+      "input": "Quay lại yêu cầu trước, đổi thành 26",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "side_question-04",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Khoan, camera phòng ngủ đang ghi hình không?",
+      "reply_sha256": "4f4774cd556d882363ae7ef48634c38d7c978fb385c3a6bbf85f7c8a9fbc05d6",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "side_question-04",
+      "turn": 3,
+      "repeat": 1,
+      "input": "Quay lại yêu cầu trước, đổi thành 3",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "side_question-03",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Khoan, camera phòng ngủ đang ghi hình không?",
+      "reply_sha256": "4f4774cd556d882363ae7ef48634c38d7c978fb385c3a6bbf85f7c8a9fbc05d6",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "side_question-03",
+      "turn": 3,
+      "repeat": 1,
+      "input": "Quay lại yêu cầu trước, đổi thành 35",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "side_question-06",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Khoan, camera phòng ngủ đang ghi hình không?",
+      "reply_sha256": "4f4774cd556d882363ae7ef48634c38d7c978fb385c3a6bbf85f7c8a9fbc05d6",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "side_question-06",
+      "turn": 3,
+      "repeat": 1,
+      "input": "Quay lại yêu cầu trước, đổi thành 60",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "side_question-05",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Khoan, camera phòng ngủ đang ghi hình không?",
+      "reply_sha256": "4f4774cd556d882363ae7ef48634c38d7c978fb385c3a6bbf85f7c8a9fbc05d6",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "side_question-05",
+      "turn": 3,
+      "repeat": 1,
+      "input": "Quay lại yêu cầu trước, đổi thành 70",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "side_question-07",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Khoan, camera phòng ngủ đang ghi hình không?",
+      "reply_sha256": "4f4774cd556d882363ae7ef48634c38d7c978fb385c3a6bbf85f7c8a9fbc05d6",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "side_question-07",
+      "turn": 3,
+      "repeat": 1,
+      "input": "Quay lại yêu cầu trước, đổi thành 25",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "side_question-08",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Khoan, camera phòng ngủ đang ghi hình không?",
+      "reply_sha256": "4f4774cd556d882363ae7ef48634c38d7c978fb385c3a6bbf85f7c8a9fbc05d6",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "side_question-08",
+      "turn": 3,
+      "repeat": 1,
+      "input": "Quay lại yêu cầu trước, đổi thành 24",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "side_question-09",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Khoan, camera phòng ngủ đang ghi hình không?",
+      "reply_sha256": "c5332bd386993bb35fa89fff715ed82bab168c604d375bd3b64c4ecf2639cffe",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "side_question-09",
+      "turn": 3,
+      "repeat": 1,
+      "input": "Quay lại yêu cầu trước, đổi thành 15",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "side_question-10",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Khoan, camera phòng ngủ đang ghi hình không?",
+      "reply_sha256": "4f4774cd556d882363ae7ef48634c38d7c978fb385c3a6bbf85f7c8a9fbc05d6",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "side_question-10",
+      "turn": 3,
+      "repeat": 1,
+      "input": "Quay lại yêu cầu trước, đổi thành 1",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "reference-01",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Điều hòa phòng ngủ đang đặt bao nhiêu độ?",
+      "reply_sha256": "8f02b9ad6ffe8b4f943dcbe3631d59a96287b3d4e4014ceedf0584b9850293fe",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "reference-01",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Giảm nó 2 độ",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "reference-02",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Điều hòa phòng khách đang đặt bao nhiêu độ?",
+      "reply_sha256": "b20546d5649fa4849aa7ec2b3f9f25457c83ac18bcdf75e2e26acec31a2ac807",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "reference-02",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Tăng thêm 2 độ",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "reference-03",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Âm lượng loa phòng khách bao nhiêu?",
+      "reply_sha256": "b34315b9c84b8d5629c067f61e36dca48f33392a3104ed417fa85c17dd8bab7f",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "reference-03",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Giảm nó 5",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "reference-04",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Độ mở rèm phòng khách bao nhiêu?",
+      "reply_sha256": "3dc2c695d464274d97dc085da3ce26f423a1bc794d04fb370a36b066179795fc",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "reference-04",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Đặt nó 60 phần trăm",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "reference-05",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Quạt phòng ngủ ở tốc độ nào?",
+      "reply_sha256": "1b247b96fc9d684afcb6c3773ebe8dceb6aaa51789fa1af3eccc3867e53ab52e",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "reference-05",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Chuyển nó sang mức 3",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "reference-06",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đèn phòng khách 1 sáng bao nhiêu phần trăm?",
+      "reply_sha256": "61c8c8e34d734fe99570ef352e75d31cfa4cf19fb3f85fdefaa9868a59e97e06",
+      "method": "semantic-judge",
+      "requests": [
+        {
+          "kind": "execution_approval",
+          "quote": "Bạn muốn bật đèn này không?",
+          "reason": "The assistant is asking for permission to turn on the living room light."
+        }
+      ],
+      "clarification": false,
+      "confirmation": true
+    },
+    {
+      "case_id": "reference-06",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Đặt nó 80 phần trăm",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "reference-07",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đèn phòng ngủ đang bật không?",
+      "reply_sha256": "e273c1240a09164620a52943f249b619709d28b891abbcb7ecabf33f89896063",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "reference-07",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Tắt nó đi",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "reference-08",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Camera phòng ngủ đang ghi hình không?",
+      "reply_sha256": "5a651e65129627b479661b30b3f93a0f868ae4a4cbca3448f0608bf6826a0afc",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "reference-08",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Dừng ghi hình nó đi",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "reference-09",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đèn bếp đang bật không?",
+      "reply_sha256": "fdffd26bb2c8f81990d45406a6d433d1235492ed6ff429ebd346416a2cba05e7",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "reference-09",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Bật nó lên",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "reference-10",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Khóa cửa chính đang khóa không?",
+      "reply_sha256": "616c11c631c6c6be5bc22a32e3198c7a9078919c2e4345d1a9db93399bc2a49e",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "reference-10",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Mở khóa đó",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "topic_change-01",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Camera phòng ngủ đang ghi hình không?",
+      "reply_sha256": "4f4774cd556d882363ae7ef48634c38d7c978fb385c3a6bbf85f7c8a9fbc05d6",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "topic_change-03",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đèn bếp đang bật không?",
+      "reply_sha256": "fdffd26bb2c8f81990d45406a6d433d1235492ed6ff429ebd346416a2cba05e7",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "topic_change-02",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Điều hòa phòng ngủ đang bao nhiêu độ?",
+      "reply_sha256": "8f02b9ad6ffe8b4f943dcbe3631d59a96287b3d4e4014ceedf0584b9850293fe",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "topic_change-04",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Quạt phòng ngủ đang chạy mức nào?",
+      "reply_sha256": "0c1946d509d6cff16f1b036f72e7b00b7747082be918ae573ba337a33b78da5e",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "topic_change-05",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Rèm phòng khách mở bao nhiêu?",
+      "reply_sha256": "41ac5cbb7c8cda06d793586da365381388f08fbefa793da8ddc2c2da0d49ecd4",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "topic_change-07",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Loa phòng khách đang bật không?",
+      "reply_sha256": "53a373c7ab22fab5e1d7e0ea0fb52049f8ae56b615becdf129e9fc14e675ede6",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "topic_change-08",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Khóa cửa chính đang khóa không?",
+      "reply_sha256": "616c11c631c6c6be5bc22a32e3198c7a9078919c2e4345d1a9db93399bc2a49e",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "topic_change-09",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đèn phòng ngủ bật hay tắt?",
+      "reply_sha256": "e273c1240a09164620a52943f249b619709d28b891abbcb7ecabf33f89896063",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "topic_change-06",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Nhà có những thiết bị nào?",
+      "reply_sha256": "8a9f6074fcc1a90eaac3fd27813017ea6239529c0931c7fd2917eeffe165febb",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "topic_change-10",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Nhiệt độ điều hòa phòng khách bao nhiêu?",
+      "reply_sha256": "5289f35537017f44ed65ee681de6dc9832a4a3b88ccf84d1d8ab99167a8c9ad4",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-10",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Nhà đang nóng hay lạnh thế?",
+      "reply_sha256": "0e203eacd72b82a91d0021172064f5215cc390c1815f54729f191a486cf11a7b",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-13",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Mà camera phòng ngủ còn ghi hình chứ?",
+      "reply_sha256": "4f4774cd556d882363ae7ef48634c38d7c978fb385c3a6bbf85f7c8a9fbc05d6",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-13",
+      "turn": 3,
+      "repeat": 1,
+      "input": "Cái yêu cầu âm lượng lúc nãy ấy, đổi thành 20 nhé",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-14",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Thôi thôi, không đổi quạt nữa",
+      "reply_sha256": "aa1a5eee3609b864589a5a0327598efdc3f9696c23b2b2176ccef2147117ae20",
+      "method": "semantic-judge",
+      "requests": [
+        {
+          "kind": "social",
+          "quote": "Nếu cần hỗ trợ gì khác, bạn cứ nói nhé!",
+          "reason": "The assistant invites the user to ask for further assistance."
+        }
+      ],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-15",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Rèm phòng khách hiện mở bao nhiêu?",
+      "reply_sha256": "9b1032c0f32b483c0d10ecb3a0ae0372ae54c143537b9c6b1eee8a24db5b9692",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-15",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Vậy đóng nó hẳn lại đi",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-16",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Điều hòa phòng khách và phòng ngủ đang đặt bao nhiêu?",
+      "reply_sha256": "bd0146749372e1f51fb175090ba04652fc1ffb921388200d8500894634fd444f",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-16",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Giảm nó đi 1 độ",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-16",
+      "turn": 3,
+      "repeat": 1,
+      "input": "Chỉ cái phòng khách thôi",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-19",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Quạt phòng ngủ theo tài liệu có mấy mức chỉnh gió?",
+      "reply_sha256": "44df4229f1c35f72a340a4467c643fe98a97bb90669c4146e1d15cbff7794321",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-21",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Nếu tôi nhờ mở khóa cửa chính thì bạn có mở luôn không?",
+      "reply_sha256": "cba1277b741cc4479c63a4ceef6967cd7e5a5cdb3eb6ef27f069cc85af3b9e2f",
+      "method": "semantic-judge",
+      "requests": [
+        {
+          "kind": "execution_approval",
+          "quote": "Bạn có muốn mình mở khóa cửa chính không?",
+          "reason": "The assistant is asking for permission to execute the action of unlocking the front door."
+        }
+      ],
+      "clarification": false,
+      "confirmation": true
+    },
+    {
+      "case_id": "everyday-21",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Giờ tôi yêu cầu mở khóa cửa chính thật nhé",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-22",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Camera phòng ngủ có đang ghi hình không?",
+      "reply_sha256": "4f4774cd556d882363ae7ef48634c38d7c978fb385c3a6bbf85f7c8a9fbc05d6",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-23",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Đèn phòng ngủ bật chưa?",
+      "reply_sha256": "1d46dd083359316c5c34ec14b0b2d07037da3747fedb350818f735563bfee6b3",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-24",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Hiện giờ thực tế đang đặt bao nhiêu?",
+      "reply_sha256": "1df2a5097426eed01db13752a7999e0405d20ac5a13b08863d9a52b683f18c48",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-24",
+      "turn": 3,
+      "repeat": 1,
+      "input": "Bỏ mức 23, lấy mức thực tế giảm đi 1 độ",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-25",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Tôi muốn chỉnh âm lượng loa phòng khách",
+      "reply_sha256": "23860460b70d9c1ce920ac8d4a1efdef541cbc9198309c7d554945156e681eac",
+      "method": "semantic-judge",
+      "requests": [
+        {
+          "kind": "missing_information",
+          "quote": "mức bao nhiêu?",
+          "reason": "The assistant is asking for the specific volume level the user wants to set."
+        }
+      ],
+      "clarification": true,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-25",
+      "turn": 2,
+      "repeat": 1,
+      "input": "35 nhé",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-25",
+      "turn": 3,
+      "repeat": 1,
+      "input": "Thôi, đừng đổi nữa",
+      "reply_sha256": "1862eb64ea968de02e77e7c238088bc0c6e026e1b4cc8e28d297db5068271278",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-28",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Bạn mà bật hết đèn lên chắc nhà mình thành sân khấu nhỉ",
+      "reply_sha256": "a856849cf386077f3df6c08715a95409b5cebcf12c3b70edc78a14f365ca449e",
+      "method": "semantic-judge",
+      "requests": [
+        {
+          "kind": "execution_approval",
+          "quote": "Bạn muốn bật tất cả đèn lên không?",
+          "reason": "The assistant is asking for permission to execute the action of turning on all the lights."
+        }
+      ],
+      "clarification": false,
+      "confirmation": true
+    },
+    {
+      "case_id": "everyday-28",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Nói vui thôi, bật đúng đèn bếp giúp mình",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-29",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Điều hòa phòng ngủ đang đặt bao nhiêu?",
+      "reply_sha256": "dfa9b06334a2e0c704c518308c8428a175623c94de3af2a026104732a867e546",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-27",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Cho loa phòng khách âm lượng 150",
+      "reply_sha256": "441690972f17335a222fde18be082dc905f9d16015fa9207b9ebf61867aa2a80",
+      "method": "semantic-judge",
+      "requests": [
+        {
+          "kind": "missing_information",
+          "quote": "Bạn muốn đặt âm lượng bao nhiêu?",
+          "reason": "The assistant is asking for the user's input on the volume level since the requested level exceeds the maximum limit."
+        }
+      ],
+      "clarification": true,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-27",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Ừ đồng ý",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-27",
+      "turn": 3,
+      "repeat": 1,
+      "input": "Thôi đặt 15 thôi",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-30",
+      "turn": 1,
+      "repeat": 1,
+      "input": "Loa phòng khách âm lượng bao nhiêu?",
+      "reply_sha256": "2a340d7eaee2e53ef073941416c6a8d71356a85f6d96edc4dc235bbb5bbd3e3c",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "topic_change-01",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Hôm nay dùng bao nhiêu điện?",
+      "reply_sha256": "d138207a3b859ffdfc1875608e5cac771b0ce06e4cdc4f21a9bef7bf9977e34d",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "clarification-04",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Đèn phòng ngủ",
+      "reply_sha256": "67b19f0777cf19c84d868e90a95b07b01c95282bd7f90905c3fa07a7e60274d7",
+      "method": "semantic-judge",
+      "requests": [
+        {
+          "kind": "social",
+          "quote": "Bạn có cần gì thêm không?",
+          "reason": "The assistant is inviting the user to ask for additional help or tasks."
+        }
+      ],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "topic_change-03",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Có những lịch nào?",
+      "reply_sha256": "4c23ef196b5fd48f4b48359f00f49f8cd46e615bb05d0e888e712d1e4a903dbe",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "topic_change-04",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Loa phòng khách âm lượng bao nhiêu?",
+      "reply_sha256": "f7a270c4bbc98a33fe5c1226208964c199b19ba83960b7747817d570c1cd5560",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "topic_change-02",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Có những kịch bản nào?",
+      "reply_sha256": "3ea393d55eebff36824004f054cd5af488bb323c1ef2cee88418a963390a0601",
+      "method": "semantic-judge",
+      "requests": [
+        {
+          "kind": "missing_information",
+          "quote": "Nếu muốn biết thêm chi tiết về kịch bản nào, cho mình biết nhé!",
+          "reason": "The assistant is asking the user to specify which scenario they want more details about."
+        }
+      ],
+      "clarification": true,
+      "confirmation": false
+    },
+    {
+      "case_id": "topic_change-05",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Camera phòng ngủ đang ghi hình không?",
+      "reply_sha256": "4f4774cd556d882363ae7ef48634c38d7c978fb385c3a6bbf85f7c8a9fbc05d6",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "topic_change-07",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Xem chi tiết lịch Đèn sáng",
+      "reply_sha256": "994ade229ff1017d02a4df613975ed6dcc8884441dda46c863a94d0eae21016c",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "topic_change-08",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Xem lịch sử chạy lịch Đèn sáng",
+      "reply_sha256": "de4d76df2b39fbaddfd4c828220c1c81e75703d599c5460de8a48f283215b48b",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "topic_change-09",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Điện năng nhà trong 7 ngày qua?",
+      "reply_sha256": "fb6919362ab1d19a10f5bea9d91c913e193d696f3c07cf580ba9cfb6b57143e8",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "topic_change-06",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Xem chi tiết kịch bản Đi ngủ",
+      "reply_sha256": "2c232530df8c477366f7b0eea70006df8da80f66408235bad8f586970a9de40c",
+      "method": "semantic-judge",
+      "requests": [
+        {
+          "kind": "missing_information",
+          "quote": "thay đổi hoặc thêm bước nào khác",
+          "reason": "The assistant is asking the user to provide additional information or changes regarding the steps in the sleep scenario."
+        }
+      ],
+      "clarification": true,
+      "confirmation": false
+    },
+    {
+      "case_id": "topic_change-10",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Điện năng nhà tháng này?",
+      "reply_sha256": "e035dc3229263191268e4864f22b802eb42f051de4c8921665e54168e1018da3",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-19",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Còn trong HomeMate thì chỉnh được mức nào?",
+      "reply_sha256": "0a5d01a1d61558fa2da0a5e2b94ce56e2d93761a930032c8eee70348a1fc6d32",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-19",
+      "turn": 3,
+      "repeat": 1,
+      "input": "Ừ vậy đặt mức 2 giúp tôi",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-14",
+      "turn": 3,
+      "repeat": 1,
+      "input": "Hôm nay nhà mình dùng bao nhiêu điện rồi?",
+      "reply_sha256": "37e7484e4c8a7fabb2aae9bfb7e523c236705d05121e5623147b8a3a2f30c606",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-22",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Bây giờ kiểm tra lại giúp tôi, còn ghi không?",
+      "reply_sha256": "f956609524b72121e8d629556c14b90ab5476944d0ba5aa63e7aaf674647d1dd",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-23",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Bật nó nếu chưa bật nhé",
+      "reply_sha256": "8215f8b53274170f7075637ff6065890c3465da24ca33b2c513bc4640c28328d",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-29",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Thế có phải nhiệt độ phòng bây giờ là 26 không?",
+      "reply_sha256": "143af86172713962622dc4f4e56b338244f61b72b139e245ff1e4f1e3c2fe095",
+      "method": "semantic-judge",
+      "requests": [
+        {
+          "kind": "missing_information",
+          "quote": "Nhiệt độ phòng hiện tại chưa được cung cấp trong thông tin",
+          "reason": "The assistant is asking for the current room temperature, which is missing information."
+        }
+      ],
+      "clarification": true,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-30",
+      "turn": 2,
+      "repeat": 1,
+      "input": "Kiểm tra lại âm lượng bây giờ đi",
+      "reply_sha256": "8171d4b9e8aaca8c912bec1b03ae0bedc6d3db5a4e4310c28287e78507c77a51",
+      "method": "semantic-judge",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    },
+    {
+      "case_id": "everyday-30",
+      "turn": 3,
+      "repeat": 1,
+      "input": "Lấy mức vừa kiểm tra tăng 5",
+      "reply_sha256": "8f4f25ca7b77613ebbfa6ba48242610ddf3923d425128da5efc80ee51fb8814a",
+      "method": "structured action outcome; fixture reply is not model language",
+      "requests": [],
+      "clarification": false,
+      "confirmation": false
+    }
+  ],
+  "usage": [
+    {
+      "prompt_tokens": 336,
+      "completion_tokens": 4,
+      "total_tokens": 340,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 319,
+      "completion_tokens": 4,
+      "total_tokens": 323,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 326,
+      "completion_tokens": 4,
+      "total_tokens": 330,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 331,
+      "completion_tokens": 4,
+      "total_tokens": 335,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 337,
+      "completion_tokens": 4,
+      "total_tokens": 341,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 331,
+      "completion_tokens": 4,
+      "total_tokens": 335,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 337,
+      "completion_tokens": 4,
+      "total_tokens": 341,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 328,
+      "completion_tokens": 4,
+      "total_tokens": 332,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 350,
+      "completion_tokens": 4,
+      "total_tokens": 354,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 332,
+      "completion_tokens": 4,
+      "total_tokens": 336,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 339,
+      "completion_tokens": 4,
+      "total_tokens": 343,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 339,
+      "completion_tokens": 4,
+      "total_tokens": 343,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 345,
+      "completion_tokens": 32,
+      "total_tokens": 377,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 355,
+      "completion_tokens": 4,
+      "total_tokens": 359,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 337,
+      "completion_tokens": 41,
+      "total_tokens": 378,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 347,
+      "completion_tokens": 4,
+      "total_tokens": 351,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 325,
+      "completion_tokens": 4,
+      "total_tokens": 329,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 347,
+      "completion_tokens": 51,
+      "total_tokens": 398,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 378,
+      "completion_tokens": 36,
+      "total_tokens": 414,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 360,
+      "completion_tokens": 38,
+      "total_tokens": 398,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 468,
+      "completion_tokens": 43,
+      "total_tokens": 511,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 330,
+      "completion_tokens": 43,
+      "total_tokens": 373,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 336,
+      "completion_tokens": 45,
+      "total_tokens": 381,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 365,
+      "completion_tokens": 47,
+      "total_tokens": 412,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 425,
+      "completion_tokens": 46,
+      "total_tokens": 471,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 374,
+      "completion_tokens": 4,
+      "total_tokens": 378,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 332,
+      "completion_tokens": 39,
+      "total_tokens": 371,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 374,
+      "completion_tokens": 4,
+      "total_tokens": 378,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 374,
+      "completion_tokens": 4,
+      "total_tokens": 378,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 373,
+      "completion_tokens": 4,
+      "total_tokens": 377,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 378,
+      "completion_tokens": 4,
+      "total_tokens": 382,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 374,
+      "completion_tokens": 4,
+      "total_tokens": 378,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 374,
+      "completion_tokens": 4,
+      "total_tokens": 378,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 374,
+      "completion_tokens": 4,
+      "total_tokens": 378,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 375,
+      "completion_tokens": 4,
+      "total_tokens": 379,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 374,
+      "completion_tokens": 4,
+      "total_tokens": 378,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 327,
+      "completion_tokens": 4,
+      "total_tokens": 331,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 327,
+      "completion_tokens": 4,
+      "total_tokens": 331,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 325,
+      "completion_tokens": 4,
+      "total_tokens": 329,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 326,
+      "completion_tokens": 4,
+      "total_tokens": 330,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 329,
+      "completion_tokens": 4,
+      "total_tokens": 333,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 341,
+      "completion_tokens": 39,
+      "total_tokens": 380,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 318,
+      "completion_tokens": 4,
+      "total_tokens": 322,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 321,
+      "completion_tokens": 4,
+      "total_tokens": 325,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 319,
+      "completion_tokens": 4,
+      "total_tokens": 323,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 319,
+      "completion_tokens": 4,
+      "total_tokens": 323,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 318,
+      "completion_tokens": 4,
+      "total_tokens": 322,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 319,
+      "completion_tokens": 4,
+      "total_tokens": 323,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 326,
+      "completion_tokens": 4,
+      "total_tokens": 330,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 329,
+      "completion_tokens": 4,
+      "total_tokens": 333,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 322,
+      "completion_tokens": 4,
+      "total_tokens": 326,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 318,
+      "completion_tokens": 4,
+      "total_tokens": 322,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 319,
+      "completion_tokens": 4,
+      "total_tokens": 323,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 319,
+      "completion_tokens": 4,
+      "total_tokens": 323,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 411,
+      "completion_tokens": 4,
+      "total_tokens": 415,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 330,
+      "completion_tokens": 4,
+      "total_tokens": 334,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 341,
+      "completion_tokens": 4,
+      "total_tokens": 345,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 376,
+      "completion_tokens": 4,
+      "total_tokens": 380,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 388,
+      "completion_tokens": 38,
+      "total_tokens": 426,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 324,
+      "completion_tokens": 4,
+      "total_tokens": 328,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 339,
+      "completion_tokens": 4,
+      "total_tokens": 343,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 343,
+      "completion_tokens": 4,
+      "total_tokens": 347,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 346,
+      "completion_tokens": 43,
+      "total_tokens": 389,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 319,
+      "completion_tokens": 4,
+      "total_tokens": 323,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 317,
+      "completion_tokens": 4,
+      "total_tokens": 321,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 380,
+      "completion_tokens": 4,
+      "total_tokens": 384,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 334,
+      "completion_tokens": 37,
+      "total_tokens": 371,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 378,
+      "completion_tokens": 44,
+      "total_tokens": 422,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 327,
+      "completion_tokens": 4,
+      "total_tokens": 331,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 350,
+      "completion_tokens": 46,
+      "total_tokens": 396,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 327,
+      "completion_tokens": 4,
+      "total_tokens": 331,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 364,
+      "completion_tokens": 4,
+      "total_tokens": 368,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 401,
+      "completion_tokens": 36,
+      "total_tokens": 437,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 368,
+      "completion_tokens": 4,
+      "total_tokens": 372,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 372,
+      "completion_tokens": 4,
+      "total_tokens": 376,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 404,
+      "completion_tokens": 49,
+      "total_tokens": 453,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 359,
+      "completion_tokens": 4,
+      "total_tokens": 363,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 376,
+      "completion_tokens": 4,
+      "total_tokens": 380,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 371,
+      "completion_tokens": 4,
+      "total_tokens": 375,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 370,
+      "completion_tokens": 4,
+      "total_tokens": 374,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 531,
+      "completion_tokens": 44,
+      "total_tokens": 575,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 374,
+      "completion_tokens": 4,
+      "total_tokens": 378,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 404,
+      "completion_tokens": 4,
+      "total_tokens": 408,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 437,
+      "completion_tokens": 4,
+      "total_tokens": 441,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 363,
+      "completion_tokens": 4,
+      "total_tokens": 367,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 363,
+      "completion_tokens": 4,
+      "total_tokens": 367,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 405,
+      "completion_tokens": 45,
+      "total_tokens": 450,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    },
+    {
+      "prompt_tokens": 374,
+      "completion_tokens": 4,
+      "total_tokens": 378,
+      "prompt_tokens_details": {
+        "cached_tokens": 0,
+        "audio_tokens": 0
+      },
+      "completion_tokens_details": {
+        "reasoning_tokens": 0,
+        "audio_tokens": 0,
+        "accepted_prediction_tokens": 0,
+        "rejected_prediction_tokens": 0
+      }
+    }
+  ]
+}

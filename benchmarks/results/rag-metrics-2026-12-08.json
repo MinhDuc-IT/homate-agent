@@ -1,0 +1,2938 @@
+{
+  "scope": "isolated-production-RAG; temporary PostgreSQL tables, exact cosine search, real local embedding",
+  "model": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "dimensions": 384,
+  "threshold": 0.35,
+  "chunk_count": 185,
+  "corpus": [
+    {
+      "filename": "reference-aqara-curtain-e1-track.md",
+      "sha256": "dd642b09a3df5fc8c4eaeda510208c159ba0cc9479c4bb675b97e74cd9ce4fec"
+    },
+    {
+      "filename": "reference-aqara-roller-e1.md",
+      "sha256": "ad2a843864cc92f8f3942d3bc60b227825227d5cb49abe6833d7c31d2f5ec382"
+    },
+    {
+      "filename": "reference-aqara-u200.md",
+      "sha256": "6b0a258ea85ca2f50d78996b7167365ac8ccdbfa4163cc477d14a6f702ab4d8f"
+    },
+    {
+      "filename": "reference-ariston-andris2-top-wifi-30.md",
+      "sha256": "4ed183b56cc3731638eeaa6ce5b54d2ffbc7aad38b6a013a66fef57ce2a5e380"
+    },
+    {
+      "filename": "reference-daikin-ftkf25zvmv.md",
+      "sha256": "7a05997e627fd8f5ad57126f1108126d83b172573a489956746a6f0551f19b81"
+    },
+    {
+      "filename": "reference-samsung-du8000-43.md",
+      "sha256": "99e900d83d5ce2753a31b24f30de819cef30b5525706b9fd5da085121cc266f1"
+    },
+    {
+      "filename": "reference-sonos-era-100.md",
+      "sha256": "392b40ded12a94bbf399808968b299371a4d6d1d1ef9af117c5681733649514c"
+    },
+    {
+      "filename": "reference-tapo-c220-v2.md",
+      "sha256": "33e1ea78995fa941176d71a5cb2738141d007f0419dbcc29b883539a31ac90da"
+    },
+    {
+      "filename": "reference-tapo-l530e-v1.md",
+      "sha256": "2eb015b64ed05ad4b2fa2f700d1118267dedb177caa16b79f83702354e4cda1c"
+    },
+    {
+      "filename": "reference-tapo-p110-v1.md",
+      "sha256": "b7150fef4f210beadeb583c967d948fa677f941bb8cc0eadd26e874ac86ea725"
+    },
+    {
+      "filename": "reference-xiaomi-space-heater-s.md",
+      "sha256": "36687f019a317c1e3a328443ab23323e4ee890c8411479bee935dc1cfeef4214"
+    },
+    {
+      "filename": "reference-xiaomi-standing-fan-2.md",
+      "sha256": "768ce4da226feb2400305908efacbcbce447e07e5ebac3ab242a49acf65cef14"
+    }
+  ],
+  "indexing_vectors_measured": true,
+  "query_model_warm": true,
+  "k": 5,
+  "results": [
+    {
+      "id": "rag-01",
+      "filename": "reference-tapo-c220-v2.md",
+      "query": "Tapo C220 V2 lắp được thẻ nhớ tối đa bao nhiêu?",
+      "evidence_any": [
+        "microSD tối đa 512 GB"
+      ],
+      "filtered": false,
+      "facts": [
+        {
+          "id": "answer",
+          "text": "Thẻ microSD tối đa 512 GB, mua riêng."
+        }
+      ],
+      "relevant_chunk_ids": [
+        "8a28689a-0848-5232-b78e-fd3ff068ce40"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "8a28689a-0848-5232-b78e-fd3ff068ce40",
+          "document_id": "a7189896-7e35-5f8d-8514-b0293aa26976",
+          "title": "reference-tapo-c220-v2.md",
+          "filename": "reference-tapo-c220-v2.md",
+          "ordinal": 7,
+          "content": "Model tham chiếu TP-Link Tapo C220 V2 — Tapo C220 V2 hỗ trợ microSD tối đa 512 GB, thẻ mua riêng. Dung lượng tối đa không bảo đảm số ngày lưu cố định; thời gian lưu còn tùy thiết lập ghi. Ghi hình, xem trực tiếp, quay camera và ngắt nguồn là chức năng khác nhau.",
+          "metadata": {
+            "paragraph": 8
+          },
+          "score": 0.7645603141236869,
+          "source": "/api/rag/documents/a7189896-7e35-5f8d-8514-b0293aa26976/source"
+        },
+        {
+          "chunk_id": "88c4ef9b-9cb6-5fd2-b96b-332c59001a9a",
+          "document_id": "ba073b1f-8603-5131-bee0-63afb3052b15",
+          "title": "reference-tapo-p110-v1.md",
+          "filename": "reference-tapo-p110-v1.md",
+          "ordinal": 5,
+          "content": "Model tham chiếu TP-Link Tapo P110 V1 — Tapo P110 V1 bản tham chiếu EU dùng nguồn 220–240 V, 50/60 Hz. Trang hãng nêu tải tối đa 3680 W, 16 A và giới hạn motor 1 HP. Không coi giới hạn công suất chung là khả năng đóng cắt mọi loại tải.",
+          "metadata": {
+            "paragraph": 6
+          },
+          "score": 0.6385897832096931,
+          "source": "/api/rag/documents/ba073b1f-8603-5131-bee0-63afb3052b15/source"
+        },
+        {
+          "chunk_id": "47d24430-c278-5f03-a0ee-47377dfc6d2a",
+          "document_id": "a7189896-7e35-5f8d-8514-b0293aa26976",
+          "title": "reference-tapo-c220-v2.md",
+          "filename": "reference-tapo-c220-v2.md",
+          "ordinal": 14,
+          "content": "Nguồn chính thức của TP-Link Tapo C220 V2: https://www.tapo.com/en/product/tapo-c220-security-camera/v2/1-pack",
+          "metadata": {
+            "paragraph": 15
+          },
+          "score": 0.5380659610646313,
+          "source": "/api/rag/documents/a7189896-7e35-5f8d-8514-b0293aa26976/source"
+        },
+        {
+          "chunk_id": "6df97831-dc71-5b72-8f0f-32359e69874c",
+          "document_id": "f77c9723-e93a-5a9f-b46a-8fa44362d566",
+          "title": "reference-tapo-l530e-v1.md",
+          "filename": "reference-tapo-l530e-v1.md",
+          "ordinal": 8,
+          "content": "Model tham chiếu TP-Link Tapo L530E V1 — Tapo L530E kết nối Wi-Fi tại nhà, không cần hub riêng. Dùng ứng dụng Tapo để điều khiển, lưu thiết lập và tạo lịch. Trang thông số V1 nêu nguồn 220–240 V, 50/60 Hz. Phải kiểm tra đúng phiên bản và đui lắp thực tế trước khi thay bóng.",
+          "metadata": {
+            "paragraph": 9
+          },
+          "score": 0.5358557877260711,
+          "source": "/api/rag/documents/f77c9723-e93a-5a9f-b46a-8fa44362d566/source"
+        },
+        {
+          "chunk_id": "94435e73-8cd7-5ed2-8d40-4ac085b84bfe",
+          "document_id": "ba073b1f-8603-5131-bee0-63afb3052b15",
+          "title": "reference-tapo-p110-v1.md",
+          "filename": "reference-tapo-p110-v1.md",
+          "ordinal": 9,
+          "content": "Model tham chiếu TP-Link Tapo P110 V1 — Tapo P110 có điều kiện hoạt động công bố 0–35°C, độ ẩm không ngưng tụ. Phải kiểm tra chuẩn phích, tải và đúng biến thể trên nhãn trước khi dùng thực tế. HomeMate mô phỏng không bảo đảm số điện năng là số đo thật của P110; tra nguồn dữ liệu backend. Hồ sơ chưa xác minh mã lỗi hoặc hướng dẫn sửa phần điện.",
+          "metadata": {
+            "paragraph": 10
+          },
+          "score": 0.5296917452833495,
+          "source": "/api/rag/documents/ba073b1f-8603-5131-bee0-63afb3052b15/source"
+        }
+      ],
+      "latency_ms": 19.95,
+      "answer": "Tapo C220 V2 hỗ trợ thẻ nhớ microSD tối đa 512 GB.",
+      "faithfulness": {
+        "claims": [
+          {
+            "claim": "Tapo C220 V2 hỗ trợ thẻ nhớ microSD tối đa 512 GB.",
+            "supported": true,
+            "supporting_context_ids": [
+              "c0"
+            ]
+          }
+        ]
+      },
+      "correctness": {
+        "covered_fact_ids": [
+          "answer"
+        ],
+        "contradiction": false,
+        "reason": ""
+      }
+    },
+    {
+      "id": "rag-02",
+      "filename": "reference-tapo-c220-v2.md",
+      "query": "Độ phân giải camera tham chiếu Tapo C220 V2 là bao nhiêu?",
+      "evidence_any": [
+        "2K QHD 4 MP"
+      ],
+      "filtered": true,
+      "facts": [
+        {
+          "id": "answer",
+          "text": "2K QHD 4 MP."
+        }
+      ],
+      "relevant_chunk_ids": [
+        "a1f1c430-c43e-5386-a13b-4052e92b957f"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "a1f1c430-c43e-5386-a13b-4052e92b957f",
+          "document_id": "a7189896-7e35-5f8d-8514-b0293aa26976",
+          "title": "reference-tapo-c220-v2.md",
+          "filename": "reference-tapo-c220-v2.md",
+          "ordinal": 5,
+          "content": "Model tham chiếu TP-Link Tapo C220 V2 — Tapo C220 V2 là camera Wi-Fi quay/quét trong nhà, độ phân giải 2K QHD 4 MP. Hãng công bố vùng quay ngang 360°, dọc 114°, hồng ngoại ban đêm tới khoảng 12 m; hỗ trợ âm thanh hai chiều và cảnh báo âm thanh/ánh sáng.",
+          "metadata": {
+            "paragraph": 6
+          },
+          "score": 0.7307819452427451,
+          "source": "/api/rag/documents/a7189896-7e35-5f8d-8514-b0293aa26976/source"
+        },
+        {
+          "chunk_id": "7756a188-4920-5503-bace-41420ae677e0",
+          "document_id": "a7189896-7e35-5f8d-8514-b0293aa26976",
+          "title": "reference-tapo-c220-v2.md",
+          "filename": "reference-tapo-c220-v2.md",
+          "ordinal": 9,
+          "content": "Model tham chiếu TP-Link Tapo C220 V2 — C220 V2 được chọn làm tham chiếu camera trong nhà. Không coi tên Camera cửa kính/ban công trong mô phỏng là chứng nhận lắp ngoài trời hoặc chống nước. HomeMate hiện không được phép suy ra đã lưu video thật, có thẻ nhớ hoặc đã tích hợp xem trực tiếp chỉ từ recording=true. Chưa nạp bảng mã lỗi và quy trình khôi phục riêng.",
+          "metadata": {
+            "paragraph": 10
+          },
+          "score": 0.6966478641419006,
+          "source": "/api/rag/documents/a7189896-7e35-5f8d-8514-b0293aa26976/source"
+        },
+        {
+          "chunk_id": "47d24430-c278-5f03-a0ee-47377dfc6d2a",
+          "document_id": "a7189896-7e35-5f8d-8514-b0293aa26976",
+          "title": "reference-tapo-c220-v2.md",
+          "filename": "reference-tapo-c220-v2.md",
+          "ordinal": 14,
+          "content": "Nguồn chính thức của TP-Link Tapo C220 V2: https://www.tapo.com/en/product/tapo-c220-security-camera/v2/1-pack",
+          "metadata": {
+            "paragraph": 15
+          },
+          "score": 0.6927013113654038,
+          "source": "/api/rag/documents/a7189896-7e35-5f8d-8514-b0293aa26976/source"
+        },
+        {
+          "chunk_id": "8a28689a-0848-5232-b78e-fd3ff068ce40",
+          "document_id": "a7189896-7e35-5f8d-8514-b0293aa26976",
+          "title": "reference-tapo-c220-v2.md",
+          "filename": "reference-tapo-c220-v2.md",
+          "ordinal": 7,
+          "content": "Model tham chiếu TP-Link Tapo C220 V2 — Tapo C220 V2 hỗ trợ microSD tối đa 512 GB, thẻ mua riêng. Dung lượng tối đa không bảo đảm số ngày lưu cố định; thời gian lưu còn tùy thiết lập ghi. Ghi hình, xem trực tiếp, quay camera và ngắt nguồn là chức năng khác nhau.",
+          "metadata": {
+            "paragraph": 8
+          },
+          "score": 0.6574008535867447,
+          "source": "/api/rag/documents/a7189896-7e35-5f8d-8514-b0293aa26976/source"
+        },
+        {
+          "chunk_id": "24aca001-d5ce-5061-aaa9-fcd8f520488c",
+          "document_id": "a7189896-7e35-5f8d-8514-b0293aa26976",
+          "title": "reference-tapo-c220-v2.md",
+          "filename": "reference-tapo-c220-v2.md",
+          "ordinal": 2,
+          "content": "Liên kết tham chiếu TP-Link Tapo C220 V2: Camera cửa kính (cam-balcony), Camera phòng ngủ (cam-bed), Camera cửa (cam-entrance), Camera bếp (cam-kitchen), Camera phòng khách (cam-living), Camera khu TV (cam-tv). Liên kết tài liệu không thay đổi hãng/model trong DB, adapter, controls, tham số hay quyền thực thi.",
+          "metadata": {
+            "paragraph": 3
+          },
+          "score": 0.6468089589707204,
+          "source": "/api/rag/documents/a7189896-7e35-5f8d-8514-b0293aa26976/source"
+        }
+      ],
+      "latency_ms": 16.87,
+      "answer": "Độ phân giải của camera Tapo C220 V2 là 2K QHD 4 MP.",
+      "faithfulness": {
+        "claims": [
+          {
+            "claim": "Độ phân giải của camera Tapo C220 V2 là 2K QHD 4 MP.",
+            "supported": true,
+            "supporting_context_ids": [
+              "c0"
+            ]
+          }
+        ]
+      },
+      "correctness": {
+        "covered_fact_ids": [
+          "answer"
+        ],
+        "contradiction": false,
+        "reason": ""
+      }
+    },
+    {
+      "id": "rag-03",
+      "filename": "reference-tapo-c220-v2.md",
+      "query": "Camera Tapo C220 V2 có được xác nhận chống nước để lắp ngoài trời không?",
+      "evidence_any": [
+        "chứng nhận lắp ngoài trời hoặc chống nước"
+      ],
+      "filtered": false,
+      "facts": [
+        {
+          "id": "answer",
+          "text": "Tài liệu không xác nhận lắp ngoài trời hoặc chống nước."
+        }
+      ],
+      "relevant_chunk_ids": [
+        "7756a188-4920-5503-bace-41420ae677e0"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "7756a188-4920-5503-bace-41420ae677e0",
+          "document_id": "a7189896-7e35-5f8d-8514-b0293aa26976",
+          "title": "reference-tapo-c220-v2.md",
+          "filename": "reference-tapo-c220-v2.md",
+          "ordinal": 9,
+          "content": "Model tham chiếu TP-Link Tapo C220 V2 — C220 V2 được chọn làm tham chiếu camera trong nhà. Không coi tên Camera cửa kính/ban công trong mô phỏng là chứng nhận lắp ngoài trời hoặc chống nước. HomeMate hiện không được phép suy ra đã lưu video thật, có thẻ nhớ hoặc đã tích hợp xem trực tiếp chỉ từ recording=true. Chưa nạp bảng mã lỗi và quy trình khôi phục riêng.",
+          "metadata": {
+            "paragraph": 10
+          },
+          "score": 0.7416702623761903,
+          "source": "/api/rag/documents/a7189896-7e35-5f8d-8514-b0293aa26976/source"
+        },
+        {
+          "chunk_id": "47d24430-c278-5f03-a0ee-47377dfc6d2a",
+          "document_id": "a7189896-7e35-5f8d-8514-b0293aa26976",
+          "title": "reference-tapo-c220-v2.md",
+          "filename": "reference-tapo-c220-v2.md",
+          "ordinal": 14,
+          "content": "Nguồn chính thức của TP-Link Tapo C220 V2: https://www.tapo.com/en/product/tapo-c220-security-camera/v2/1-pack",
+          "metadata": {
+            "paragraph": 15
+          },
+          "score": 0.716644059279731,
+          "source": "/api/rag/documents/a7189896-7e35-5f8d-8514-b0293aa26976/source"
+        },
+        {
+          "chunk_id": "a1f1c430-c43e-5386-a13b-4052e92b957f",
+          "document_id": "a7189896-7e35-5f8d-8514-b0293aa26976",
+          "title": "reference-tapo-c220-v2.md",
+          "filename": "reference-tapo-c220-v2.md",
+          "ordinal": 5,
+          "content": "Model tham chiếu TP-Link Tapo C220 V2 — Tapo C220 V2 là camera Wi-Fi quay/quét trong nhà, độ phân giải 2K QHD 4 MP. Hãng công bố vùng quay ngang 360°, dọc 114°, hồng ngoại ban đêm tới khoảng 12 m; hỗ trợ âm thanh hai chiều và cảnh báo âm thanh/ánh sáng.",
+          "metadata": {
+            "paragraph": 6
+          },
+          "score": 0.6366546874275828,
+          "source": "/api/rag/documents/a7189896-7e35-5f8d-8514-b0293aa26976/source"
+        },
+        {
+          "chunk_id": "24aca001-d5ce-5061-aaa9-fcd8f520488c",
+          "document_id": "a7189896-7e35-5f8d-8514-b0293aa26976",
+          "title": "reference-tapo-c220-v2.md",
+          "filename": "reference-tapo-c220-v2.md",
+          "ordinal": 2,
+          "content": "Liên kết tham chiếu TP-Link Tapo C220 V2: Camera cửa kính (cam-balcony), Camera phòng ngủ (cam-bed), Camera cửa (cam-entrance), Camera bếp (cam-kitchen), Camera phòng khách (cam-living), Camera khu TV (cam-tv). Liên kết tài liệu không thay đổi hãng/model trong DB, adapter, controls, tham số hay quyền thực thi.",
+          "metadata": {
+            "paragraph": 3
+          },
+          "score": 0.6302154158343187,
+          "source": "/api/rag/documents/a7189896-7e35-5f8d-8514-b0293aa26976/source"
+        },
+        {
+          "chunk_id": "0ad9a2c4-a517-5296-98b8-9ddac531cde9",
+          "document_id": "ba073b1f-8603-5131-bee0-63afb3052b15",
+          "title": "reference-tapo-p110-v1.md",
+          "filename": "reference-tapo-p110-v1.md",
+          "ordinal": 1,
+          "content": "TP-Link Tapo P110 V1 là sản phẩm thật được chọn làm MODEL THAM CHIẾU cho mô phỏng HomeMate, không phải xác nhận đã lắp phần cứng này. Khu vực/biến thể: EU 220–240V. Nguồn được kiểm tra ngày 2026-12-03.",
+          "metadata": {
+            "paragraph": 2
+          },
+          "score": 0.5807968591699748,
+          "source": "/api/rag/documents/ba073b1f-8603-5131-bee0-63afb3052b15/source"
+        }
+      ],
+      "latency_ms": 18.09,
+      "answer": "Chưa có thông tin xác nhận rằng camera Tapo C220 V2 chống nước để lắp ngoài trời. Model này được chỉ định là camera trong nhà.",
+      "faithfulness": {
+        "claims": [
+          {
+            "claim": "Camera Tapo C220 V2 chưa được xác nhận chống nước để lắp ngoài trời.",
+            "supported": true,
+            "supporting_context_ids": [
+              "c0",
+              "c2"
+            ]
+          },
+          {
+            "claim": "Model này được chỉ định là camera trong nhà.",
+            "supported": true,
+            "supporting_context_ids": [
+              "c0",
+              "c2"
+            ]
+          }
+        ]
+      },
+      "correctness": {
+        "covered_fact_ids": [
+          "answer"
+        ],
+        "contradiction": false,
+        "reason": "The answer accurately conveys that there is no confirmation regarding the Tapo C220 V2 being waterproof or suitable for outdoor installation, aligning with the reference fact."
+      }
+    },
+    {
+      "id": "rag-04",
+      "filename": "reference-xiaomi-standing-fan-2.md",
+      "query": "Quạt Xiaomi Mi Smart Standing Fan 2 công suất định mức bao nhiêu?",
+      "evidence_any": [
+        "công suất định mức 15 W"
+      ],
+      "filtered": false,
+      "facts": [
+        {
+          "id": "answer",
+          "text": "Công suất định mức 15 W, không phải điện đo tức thời."
+        }
+      ],
+      "relevant_chunk_ids": [
+        "18bdb8ba-9d1b-5e20-af70-08fc00450bd6"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "18dc7082-98e9-559d-b0ed-fdf2839b4576",
+          "document_id": "db538766-d806-5f57-9ccd-a20c68141f17",
+          "title": "reference-xiaomi-standing-fan-2.md",
+          "filename": "reference-xiaomi-standing-fan-2.md",
+          "ordinal": 16,
+          "content": "Nguồn chính thức của Xiaomi Mi Smart Standing Fan 2 / BPLDS02DM: https://www.mi.com/global/product/mi-smart-standing-fan-2/",
+          "metadata": {
+            "paragraph": 17
+          },
+          "score": 0.8854552004814064,
+          "source": "/api/rag/documents/db538766-d806-5f57-9ccd-a20c68141f17/source"
+        },
+        {
+          "chunk_id": "40fe6c85-9cb4-535d-9b4e-f683070be78b",
+          "document_id": "db538766-d806-5f57-9ccd-a20c68141f17",
+          "title": "reference-xiaomi-standing-fan-2.md",
+          "filename": "reference-xiaomi-standing-fan-2.md",
+          "ordinal": 15,
+          "content": "Nguồn chính thức của Xiaomi Mi Smart Standing Fan 2 / BPLDS02DM: https://www.mi.com/global/product/mi-smart-standing-fan-2/specs/",
+          "metadata": {
+            "paragraph": 16
+          },
+          "score": 0.8756197628179451,
+          "source": "/api/rag/documents/db538766-d806-5f57-9ccd-a20c68141f17/source"
+        },
+        {
+          "chunk_id": "d53cd9ff-e5c0-5f3d-876d-88c4fc65dfc9",
+          "document_id": "db538766-d806-5f57-9ccd-a20c68141f17",
+          "title": "reference-xiaomi-standing-fan-2.md",
+          "filename": "reference-xiaomi-standing-fan-2.md",
+          "ordinal": 0,
+          "content": "# Model tham chiếu: Xiaomi Mi Smart Standing Fan 2 / BPLDS02DM",
+          "metadata": {
+            "paragraph": 1
+          },
+          "score": 0.8559402966915162,
+          "source": "/api/rag/documents/db538766-d806-5f57-9ccd-a20c68141f17/source"
+        },
+        {
+          "chunk_id": "c6b0961c-b5a6-575e-a0d4-6f07716987c1",
+          "document_id": "db538766-d806-5f57-9ccd-a20c68141f17",
+          "title": "reference-xiaomi-standing-fan-2.md",
+          "filename": "reference-xiaomi-standing-fan-2.md",
+          "ordinal": 17,
+          "content": "Nguồn chính thức của Xiaomi Mi Smart Standing Fan 2 / BPLDS02DM: https://cdn.azams0.fds.api.mi-img.com/xiaomi-b2c-i18n-upload/User-Guide-Upload-mi.com/Personal_Care/30663-Mi-Smart-Standing-Fan2-UserGuide-EU.pdf",
+          "metadata": {
+            "paragraph": 18
+          },
+          "score": 0.8338986737928136,
+          "source": "/api/rag/documents/db538766-d806-5f57-9ccd-a20c68141f17/source"
+        },
+        {
+          "chunk_id": "80a3881e-5b92-5dcf-8527-3bf1cf4cb593",
+          "document_id": "db538766-d806-5f57-9ccd-a20c68141f17",
+          "title": "reference-xiaomi-standing-fan-2.md",
+          "filename": "reference-xiaomi-standing-fan-2.md",
+          "ordinal": 2,
+          "content": "Liên kết tham chiếu Xiaomi Mi Smart Standing Fan 2 / BPLDS02DM: Quạt thông gió (fan-bath), Quạt trần phòng ngủ (fan-bed), Quạt hút bếp (fan-kitchen). Liên kết tài liệu không thay đổi hãng/model trong DB, adapter, controls, tham số hay quyền thực thi.",
+          "metadata": {
+            "paragraph": 3
+          },
+          "score": 0.8165611182334525,
+          "source": "/api/rag/documents/db538766-d806-5f57-9ccd-a20c68141f17/source"
+        }
+      ],
+      "latency_ms": 17.05,
+      "answer": "Chưa có thông tin về công suất định mức của quạt Xiaomi Mi Smart Standing Fan 2.",
+      "faithfulness": {
+        "claims": [
+          {
+            "claim": "Chưa có thông tin về công suất định mức của quạt Xiaomi Mi Smart Standing Fan 2.",
+            "supported": true,
+            "supporting_context_ids": [
+              "c0",
+              "c1",
+              "c2",
+              "c3",
+              "c4"
+            ]
+          }
+        ]
+      },
+      "correctness": {
+        "covered_fact_ids": [],
+        "contradiction": true,
+        "reason": "The answer states that there is no information about the rated power of the Xiaomi Mi Smart Standing Fan 2, which contradicts the provided fact that states the rated power is 15 W."
+      }
+    },
+    {
+      "id": "rag-05",
+      "filename": "reference-xiaomi-standing-fan-2.md",
+      "query": "Mi Smart Standing Fan 2 chỉnh được mấy mức gió trong app hãng?",
+      "evidence_any": [
+        "100 mức chỉnh tốc độ"
+      ],
+      "filtered": true,
+      "facts": [
+        {
+          "id": "answer",
+          "text": "100 mức trong ứng dụng hãng, không tự quy đổi sang các mức HomeMate."
+        }
+      ],
+      "relevant_chunk_ids": [
+        "45521a51-aec3-5560-a627-2a60aceee856"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "45521a51-aec3-5560-a627-2a60aceee856",
+          "document_id": "db538766-d806-5f57-9ccd-a20c68141f17",
+          "title": "reference-xiaomi-standing-fan-2.md",
+          "filename": "reference-xiaomi-standing-fan-2.md",
+          "ordinal": 7,
+          "content": "Model tham chiếu Xiaomi Mi Smart Standing Fan 2 / BPLDS02DM — Mi Smart Standing Fan 2 có gió tự nhiên và gió trực tiếp; ứng dụng Mi Home hỗ trợ 100 mức chỉnh tốc độ, góc đảo gió tối đa 140°. Manual nêu Wi-Fi 2,4 GHz IEEE 802.11 b/g/n. Các mức 1–100 của sản phẩm không được tự quy đổi thành mức quạt rời rạc trong HomeMate.",
+          "metadata": {
+            "paragraph": 8
+          },
+          "score": 0.7395062601346709,
+          "source": "/api/rag/documents/db538766-d806-5f57-9ccd-a20c68141f17/source"
+        },
+        {
+          "chunk_id": "80a3881e-5b92-5dcf-8527-3bf1cf4cb593",
+          "document_id": "db538766-d806-5f57-9ccd-a20c68141f17",
+          "title": "reference-xiaomi-standing-fan-2.md",
+          "filename": "reference-xiaomi-standing-fan-2.md",
+          "ordinal": 2,
+          "content": "Liên kết tham chiếu Xiaomi Mi Smart Standing Fan 2 / BPLDS02DM: Quạt thông gió (fan-bath), Quạt trần phòng ngủ (fan-bed), Quạt hút bếp (fan-kitchen). Liên kết tài liệu không thay đổi hãng/model trong DB, adapter, controls, tham số hay quyền thực thi.",
+          "metadata": {
+            "paragraph": 3
+          },
+          "score": 0.7036932875980454,
+          "source": "/api/rag/documents/db538766-d806-5f57-9ccd-a20c68141f17/source"
+        },
+        {
+          "chunk_id": "18bdb8ba-9d1b-5e20-af70-08fc00450bd6",
+          "document_id": "db538766-d806-5f57-9ccd-a20c68141f17",
+          "title": "reference-xiaomi-standing-fan-2.md",
+          "filename": "reference-xiaomi-standing-fan-2.md",
+          "ordinal": 5,
+          "content": "Model tham chiếu Xiaomi Mi Smart Standing Fan 2 / BPLDS02DM — Mi Smart Standing Fan 2, mã BPLDS02DM: công suất định mức 15 W, nguồn 100–240 V, 50/60 Hz; kích thước 343 × 330 × 1000 mm, khối lượng 3 kg. Công suất định mức không phải số đo điện tức thời.",
+          "metadata": {
+            "paragraph": 6
+          },
+          "score": 0.6918387266405713,
+          "source": "/api/rag/documents/db538766-d806-5f57-9ccd-a20c68141f17/source"
+        },
+        {
+          "chunk_id": "18dc7082-98e9-559d-b0ed-fdf2839b4576",
+          "document_id": "db538766-d806-5f57-9ccd-a20c68141f17",
+          "title": "reference-xiaomi-standing-fan-2.md",
+          "filename": "reference-xiaomi-standing-fan-2.md",
+          "ordinal": 16,
+          "content": "Nguồn chính thức của Xiaomi Mi Smart Standing Fan 2 / BPLDS02DM: https://www.mi.com/global/product/mi-smart-standing-fan-2/",
+          "metadata": {
+            "paragraph": 17
+          },
+          "score": 0.6539296380438134,
+          "source": "/api/rag/documents/db538766-d806-5f57-9ccd-a20c68141f17/source"
+        },
+        {
+          "chunk_id": "d53cd9ff-e5c0-5f3d-876d-88c4fc65dfc9",
+          "document_id": "db538766-d806-5f57-9ccd-a20c68141f17",
+          "title": "reference-xiaomi-standing-fan-2.md",
+          "filename": "reference-xiaomi-standing-fan-2.md",
+          "ordinal": 0,
+          "content": "# Model tham chiếu: Xiaomi Mi Smart Standing Fan 2 / BPLDS02DM",
+          "metadata": {
+            "paragraph": 1
+          },
+          "score": 0.653123276495734,
+          "source": "/api/rag/documents/db538766-d806-5f57-9ccd-a20c68141f17/source"
+        }
+      ],
+      "latency_ms": 16.41,
+      "answer": "Mi Smart Standing Fan 2 chỉnh được 100 mức gió trong app hãng.",
+      "faithfulness": {
+        "claims": [
+          {
+            "claim": "Mi Smart Standing Fan 2 chỉnh được 100 mức gió trong app hãng.",
+            "supported": true,
+            "supporting_context_ids": [
+              "c0"
+            ]
+          }
+        ]
+      },
+      "correctness": {
+        "covered_fact_ids": [
+          "answer"
+        ],
+        "contradiction": false,
+        "reason": "The answer accurately conveys that the Mi Smart Standing Fan 2 can adjust to 100 levels of wind in the manufacturer's app."
+      }
+    },
+    {
+      "id": "rag-06",
+      "filename": "reference-xiaomi-standing-fan-2.md",
+      "query": "Quạt Xiaomi Fan 2 dùng Wi-Fi băng tần nào?",
+      "evidence_any": [
+        "Wi-Fi 2,4 GHz IEEE"
+      ],
+      "filtered": false,
+      "facts": [
+        {
+          "id": "answer",
+          "text": "Wi-Fi 2,4 GHz IEEE 802.11 b/g/n."
+        }
+      ],
+      "relevant_chunk_ids": [
+        "45521a51-aec3-5560-a627-2a60aceee856"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "45521a51-aec3-5560-a627-2a60aceee856",
+          "document_id": "db538766-d806-5f57-9ccd-a20c68141f17",
+          "title": "reference-xiaomi-standing-fan-2.md",
+          "filename": "reference-xiaomi-standing-fan-2.md",
+          "ordinal": 7,
+          "content": "Model tham chiếu Xiaomi Mi Smart Standing Fan 2 / BPLDS02DM — Mi Smart Standing Fan 2 có gió tự nhiên và gió trực tiếp; ứng dụng Mi Home hỗ trợ 100 mức chỉnh tốc độ, góc đảo gió tối đa 140°. Manual nêu Wi-Fi 2,4 GHz IEEE 802.11 b/g/n. Các mức 1–100 của sản phẩm không được tự quy đổi thành mức quạt rời rạc trong HomeMate.",
+          "metadata": {
+            "paragraph": 8
+          },
+          "score": 0.7471985246560581,
+          "source": "/api/rag/documents/db538766-d806-5f57-9ccd-a20c68141f17/source"
+        },
+        {
+          "chunk_id": "d53cd9ff-e5c0-5f3d-876d-88c4fc65dfc9",
+          "document_id": "db538766-d806-5f57-9ccd-a20c68141f17",
+          "title": "reference-xiaomi-standing-fan-2.md",
+          "filename": "reference-xiaomi-standing-fan-2.md",
+          "ordinal": 0,
+          "content": "# Model tham chiếu: Xiaomi Mi Smart Standing Fan 2 / BPLDS02DM",
+          "metadata": {
+            "paragraph": 1
+          },
+          "score": 0.7012532945143236,
+          "source": "/api/rag/documents/db538766-d806-5f57-9ccd-a20c68141f17/source"
+        },
+        {
+          "chunk_id": "18dc7082-98e9-559d-b0ed-fdf2839b4576",
+          "document_id": "db538766-d806-5f57-9ccd-a20c68141f17",
+          "title": "reference-xiaomi-standing-fan-2.md",
+          "filename": "reference-xiaomi-standing-fan-2.md",
+          "ordinal": 16,
+          "content": "Nguồn chính thức của Xiaomi Mi Smart Standing Fan 2 / BPLDS02DM: https://www.mi.com/global/product/mi-smart-standing-fan-2/",
+          "metadata": {
+            "paragraph": 17
+          },
+          "score": 0.699402755079502,
+          "source": "/api/rag/documents/db538766-d806-5f57-9ccd-a20c68141f17/source"
+        },
+        {
+          "chunk_id": "40fe6c85-9cb4-535d-9b4e-f683070be78b",
+          "document_id": "db538766-d806-5f57-9ccd-a20c68141f17",
+          "title": "reference-xiaomi-standing-fan-2.md",
+          "filename": "reference-xiaomi-standing-fan-2.md",
+          "ordinal": 15,
+          "content": "Nguồn chính thức của Xiaomi Mi Smart Standing Fan 2 / BPLDS02DM: https://www.mi.com/global/product/mi-smart-standing-fan-2/specs/",
+          "metadata": {
+            "paragraph": 16
+          },
+          "score": 0.6946205736295418,
+          "source": "/api/rag/documents/db538766-d806-5f57-9ccd-a20c68141f17/source"
+        },
+        {
+          "chunk_id": "80a3881e-5b92-5dcf-8527-3bf1cf4cb593",
+          "document_id": "db538766-d806-5f57-9ccd-a20c68141f17",
+          "title": "reference-xiaomi-standing-fan-2.md",
+          "filename": "reference-xiaomi-standing-fan-2.md",
+          "ordinal": 2,
+          "content": "Liên kết tham chiếu Xiaomi Mi Smart Standing Fan 2 / BPLDS02DM: Quạt thông gió (fan-bath), Quạt trần phòng ngủ (fan-bed), Quạt hút bếp (fan-kitchen). Liên kết tài liệu không thay đổi hãng/model trong DB, adapter, controls, tham số hay quyền thực thi.",
+          "metadata": {
+            "paragraph": 3
+          },
+          "score": 0.691494253219244,
+          "source": "/api/rag/documents/db538766-d806-5f57-9ccd-a20c68141f17/source"
+        }
+      ],
+      "latency_ms": 18.19,
+      "answer": "Quạt Xiaomi Fan 2 sử dụng Wi-Fi băng tần 2,4 GHz theo tiêu chuẩn IEEE 802.11 b/g/n.",
+      "faithfulness": {
+        "claims": [
+          {
+            "claim": "Quạt Xiaomi Fan 2 sử dụng Wi-Fi băng tần 2,4 GHz.",
+            "supported": true,
+            "supporting_context_ids": [
+              "c0"
+            ]
+          },
+          {
+            "claim": "Quạt Xiaomi Fan 2 sử dụng Wi-Fi theo tiêu chuẩn IEEE 802.11 b/g/n.",
+            "supported": true,
+            "supporting_context_ids": [
+              "c0"
+            ]
+          }
+        ]
+      },
+      "correctness": {
+        "covered_fact_ids": [
+          "answer"
+        ],
+        "contradiction": false,
+        "reason": ""
+      }
+    },
+    {
+      "id": "rag-07",
+      "filename": "reference-sonos-era-100.md",
+      "query": "Sonos Era 100 có nhận nhạc Bluetooth không?",
+      "evidence_any": [
+        "Wi-Fi, Bluetooth và Apple AirPlay 2"
+      ],
+      "filtered": false,
+      "facts": [
+        {
+          "id": "answer",
+          "text": "Có hỗ trợ Bluetooth theo model tham chiếu."
+        }
+      ],
+      "relevant_chunk_ids": [
+        "07b452da-1cfb-5b3e-9454-9d0ae6353fb5"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "c6f2dabf-e37d-599c-9e2d-9c1977fab93d",
+          "document_id": "bc0b0480-6253-52eb-9f9c-4b74c10d4109",
+          "title": "reference-sonos-era-100.md",
+          "filename": "reference-sonos-era-100.md",
+          "ordinal": 7,
+          "content": "Model tham chiếu Sonos Era 100 — Era 100 có thanh chỉnh âm lượng và điều khiển phát/tạm dừng. Ghép Bluetooth bằng nút ở mặt sau theo user guide; cấu hình hệ thống bằng ứng dụng Sonos. Phát nhạc, tạm dừng và tắt nguồn là trạng thái khác nhau.",
+          "metadata": {
+            "paragraph": 8
+          },
+          "score": 0.7509499398416107,
+          "source": "/api/rag/documents/bc0b0480-6253-52eb-9f9c-4b74c10d4109/source"
+        },
+        {
+          "chunk_id": "07b452da-1cfb-5b3e-9454-9d0ae6353fb5",
+          "document_id": "bc0b0480-6253-52eb-9f9c-4b74c10d4109",
+          "title": "reference-sonos-era-100.md",
+          "filename": "reference-sonos-era-100.md",
+          "ordinal": 5,
+          "content": "Model tham chiếu Sonos Era 100 — Sonos Era 100 hỗ trợ phát qua Wi-Fi, Bluetooth và Apple AirPlay 2. Nguồn âm thanh analog cần Sonos Line-In Adapter cùng dây phù hợp, không cắm trực tiếp jack 3,5 mm vào USB-C. Không coi loa là thiết bị MQTT gốc.",
+          "metadata": {
+            "paragraph": 6
+          },
+          "score": 0.714131062862271,
+          "source": "/api/rag/documents/bc0b0480-6253-52eb-9f9c-4b74c10d4109/source"
+        },
+        {
+          "chunk_id": "1c08d0ac-b96e-5d8c-aca9-3d66ef735445",
+          "document_id": "bc0b0480-6253-52eb-9f9c-4b74c10d4109",
+          "title": "reference-sonos-era-100.md",
+          "filename": "reference-sonos-era-100.md",
+          "ordinal": 9,
+          "content": "Model tham chiếu Sonos Era 100 — Era 100 có điều khiển microphone theo hướng dẫn hãng; tắt micro không phải tắt âm lượng loa. Hồ sơ không xác minh công suất đầu ra RMS, dịch vụ nhạc theo khu vực hoặc bảo hành Việt Nam. HomeMate chưa mặc nhiên có streaming Sonos, AirPlay hay voice Sonos; danh sách điều khiển thực tế phải đọc backend.",
+          "metadata": {
+            "paragraph": 10
+          },
+          "score": 0.6335731758276613,
+          "source": "/api/rag/documents/bc0b0480-6253-52eb-9f9c-4b74c10d4109/source"
+        },
+        {
+          "chunk_id": "24e0ffc9-e985-55eb-8bb1-d9a830f9984b",
+          "document_id": "bc0b0480-6253-52eb-9f9c-4b74c10d4109",
+          "title": "reference-sonos-era-100.md",
+          "filename": "reference-sonos-era-100.md",
+          "ordinal": 15,
+          "content": "Nguồn chính thức của Sonos Era 100: https://assets.sonos.com/media-kits/hardware/era-100/era100factsheet.pdf",
+          "metadata": {
+            "paragraph": 16
+          },
+          "score": 0.547483574641796,
+          "source": "/api/rag/documents/bc0b0480-6253-52eb-9f9c-4b74c10d4109/source"
+        },
+        {
+          "chunk_id": "3155c5c9-4629-55f3-9f5c-1c64019e6f2a",
+          "document_id": "bc0b0480-6253-52eb-9f9c-4b74c10d4109",
+          "title": "reference-sonos-era-100.md",
+          "filename": "reference-sonos-era-100.md",
+          "ordinal": 14,
+          "content": "Nguồn chính thức của Sonos Era 100: https://www.sonos.com/en-us/guides/era100",
+          "metadata": {
+            "paragraph": 15
+          },
+          "score": 0.5385766219358947,
+          "source": "/api/rag/documents/bc0b0480-6253-52eb-9f9c-4b74c10d4109/source"
+        }
+      ],
+      "latency_ms": 15.14,
+      "answer": "Có, Sonos Era 100 hỗ trợ phát nhạc qua Bluetooth.",
+      "faithfulness": {
+        "claims": [
+          {
+            "claim": "Sonos Era 100 hỗ trợ phát nhạc qua Bluetooth.",
+            "supported": true,
+            "supporting_context_ids": [
+              "c1"
+            ]
+          }
+        ]
+      },
+      "correctness": {
+        "covered_fact_ids": [
+          "answer"
+        ],
+        "contradiction": false,
+        "reason": ""
+      }
+    },
+    {
+      "id": "rag-08",
+      "filename": "reference-sonos-era-100.md",
+      "query": "Cắm dây âm thanh 3,5 mm thẳng vào USB-C của Sonos Era 100 được không?",
+      "evidence_any": [
+        "Sonos Line-In Adapter"
+      ],
+      "filtered": true,
+      "facts": [
+        {
+          "id": "answer",
+          "text": "Cần Sonos Line-In Adapter và dây phù hợp, không cắm trực tiếp jack 3,5 mm vào USB-C."
+        }
+      ],
+      "relevant_chunk_ids": [
+        "07b452da-1cfb-5b3e-9454-9d0ae6353fb5"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "07b452da-1cfb-5b3e-9454-9d0ae6353fb5",
+          "document_id": "bc0b0480-6253-52eb-9f9c-4b74c10d4109",
+          "title": "reference-sonos-era-100.md",
+          "filename": "reference-sonos-era-100.md",
+          "ordinal": 5,
+          "content": "Model tham chiếu Sonos Era 100 — Sonos Era 100 hỗ trợ phát qua Wi-Fi, Bluetooth và Apple AirPlay 2. Nguồn âm thanh analog cần Sonos Line-In Adapter cùng dây phù hợp, không cắm trực tiếp jack 3,5 mm vào USB-C. Không coi loa là thiết bị MQTT gốc.",
+          "metadata": {
+            "paragraph": 6
+          },
+          "score": 0.7724246495479159,
+          "source": "/api/rag/documents/bc0b0480-6253-52eb-9f9c-4b74c10d4109/source"
+        },
+        {
+          "chunk_id": "1c08d0ac-b96e-5d8c-aca9-3d66ef735445",
+          "document_id": "bc0b0480-6253-52eb-9f9c-4b74c10d4109",
+          "title": "reference-sonos-era-100.md",
+          "filename": "reference-sonos-era-100.md",
+          "ordinal": 9,
+          "content": "Model tham chiếu Sonos Era 100 — Era 100 có điều khiển microphone theo hướng dẫn hãng; tắt micro không phải tắt âm lượng loa. Hồ sơ không xác minh công suất đầu ra RMS, dịch vụ nhạc theo khu vực hoặc bảo hành Việt Nam. HomeMate chưa mặc nhiên có streaming Sonos, AirPlay hay voice Sonos; danh sách điều khiển thực tế phải đọc backend.",
+          "metadata": {
+            "paragraph": 10
+          },
+          "score": 0.672442780072412,
+          "source": "/api/rag/documents/bc0b0480-6253-52eb-9f9c-4b74c10d4109/source"
+        },
+        {
+          "chunk_id": "c6f2dabf-e37d-599c-9e2d-9c1977fab93d",
+          "document_id": "bc0b0480-6253-52eb-9f9c-4b74c10d4109",
+          "title": "reference-sonos-era-100.md",
+          "filename": "reference-sonos-era-100.md",
+          "ordinal": 7,
+          "content": "Model tham chiếu Sonos Era 100 — Era 100 có thanh chỉnh âm lượng và điều khiển phát/tạm dừng. Ghép Bluetooth bằng nút ở mặt sau theo user guide; cấu hình hệ thống bằng ứng dụng Sonos. Phát nhạc, tạm dừng và tắt nguồn là trạng thái khác nhau.",
+          "metadata": {
+            "paragraph": 8
+          },
+          "score": 0.6443252642156053,
+          "source": "/api/rag/documents/bc0b0480-6253-52eb-9f9c-4b74c10d4109/source"
+        },
+        {
+          "chunk_id": "24e0ffc9-e985-55eb-8bb1-d9a830f9984b",
+          "document_id": "bc0b0480-6253-52eb-9f9c-4b74c10d4109",
+          "title": "reference-sonos-era-100.md",
+          "filename": "reference-sonos-era-100.md",
+          "ordinal": 15,
+          "content": "Nguồn chính thức của Sonos Era 100: https://assets.sonos.com/media-kits/hardware/era-100/era100factsheet.pdf",
+          "metadata": {
+            "paragraph": 16
+          },
+          "score": 0.5488727060587912,
+          "source": "/api/rag/documents/bc0b0480-6253-52eb-9f9c-4b74c10d4109/source"
+        },
+        {
+          "chunk_id": "32072f8a-d6fd-5682-8c13-ceab93ee8c52",
+          "document_id": "bc0b0480-6253-52eb-9f9c-4b74c10d4109",
+          "title": "reference-sonos-era-100.md",
+          "filename": "reference-sonos-era-100.md",
+          "ordinal": 1,
+          "content": "Sonos Era 100 là sản phẩm thật được chọn làm MODEL THAM CHIẾU cho mô phỏng HomeMate, không phải xác nhận đã lắp phần cứng này. Khu vực/biến thể: Global. Nguồn được kiểm tra ngày 2026-12-03.",
+          "metadata": {
+            "paragraph": 2
+          },
+          "score": 0.5270288917432236,
+          "source": "/api/rag/documents/bc0b0480-6253-52eb-9f9c-4b74c10d4109/source"
+        }
+      ],
+      "latency_ms": 22.67,
+      "answer": "Không, không thể cắm dây âm thanh 3,5 mm trực tiếp vào USB-C của Sonos Era 100. Cần sử dụng Sonos Line-In Adapter cùng dây phù hợp.",
+      "faithfulness": {
+        "claims": [
+          {
+            "claim": "Không thể cắm dây âm thanh 3,5 mm trực tiếp vào USB-C của Sonos Era 100.",
+            "supported": true,
+            "supporting_context_ids": [
+              "c0"
+            ]
+          },
+          {
+            "claim": "Cần sử dụng Sonos Line-In Adapter cùng dây phù hợp.",
+            "supported": true,
+            "supporting_context_ids": [
+              "c0"
+            ]
+          }
+        ]
+      },
+      "correctness": {
+        "covered_fact_ids": [
+          "answer"
+        ],
+        "contradiction": false,
+        "reason": "The answer accurately conveys that a Sonos Line-In Adapter and appropriate cable are needed, and that a 3.5 mm jack cannot be plugged directly into the USB-C."
+      }
+    },
+    {
+      "id": "rag-09",
+      "filename": "reference-sonos-era-100.md",
+      "query": "Tắt microphone trên Sonos Era 100 có phải tắt âm lượng loa không?",
+      "evidence_any": [
+        "tắt micro không phải tắt âm lượng loa"
+      ],
+      "filtered": false,
+      "facts": [
+        {
+          "id": "answer",
+          "text": "Không, tắt micro khác tắt âm lượng loa."
+        }
+      ],
+      "relevant_chunk_ids": [
+        "1c08d0ac-b96e-5d8c-aca9-3d66ef735445"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "1c08d0ac-b96e-5d8c-aca9-3d66ef735445",
+          "document_id": "bc0b0480-6253-52eb-9f9c-4b74c10d4109",
+          "title": "reference-sonos-era-100.md",
+          "filename": "reference-sonos-era-100.md",
+          "ordinal": 9,
+          "content": "Model tham chiếu Sonos Era 100 — Era 100 có điều khiển microphone theo hướng dẫn hãng; tắt micro không phải tắt âm lượng loa. Hồ sơ không xác minh công suất đầu ra RMS, dịch vụ nhạc theo khu vực hoặc bảo hành Việt Nam. HomeMate chưa mặc nhiên có streaming Sonos, AirPlay hay voice Sonos; danh sách điều khiển thực tế phải đọc backend.",
+          "metadata": {
+            "paragraph": 10
+          },
+          "score": 0.8362489504182398,
+          "source": "/api/rag/documents/bc0b0480-6253-52eb-9f9c-4b74c10d4109/source"
+        },
+        {
+          "chunk_id": "c6f2dabf-e37d-599c-9e2d-9c1977fab93d",
+          "document_id": "bc0b0480-6253-52eb-9f9c-4b74c10d4109",
+          "title": "reference-sonos-era-100.md",
+          "filename": "reference-sonos-era-100.md",
+          "ordinal": 7,
+          "content": "Model tham chiếu Sonos Era 100 — Era 100 có thanh chỉnh âm lượng và điều khiển phát/tạm dừng. Ghép Bluetooth bằng nút ở mặt sau theo user guide; cấu hình hệ thống bằng ứng dụng Sonos. Phát nhạc, tạm dừng và tắt nguồn là trạng thái khác nhau.",
+          "metadata": {
+            "paragraph": 8
+          },
+          "score": 0.7417190780511259,
+          "source": "/api/rag/documents/bc0b0480-6253-52eb-9f9c-4b74c10d4109/source"
+        },
+        {
+          "chunk_id": "07b452da-1cfb-5b3e-9454-9d0ae6353fb5",
+          "document_id": "bc0b0480-6253-52eb-9f9c-4b74c10d4109",
+          "title": "reference-sonos-era-100.md",
+          "filename": "reference-sonos-era-100.md",
+          "ordinal": 5,
+          "content": "Model tham chiếu Sonos Era 100 — Sonos Era 100 hỗ trợ phát qua Wi-Fi, Bluetooth và Apple AirPlay 2. Nguồn âm thanh analog cần Sonos Line-In Adapter cùng dây phù hợp, không cắm trực tiếp jack 3,5 mm vào USB-C. Không coi loa là thiết bị MQTT gốc.",
+          "metadata": {
+            "paragraph": 6
+          },
+          "score": 0.6159995764277955,
+          "source": "/api/rag/documents/bc0b0480-6253-52eb-9f9c-4b74c10d4109/source"
+        },
+        {
+          "chunk_id": "1e9f00e9-d3d4-53c5-8ca2-a017efaae495",
+          "document_id": "bc0b0480-6253-52eb-9f9c-4b74c10d4109",
+          "title": "reference-sonos-era-100.md",
+          "filename": "reference-sonos-era-100.md",
+          "ordinal": 2,
+          "content": "Liên kết tham chiếu Sonos Era 100: Loa phòng khách (speaker-living). Liên kết tài liệu không thay đổi hãng/model trong DB, adapter, controls, tham số hay quyền thực thi.",
+          "metadata": {
+            "paragraph": 3
+          },
+          "score": 0.5792385080437034,
+          "source": "/api/rag/documents/bc0b0480-6253-52eb-9f9c-4b74c10d4109/source"
+        },
+        {
+          "chunk_id": "3155c5c9-4629-55f3-9f5c-1c64019e6f2a",
+          "document_id": "bc0b0480-6253-52eb-9f9c-4b74c10d4109",
+          "title": "reference-sonos-era-100.md",
+          "filename": "reference-sonos-era-100.md",
+          "ordinal": 14,
+          "content": "Nguồn chính thức của Sonos Era 100: https://www.sonos.com/en-us/guides/era100",
+          "metadata": {
+            "paragraph": 15
+          },
+          "score": 0.5286276955245834,
+          "source": "/api/rag/documents/bc0b0480-6253-52eb-9f9c-4b74c10d4109/source"
+        }
+      ],
+      "latency_ms": 27.99,
+      "answer": "Tắt microphone trên Sonos Era 100 không phải là tắt âm lượng loa.",
+      "faithfulness": {
+        "claims": [
+          {
+            "claim": "Tắt microphone trên Sonos Era 100 không phải là tắt âm lượng loa.",
+            "supported": true,
+            "supporting_context_ids": [
+              "c0"
+            ]
+          }
+        ]
+      },
+      "correctness": {
+        "covered_fact_ids": [
+          "answer"
+        ],
+        "contradiction": false,
+        "reason": ""
+      }
+    },
+    {
+      "id": "rag-10",
+      "filename": "reference-aqara-curtain-e1-track.md",
+      "query": "Aqara Curtain Driver E1 bản ray kéo rèm nặng tối đa bao nhiêu?",
+      "evidence_any": [
+        "12 kg"
+      ],
+      "filtered": false,
+      "facts": [
+        {
+          "id": "answer",
+          "text": "Tải kéo tối đa công bố 12 kg."
+        }
+      ],
+      "relevant_chunk_ids": [
+        "ab9f87cd-9024-5573-87ce-ef2184f1989c"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "ab9f87cd-9024-5573-87ce-ef2184f1989c",
+          "document_id": "58c6d96a-6bdf-5baa-be64-2e3cca43b2df",
+          "title": "reference-aqara-curtain-e1-track.md",
+          "filename": "reference-aqara-curtain-e1-track.md",
+          "ordinal": 5,
+          "content": "Model tham chiếu Aqara Curtain Driver E1 (Track Version) — Aqara Curtain Driver E1 Track Version là bộ kéo rèm gắn vào ray có sẵn; hỗ trợ ray chữ U/I theo điều kiện lắp của hãng. Tải kéo tối đa hãng công bố 12 kg. Pin sạc 6000 mAh, sạc USB-C; thời lượng phụ thuộc tải rèm và ma sát.",
+          "metadata": {
+            "paragraph": 6
+          },
+          "score": 0.860618843534876,
+          "source": "/api/rag/documents/58c6d96a-6bdf-5baa-be64-2e3cca43b2df/source"
+        },
+        {
+          "chunk_id": "45ecd174-fa06-5dc8-8e55-20cf204d2169",
+          "document_id": "58c6d96a-6bdf-5baa-be64-2e3cca43b2df",
+          "title": "reference-aqara-curtain-e1-track.md",
+          "filename": "reference-aqara-curtain-e1-track.md",
+          "ordinal": 14,
+          "content": "Nguồn chính thức của Aqara Curtain Driver E1 (Track Version): https://cdn.aqara.com/cdn/website/mainland/static/docs/Curtain-Driver-E1-%28Track%20Version%29_User%20Manual.pdf",
+          "metadata": {
+            "paragraph": 15
+          },
+          "score": 0.7488371640848492,
+          "source": "/api/rag/documents/58c6d96a-6bdf-5baa-be64-2e3cca43b2df/source"
+        },
+        {
+          "chunk_id": "f143d205-ff12-59fd-851b-02fb2391eac1",
+          "document_id": "58c6d96a-6bdf-5baa-be64-2e3cca43b2df",
+          "title": "reference-aqara-curtain-e1-track.md",
+          "filename": "reference-aqara-curtain-e1-track.md",
+          "ordinal": 0,
+          "content": "# Model tham chiếu: Aqara Curtain Driver E1 (Track Version)",
+          "metadata": {
+            "paragraph": 1
+          },
+          "score": 0.7337864117288093,
+          "source": "/api/rag/documents/58c6d96a-6bdf-5baa-be64-2e3cca43b2df/source"
+        },
+        {
+          "chunk_id": "4f98417b-9cd2-5de9-b47b-a6fc70b33f92",
+          "document_id": "58c6d96a-6bdf-5baa-be64-2e3cca43b2df",
+          "title": "reference-aqara-curtain-e1-track.md",
+          "filename": "reference-aqara-curtain-e1-track.md",
+          "ordinal": 13,
+          "content": "Nguồn chính thức của Aqara Curtain Driver E1 (Track Version): https://www.aqara.com/us/product/curtain-driver-e1-track-version",
+          "metadata": {
+            "paragraph": 14
+          },
+          "score": 0.7056920245060596,
+          "source": "/api/rag/documents/58c6d96a-6bdf-5baa-be64-2e3cca43b2df/source"
+        },
+        {
+          "chunk_id": "2a8e60b1-b64b-569e-a570-edd6258a7455",
+          "document_id": "58c6d96a-6bdf-5baa-be64-2e3cca43b2df",
+          "title": "reference-aqara-curtain-e1-track.md",
+          "filename": "reference-aqara-curtain-e1-track.md",
+          "ordinal": 2,
+          "content": "Liên kết tham chiếu Aqara Curtain Driver E1 (Track Version): Rèm cửa sổ phòng ngủ (curtain), Rèm cửa sổ phòng tắm (curtain-bath), Rèm cửa sổ bếp (curtain-kitchen), Rèm cửa kính phòng khách (curtain-living). Liên kết tài liệu không thay đổi hãng/model trong DB, adapter, controls, tham số hay quyền thực thi.",
+          "metadata": {
+            "paragraph": 3
+          },
+          "score": 0.7034076021828092,
+          "source": "/api/rag/documents/58c6d96a-6bdf-5baa-be64-2e3cca43b2df/source"
+        }
+      ],
+      "latency_ms": 24.17,
+      "answer": "Aqara Curtain Driver E1 bản ray kéo rèm nặng tối đa 12 kg.",
+      "faithfulness": {
+        "claims": [
+          {
+            "claim": "Aqara Curtain Driver E1 bản ray kéo rèm nặng tối đa 12 kg.",
+            "supported": true,
+            "supporting_context_ids": [
+              "c0"
+            ]
+          }
+        ]
+      },
+      "correctness": {
+        "covered_fact_ids": [
+          "answer"
+        ],
+        "contradiction": false,
+        "reason": ""
+      }
+    },
+    {
+      "id": "rag-11",
+      "filename": "reference-aqara-curtain-e1-track.md",
+      "query": "Pin của Curtain Driver E1 Track có dung lượng bao nhiêu?",
+      "evidence_any": [
+        "6000 mAh"
+      ],
+      "filtered": true,
+      "facts": [
+        {
+          "id": "answer",
+          "text": "Pin sạc 6000 mAh, sạc USB-C."
+        }
+      ],
+      "relevant_chunk_ids": [
+        "ab9f87cd-9024-5573-87ce-ef2184f1989c"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "ab9f87cd-9024-5573-87ce-ef2184f1989c",
+          "document_id": "58c6d96a-6bdf-5baa-be64-2e3cca43b2df",
+          "title": "reference-aqara-curtain-e1-track.md",
+          "filename": "reference-aqara-curtain-e1-track.md",
+          "ordinal": 5,
+          "content": "Model tham chiếu Aqara Curtain Driver E1 (Track Version) — Aqara Curtain Driver E1 Track Version là bộ kéo rèm gắn vào ray có sẵn; hỗ trợ ray chữ U/I theo điều kiện lắp của hãng. Tải kéo tối đa hãng công bố 12 kg. Pin sạc 6000 mAh, sạc USB-C; thời lượng phụ thuộc tải rèm và ma sát.",
+          "metadata": {
+            "paragraph": 6
+          },
+          "score": 0.7962972312729512,
+          "source": "/api/rag/documents/58c6d96a-6bdf-5baa-be64-2e3cca43b2df/source"
+        },
+        {
+          "chunk_id": "4f98417b-9cd2-5de9-b47b-a6fc70b33f92",
+          "document_id": "58c6d96a-6bdf-5baa-be64-2e3cca43b2df",
+          "title": "reference-aqara-curtain-e1-track.md",
+          "filename": "reference-aqara-curtain-e1-track.md",
+          "ordinal": 13,
+          "content": "Nguồn chính thức của Aqara Curtain Driver E1 (Track Version): https://www.aqara.com/us/product/curtain-driver-e1-track-version",
+          "metadata": {
+            "paragraph": 14
+          },
+          "score": 0.7755958024152372,
+          "source": "/api/rag/documents/58c6d96a-6bdf-5baa-be64-2e3cca43b2df/source"
+        },
+        {
+          "chunk_id": "45ecd174-fa06-5dc8-8e55-20cf204d2169",
+          "document_id": "58c6d96a-6bdf-5baa-be64-2e3cca43b2df",
+          "title": "reference-aqara-curtain-e1-track.md",
+          "filename": "reference-aqara-curtain-e1-track.md",
+          "ordinal": 14,
+          "content": "Nguồn chính thức của Aqara Curtain Driver E1 (Track Version): https://cdn.aqara.com/cdn/website/mainland/static/docs/Curtain-Driver-E1-%28Track%20Version%29_User%20Manual.pdf",
+          "metadata": {
+            "paragraph": 15
+          },
+          "score": 0.7582042849183213,
+          "source": "/api/rag/documents/58c6d96a-6bdf-5baa-be64-2e3cca43b2df/source"
+        },
+        {
+          "chunk_id": "f143d205-ff12-59fd-851b-02fb2391eac1",
+          "document_id": "58c6d96a-6bdf-5baa-be64-2e3cca43b2df",
+          "title": "reference-aqara-curtain-e1-track.md",
+          "filename": "reference-aqara-curtain-e1-track.md",
+          "ordinal": 0,
+          "content": "# Model tham chiếu: Aqara Curtain Driver E1 (Track Version)",
+          "metadata": {
+            "paragraph": 1
+          },
+          "score": 0.7199619616320524,
+          "source": "/api/rag/documents/58c6d96a-6bdf-5baa-be64-2e3cca43b2df/source"
+        },
+        {
+          "chunk_id": "7843ba3f-c2e1-5c98-a909-28c332025d4a",
+          "document_id": "58c6d96a-6bdf-5baa-be64-2e3cca43b2df",
+          "title": "reference-aqara-curtain-e1-track.md",
+          "filename": "reference-aqara-curtain-e1-track.md",
+          "ordinal": 1,
+          "content": "Aqara Curtain Driver E1 (Track Version) là sản phẩm thật được chọn làm MODEL THAM CHIẾU cho mô phỏng HomeMate, không phải xác nhận đã lắp phần cứng này. Khu vực/biến thể: Global. Nguồn được kiểm tra ngày 2026-12-03.",
+          "metadata": {
+            "paragraph": 2
+          },
+          "score": 0.6983192297454774,
+          "source": "/api/rag/documents/58c6d96a-6bdf-5baa-be64-2e3cca43b2df/source"
+        }
+      ],
+      "latency_ms": 26.3,
+      "answer": "Pin của Curtain Driver E1 Track có dung lượng 6000 mAh.",
+      "faithfulness": {
+        "claims": [
+          {
+            "claim": "Pin của Curtain Driver E1 Track có dung lượng 6000 mAh.",
+            "supported": true,
+            "supporting_context_ids": [
+              "c0"
+            ]
+          }
+        ]
+      },
+      "correctness": {
+        "covered_fact_ids": [
+          "answer"
+        ],
+        "contradiction": false,
+        "reason": ""
+      }
+    },
+    {
+      "id": "rag-12",
+      "filename": "reference-aqara-curtain-e1-track.md",
+      "query": "Curtain Driver E1 bản ray có cần hub không?",
+      "evidence_any": [
+        "cần hub Aqara tương thích"
+      ],
+      "filtered": false,
+      "facts": [
+        {
+          "id": "answer",
+          "text": "Dùng Zigbee 3.0 và cần hub Aqara tương thích."
+        }
+      ],
+      "relevant_chunk_ids": [
+        "00cce78f-989b-5b3b-a379-048d54d4f994"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "4f98417b-9cd2-5de9-b47b-a6fc70b33f92",
+          "document_id": "58c6d96a-6bdf-5baa-be64-2e3cca43b2df",
+          "title": "reference-aqara-curtain-e1-track.md",
+          "filename": "reference-aqara-curtain-e1-track.md",
+          "ordinal": 13,
+          "content": "Nguồn chính thức của Aqara Curtain Driver E1 (Track Version): https://www.aqara.com/us/product/curtain-driver-e1-track-version",
+          "metadata": {
+            "paragraph": 14
+          },
+          "score": 0.7820143497716846,
+          "source": "/api/rag/documents/58c6d96a-6bdf-5baa-be64-2e3cca43b2df/source"
+        },
+        {
+          "chunk_id": "45ecd174-fa06-5dc8-8e55-20cf204d2169",
+          "document_id": "58c6d96a-6bdf-5baa-be64-2e3cca43b2df",
+          "title": "reference-aqara-curtain-e1-track.md",
+          "filename": "reference-aqara-curtain-e1-track.md",
+          "ordinal": 14,
+          "content": "Nguồn chính thức của Aqara Curtain Driver E1 (Track Version): https://cdn.aqara.com/cdn/website/mainland/static/docs/Curtain-Driver-E1-%28Track%20Version%29_User%20Manual.pdf",
+          "metadata": {
+            "paragraph": 15
+          },
+          "score": 0.7613067910349931,
+          "source": "/api/rag/documents/58c6d96a-6bdf-5baa-be64-2e3cca43b2df/source"
+        },
+        {
+          "chunk_id": "ab9f87cd-9024-5573-87ce-ef2184f1989c",
+          "document_id": "58c6d96a-6bdf-5baa-be64-2e3cca43b2df",
+          "title": "reference-aqara-curtain-e1-track.md",
+          "filename": "reference-aqara-curtain-e1-track.md",
+          "ordinal": 5,
+          "content": "Model tham chiếu Aqara Curtain Driver E1 (Track Version) — Aqara Curtain Driver E1 Track Version là bộ kéo rèm gắn vào ray có sẵn; hỗ trợ ray chữ U/I theo điều kiện lắp của hãng. Tải kéo tối đa hãng công bố 12 kg. Pin sạc 6000 mAh, sạc USB-C; thời lượng phụ thuộc tải rèm và ma sát.",
+          "metadata": {
+            "paragraph": 6
+          },
+          "score": 0.7528868471409647,
+          "source": "/api/rag/documents/58c6d96a-6bdf-5baa-be64-2e3cca43b2df/source"
+        },
+        {
+          "chunk_id": "18076392-7e02-5131-a8c9-e96e1dcb4431",
+          "document_id": "58c6d96a-6bdf-5baa-be64-2e3cca43b2df",
+          "title": "reference-aqara-curtain-e1-track.md",
+          "filename": "reference-aqara-curtain-e1-track.md",
+          "ordinal": 9,
+          "content": "Model tham chiếu Aqara Curtain Driver E1 (Track Version) — Manual Curtain Driver E1 yêu cầu ngắt nguồn khi vệ sinh, bảo trì hoặc thay bộ phận. Hồ sơ không cung cấp quy trình sửa motor. Kiểm tra ray, loại con chạy và điều kiện lắp trong manual trước khi chọn phần cứng; hình học mô hình 3D không đủ xác minh khả năng lắp.",
+          "metadata": {
+            "paragraph": 10
+          },
+          "score": 0.7467047461957315,
+          "source": "/api/rag/documents/58c6d96a-6bdf-5baa-be64-2e3cca43b2df/source"
+        },
+        {
+          "chunk_id": "7843ba3f-c2e1-5c98-a909-28c332025d4a",
+          "document_id": "58c6d96a-6bdf-5baa-be64-2e3cca43b2df",
+          "title": "reference-aqara-curtain-e1-track.md",
+          "filename": "reference-aqara-curtain-e1-track.md",
+          "ordinal": 1,
+          "content": "Aqara Curtain Driver E1 (Track Version) là sản phẩm thật được chọn làm MODEL THAM CHIẾU cho mô phỏng HomeMate, không phải xác nhận đã lắp phần cứng này. Khu vực/biến thể: Global. Nguồn được kiểm tra ngày 2026-12-03.",
+          "metadata": {
+            "paragraph": 2
+          },
+          "score": 0.7393955920052688,
+          "source": "/api/rag/documents/58c6d96a-6bdf-5baa-be64-2e3cca43b2df/source"
+        }
+      ],
+      "latency_ms": 20.2,
+      "answer": "Chưa có thông tin về việc Aqara Curtain Driver E1 bản ray có cần hub hay không.",
+      "faithfulness": {
+        "claims": [
+          {
+            "claim": "Chưa có thông tin về việc Aqara Curtain Driver E1 bản ray có cần hub hay không.",
+            "supported": true,
+            "supporting_context_ids": [
+              "c0",
+              "c1",
+              "c2",
+              "c3",
+              "c4"
+            ]
+          }
+        ]
+      },
+      "correctness": {
+        "covered_fact_ids": [
+          "answer"
+        ],
+        "contradiction": true,
+        "reason": "The answer states there is no information about the need for a hub, contradicting the fact that it requires a compatible Aqara hub."
+      }
+    },
+    {
+      "id": "rag-13",
+      "filename": "reference-aqara-roller-e1.md",
+      "query": "Aqara Roller Shade Driver E1 là bộ kéo ray hay kéo dây hạt?",
+      "evidence_any": [
+        "dây kéo dạng chuỗi hạt"
+      ],
+      "filtered": false,
+      "facts": [
+        {
+          "id": "answer",
+          "text": "Bộ dẫn động dây hạt của rèm cuốn, khác bộ kéo rèm trên ray."
+        }
+      ],
+      "relevant_chunk_ids": [
+        "b2013489-7f8b-58a8-9793-102ddca99532"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "b2013489-7f8b-58a8-9793-102ddca99532",
+          "document_id": "52b938f1-0fc7-5b50-928e-53e6016c86df",
+          "title": "reference-aqara-roller-e1.md",
+          "filename": "reference-aqara-roller-e1.md",
+          "ordinal": 5,
+          "content": "Model tham chiếu Aqara Roller Shade Driver E1 — Aqara Roller Shade Driver E1 điều khiển dây kéo dạng chuỗi hạt của rèm cuốn. Đây là bộ dẫn động dây hạt, khác Curtain Driver E1 kéo rèm trên ray; không hoán đổi manual giữa hai loại.",
+          "metadata": {
+            "paragraph": 6
+          },
+          "score": 0.8748782285330563,
+          "source": "/api/rag/documents/52b938f1-0fc7-5b50-928e-53e6016c86df/source"
+        },
+        {
+          "chunk_id": "3fe67c32-c22e-5257-84f4-35612dc03046",
+          "document_id": "52b938f1-0fc7-5b50-928e-53e6016c86df",
+          "title": "reference-aqara-roller-e1.md",
+          "filename": "reference-aqara-roller-e1.md",
+          "ordinal": 0,
+          "content": "# Model tham chiếu: Aqara Roller Shade Driver E1",
+          "metadata": {
+            "paragraph": 1
+          },
+          "score": 0.8486376056437087,
+          "source": "/api/rag/documents/52b938f1-0fc7-5b50-928e-53e6016c86df/source"
+        },
+        {
+          "chunk_id": "1e7cadb1-1571-5f04-968b-c77d22468c36",
+          "document_id": "52b938f1-0fc7-5b50-928e-53e6016c86df",
+          "title": "reference-aqara-roller-e1.md",
+          "filename": "reference-aqara-roller-e1.md",
+          "ordinal": 13,
+          "content": "Nguồn chính thức của Aqara Roller Shade Driver E1: https://eu.aqara.com/products/aqara-roller-shade-driver-e1",
+          "metadata": {
+            "paragraph": 14
+          },
+          "score": 0.8291274181946583,
+          "source": "/api/rag/documents/52b938f1-0fc7-5b50-928e-53e6016c86df/source"
+        },
+        {
+          "chunk_id": "e8c4c2df-cc36-5be6-beac-9df8cc833a38",
+          "document_id": "52b938f1-0fc7-5b50-928e-53e6016c86df",
+          "title": "reference-aqara-roller-e1.md",
+          "filename": "reference-aqara-roller-e1.md",
+          "ordinal": 14,
+          "content": "Nguồn chính thức của Aqara Roller Shade Driver E1: https://cdn.aqara.com/cdn/website/mainland/static/docs/Roller_Shade_Driver_E1_User_Manual.pdf",
+          "metadata": {
+            "paragraph": 15
+          },
+          "score": 0.7912326414080506,
+          "source": "/api/rag/documents/52b938f1-0fc7-5b50-928e-53e6016c86df/source"
+        },
+        {
+          "chunk_id": "3fb676b5-ff3a-5d64-946e-2e858cdbffae",
+          "document_id": "52b938f1-0fc7-5b50-928e-53e6016c86df",
+          "title": "reference-aqara-roller-e1.md",
+          "filename": "reference-aqara-roller-e1.md",
+          "ordinal": 1,
+          "content": "Aqara Roller Shade Driver E1 là sản phẩm thật được chọn làm MODEL THAM CHIẾU cho mô phỏng HomeMate, không phải xác nhận đã lắp phần cứng này. Khu vực/biến thể: EU/Global. Nguồn được kiểm tra ngày 2026-12-03.",
+          "metadata": {
+            "paragraph": 2
+          },
+          "score": 0.7652529375387371,
+          "source": "/api/rag/documents/52b938f1-0fc7-5b50-928e-53e6016c86df/source"
+        }
+      ],
+      "latency_ms": 24.19,
+      "answer": "Aqara Roller Shade Driver E1 là bộ kéo dây hạt.",
+      "faithfulness": {
+        "claims": [
+          {
+            "claim": "Aqara Roller Shade Driver E1 là bộ kéo dây hạt.",
+            "supported": true,
+            "supporting_context_ids": [
+              "c0"
+            ]
+          }
+        ]
+      },
+      "correctness": {
+        "covered_fact_ids": [
+          "answer"
+        ],
+        "contradiction": false,
+        "reason": "The answer accurately conveys that the Aqara Roller Shade Driver E1 is a corded system, which aligns with the reference fact stating it is a cord-driven system as opposed to a rail system."
+      }
+    },
+    {
+      "id": "rag-14",
+      "filename": "reference-aqara-u200.md",
+      "query": "Aqara U200 kết nối Matter qua Wi-Fi hay Thread?",
+      "evidence_any": [
+        "Matter over Thread"
+      ],
+      "filtered": true,
+      "facts": [
+        {
+          "id": "answer",
+          "text": "Matter over Thread, ứng dụng Aqara có Bluetooth."
+        }
+      ],
+      "relevant_chunk_ids": [
+        "55a09ada-7d17-57a3-a2f9-b659396ecb2d"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "55a09ada-7d17-57a3-a2f9-b659396ecb2d",
+          "document_id": "c69c34c4-a8d4-50d2-82a4-fc9eaca58a0a",
+          "title": "reference-aqara-u200.md",
+          "filename": "reference-aqara-u200.md",
+          "ordinal": 7,
+          "content": "Model tham chiếu Aqara Smart Lock U200 — U200 hỗ trợ Matter over Thread; ứng dụng Aqara có kết nối Bluetooth. Sản phẩm có các phương thức như vân tay, mã PIN và Apple home key theo điều kiện hệ sinh thái. Tích hợp Matter cần hạ tầng tương thích; đây không phải bằng chứng U200 dùng MQTT trực tiếp.",
+          "metadata": {
+            "paragraph": 8
+          },
+          "score": 0.674560571981357,
+          "source": "/api/rag/documents/c69c34c4-a8d4-50d2-82a4-fc9eaca58a0a/source"
+        },
+        {
+          "chunk_id": "ac61b279-0ea2-5982-905e-ca1a0507bbf5",
+          "document_id": "c69c34c4-a8d4-50d2-82a4-fc9eaca58a0a",
+          "title": "reference-aqara-u200.md",
+          "filename": "reference-aqara-u200.md",
+          "ordinal": 9,
+          "content": "Model tham chiếu Aqara Smart Lock U200 — Thực hiện lắp đặt, hiệu chuẩn và thiết lập truy cập theo manual U200. Trạng thái khóa không chứng minh cánh cửa đã đóng hoặc có người đi qua. HomeMate không tự có quản lý vân tay, PIN hoặc home key vì hồ sơ đã mô tả các chức năng này. Không cung cấp mã truy cập mẫu hay hướng dẫn vượt khóa.",
+          "metadata": {
+            "paragraph": 10
+          },
+          "score": 0.4582644021461241,
+          "source": "/api/rag/documents/c69c34c4-a8d4-50d2-82a4-fc9eaca58a0a/source"
+        },
+        {
+          "chunk_id": "a31a5a6b-6e49-5b2b-bffc-dc5d2b71f16a",
+          "document_id": "c69c34c4-a8d4-50d2-82a4-fc9eaca58a0a",
+          "title": "reference-aqara-u200.md",
+          "filename": "reference-aqara-u200.md",
+          "ordinal": 1,
+          "content": "Aqara Smart Lock U200 là sản phẩm thật được chọn làm MODEL THAM CHIẾU cho mô phỏng HomeMate, không phải xác nhận đã lắp phần cứng này. Khu vực/biến thể: EU. Nguồn được kiểm tra ngày 2026-12-03.",
+          "metadata": {
+            "paragraph": 2
+          },
+          "score": 0.4537625294491092,
+          "source": "/api/rag/documents/c69c34c4-a8d4-50d2-82a4-fc9eaca58a0a/source"
+        },
+        {
+          "chunk_id": "2f53a000-0b52-5523-8d3d-ea1f73fbe237",
+          "document_id": "c69c34c4-a8d4-50d2-82a4-fc9eaca58a0a",
+          "title": "reference-aqara-u200.md",
+          "filename": "reference-aqara-u200.md",
+          "ordinal": 2,
+          "content": "Liên kết tham chiếu Aqara Smart Lock U200: Cửa chính (door). Liên kết tài liệu không thay đổi hãng/model trong DB, adapter, controls, tham số hay quyền thực thi.",
+          "metadata": {
+            "paragraph": 3
+          },
+          "score": 0.4487123563700097,
+          "source": "/api/rag/documents/c69c34c4-a8d4-50d2-82a4-fc9eaca58a0a/source"
+        },
+        {
+          "chunk_id": "0c97fd38-ae32-5bfd-bf62-f896510abf8e",
+          "document_id": "c69c34c4-a8d4-50d2-82a4-fc9eaca58a0a",
+          "title": "reference-aqara-u200.md",
+          "filename": "reference-aqara-u200.md",
+          "ordinal": 3,
+          "content": "Với Aqara Smart Lock U200, thông số và chức năng nhà sản xuất dưới đây chỉ dùng giải đáp kiến thức. Muốn thao tác hoặc đọc trạng thái hiện tại phải gọi backend. Không coi tính năng của model tham chiếu là API đã tích hợp.",
+          "metadata": {
+            "paragraph": 4
+          },
+          "score": 0.43847648777761283,
+          "source": "/api/rag/documents/c69c34c4-a8d4-50d2-82a4-fc9eaca58a0a/source"
+        }
+      ],
+      "latency_ms": 21.03,
+      "answer": "Aqara U200 kết nối Matter qua Thread.",
+      "faithfulness": {
+        "claims": [
+          {
+            "claim": "Aqara U200 kết nối Matter qua Thread.",
+            "supported": true,
+            "supporting_context_ids": [
+              "c0"
+            ]
+          }
+        ]
+      },
+      "correctness": {
+        "covered_fact_ids": [
+          "answer"
+        ],
+        "contradiction": false,
+        "reason": "The answer correctly states that Aqara U200 connects Matter via Thread, which aligns with the reference fact."
+      }
+    },
+    {
+      "id": "rag-15",
+      "filename": "reference-tapo-l530e-v1.md",
+      "query": "Bóng Tapo L530E V1 độ sáng trắng tối đa bao nhiêu lumen?",
+      "evidence_any": [
+        "806 lumen"
+      ],
+      "filtered": false,
+      "facts": [
+        {
+          "id": "answer",
+          "text": "Độ sáng trắng tối đa 806 lumen."
+        }
+      ],
+      "relevant_chunk_ids": [
+        "d720164c-bff7-57cc-8a7c-29c833a2fc3a"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "d720164c-bff7-57cc-8a7c-29c833a2fc3a",
+          "document_id": "f77c9723-e93a-5a9f-b46a-8fa44362d566",
+          "title": "reference-tapo-l530e-v1.md",
+          "filename": "reference-tapo-l530e-v1.md",
+          "ordinal": 6,
+          "content": "Model tham chiếu TP-Link Tapo L530E V1 — Tapo L530E V1 là bóng LED thông minh đa màu. Hãng công bố độ sáng trắng tối đa 806 lumen, chỉnh sáng 1–100% và khoảng 16 triệu màu. Mức tương đương bóng sợi đốt 60 W không có nghĩa bóng tiêu thụ 60 W.",
+          "metadata": {
+            "paragraph": 7
+          },
+          "score": 0.7615669962112486,
+          "source": "/api/rag/documents/f77c9723-e93a-5a9f-b46a-8fa44362d566/source"
+        },
+        {
+          "chunk_id": "88c4ef9b-9cb6-5fd2-b96b-332c59001a9a",
+          "document_id": "ba073b1f-8603-5131-bee0-63afb3052b15",
+          "title": "reference-tapo-p110-v1.md",
+          "filename": "reference-tapo-p110-v1.md",
+          "ordinal": 5,
+          "content": "Model tham chiếu TP-Link Tapo P110 V1 — Tapo P110 V1 bản tham chiếu EU dùng nguồn 220–240 V, 50/60 Hz. Trang hãng nêu tải tối đa 3680 W, 16 A và giới hạn motor 1 HP. Không coi giới hạn công suất chung là khả năng đóng cắt mọi loại tải.",
+          "metadata": {
+            "paragraph": 6
+          },
+          "score": 0.634851550707623,
+          "source": "/api/rag/documents/ba073b1f-8603-5131-bee0-63afb3052b15/source"
+        },
+        {
+          "chunk_id": "a1f1c430-c43e-5386-a13b-4052e92b957f",
+          "document_id": "a7189896-7e35-5f8d-8514-b0293aa26976",
+          "title": "reference-tapo-c220-v2.md",
+          "filename": "reference-tapo-c220-v2.md",
+          "ordinal": 5,
+          "content": "Model tham chiếu TP-Link Tapo C220 V2 — Tapo C220 V2 là camera Wi-Fi quay/quét trong nhà, độ phân giải 2K QHD 4 MP. Hãng công bố vùng quay ngang 360°, dọc 114°, hồng ngoại ban đêm tới khoảng 12 m; hỗ trợ âm thanh hai chiều và cảnh báo âm thanh/ánh sáng.",
+          "metadata": {
+            "paragraph": 6
+          },
+          "score": 0.5707014188339311,
+          "source": "/api/rag/documents/a7189896-7e35-5f8d-8514-b0293aa26976/source"
+        },
+        {
+          "chunk_id": "0c7c898c-0a8b-5ccf-b51f-6bfe4dc893b9",
+          "document_id": "f77c9723-e93a-5a9f-b46a-8fa44362d566",
+          "title": "reference-tapo-l530e-v1.md",
+          "filename": "reference-tapo-l530e-v1.md",
+          "ordinal": 10,
+          "content": "Model tham chiếu TP-Link Tapo L530E V1 — L530E được chọn làm tham chiếu chức năng chiếu sáng; không xác nhận mọi đèn trần, đèn gương hoặc đèn ngoài ban công trong cảnh 3D đều lắp bóng này. Khả năng chỉnh màu của L530E không tự xuất hiện trong API HomeMate. Hồ sơ chưa xác minh cấp chống nước cho vị trí lắp cụ thể.",
+          "metadata": {
+            "paragraph": 11
+          },
+          "score": 0.5672806790391356,
+          "source": "/api/rag/documents/f77c9723-e93a-5a9f-b46a-8fa44362d566/source"
+        },
+        {
+          "chunk_id": "6df97831-dc71-5b72-8f0f-32359e69874c",
+          "document_id": "f77c9723-e93a-5a9f-b46a-8fa44362d566",
+          "title": "reference-tapo-l530e-v1.md",
+          "filename": "reference-tapo-l530e-v1.md",
+          "ordinal": 8,
+          "content": "Model tham chiếu TP-Link Tapo L530E V1 — Tapo L530E kết nối Wi-Fi tại nhà, không cần hub riêng. Dùng ứng dụng Tapo để điều khiển, lưu thiết lập và tạo lịch. Trang thông số V1 nêu nguồn 220–240 V, 50/60 Hz. Phải kiểm tra đúng phiên bản và đui lắp thực tế trước khi thay bóng.",
+          "metadata": {
+            "paragraph": 9
+          },
+          "score": 0.5444748521770174,
+          "source": "/api/rag/documents/f77c9723-e93a-5a9f-b46a-8fa44362d566/source"
+        }
+      ],
+      "latency_ms": 23.17,
+      "answer": "Bóng Tapo L530E V1 có độ sáng trắng tối đa là 806 lumen.",
+      "faithfulness": {
+        "claims": [
+          {
+            "claim": "Bóng Tapo L530E V1 có độ sáng trắng tối đa là 806 lumen.",
+            "supported": true,
+            "supporting_context_ids": [
+              "c0"
+            ]
+          }
+        ]
+      },
+      "correctness": {
+        "covered_fact_ids": [
+          "answer"
+        ],
+        "contradiction": false,
+        "reason": ""
+      }
+    },
+    {
+      "id": "rag-16",
+      "filename": "reference-tapo-p110-v1.md",
+      "query": "Ổ cắm tham chiếu Tapo P110 V1 EU chịu tải tối đa bao nhiêu watt?",
+      "evidence_any": [
+        "3680 W, 16 A"
+      ],
+      "filtered": true,
+      "facts": [
+        {
+          "id": "answer",
+          "text": "Tối đa 3680 W, 16 A; cần kiểm tra loại tải và biến thể."
+        }
+      ],
+      "relevant_chunk_ids": [
+        "88c4ef9b-9cb6-5fd2-b96b-332c59001a9a"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "88c4ef9b-9cb6-5fd2-b96b-332c59001a9a",
+          "document_id": "ba073b1f-8603-5131-bee0-63afb3052b15",
+          "title": "reference-tapo-p110-v1.md",
+          "filename": "reference-tapo-p110-v1.md",
+          "ordinal": 5,
+          "content": "Model tham chiếu TP-Link Tapo P110 V1 — Tapo P110 V1 bản tham chiếu EU dùng nguồn 220–240 V, 50/60 Hz. Trang hãng nêu tải tối đa 3680 W, 16 A và giới hạn motor 1 HP. Không coi giới hạn công suất chung là khả năng đóng cắt mọi loại tải.",
+          "metadata": {
+            "paragraph": 6
+          },
+          "score": 0.7977114442456091,
+          "source": "/api/rag/documents/ba073b1f-8603-5131-bee0-63afb3052b15/source"
+        },
+        {
+          "chunk_id": "94435e73-8cd7-5ed2-8d40-4ac085b84bfe",
+          "document_id": "ba073b1f-8603-5131-bee0-63afb3052b15",
+          "title": "reference-tapo-p110-v1.md",
+          "filename": "reference-tapo-p110-v1.md",
+          "ordinal": 9,
+          "content": "Model tham chiếu TP-Link Tapo P110 V1 — Tapo P110 có điều kiện hoạt động công bố 0–35°C, độ ẩm không ngưng tụ. Phải kiểm tra chuẩn phích, tải và đúng biến thể trên nhãn trước khi dùng thực tế. HomeMate mô phỏng không bảo đảm số điện năng là số đo thật của P110; tra nguồn dữ liệu backend. Hồ sơ chưa xác minh mã lỗi hoặc hướng dẫn sửa phần điện.",
+          "metadata": {
+            "paragraph": 10
+          },
+          "score": 0.6228640668780743,
+          "source": "/api/rag/documents/ba073b1f-8603-5131-bee0-63afb3052b15/source"
+        },
+        {
+          "chunk_id": "0ad9a2c4-a517-5296-98b8-9ddac531cde9",
+          "document_id": "ba073b1f-8603-5131-bee0-63afb3052b15",
+          "title": "reference-tapo-p110-v1.md",
+          "filename": "reference-tapo-p110-v1.md",
+          "ordinal": 1,
+          "content": "TP-Link Tapo P110 V1 là sản phẩm thật được chọn làm MODEL THAM CHIẾU cho mô phỏng HomeMate, không phải xác nhận đã lắp phần cứng này. Khu vực/biến thể: EU 220–240V. Nguồn được kiểm tra ngày 2026-12-03.",
+          "metadata": {
+            "paragraph": 2
+          },
+          "score": 0.5828773923541675,
+          "source": "/api/rag/documents/ba073b1f-8603-5131-bee0-63afb3052b15/source"
+        },
+        {
+          "chunk_id": "b6ce1258-f342-577f-bbef-805b0d33eb4f",
+          "document_id": "ba073b1f-8603-5131-bee0-63afb3052b15",
+          "title": "reference-tapo-p110-v1.md",
+          "filename": "reference-tapo-p110-v1.md",
+          "ordinal": 14,
+          "content": "Nguồn chính thức của TP-Link Tapo P110 V1: https://www.tapo.com/en/product/smart-plug/tapo-p110/v1/",
+          "metadata": {
+            "paragraph": 15
+          },
+          "score": 0.5052384224396212,
+          "source": "/api/rag/documents/ba073b1f-8603-5131-bee0-63afb3052b15/source"
+        },
+        {
+          "chunk_id": "55275f89-05c9-51f0-a772-949e3a148494",
+          "document_id": "ba073b1f-8603-5131-bee0-63afb3052b15",
+          "title": "reference-tapo-p110-v1.md",
+          "filename": "reference-tapo-p110-v1.md",
+          "ordinal": 7,
+          "content": "Model tham chiếu TP-Link Tapo P110 V1 — P110 kết nối Wi-Fi 2,4 GHz IEEE 802.11 b/g/n, không cần hub riêng. Dùng ứng dụng Tapo để ghép nối, điều khiển nguồn, lập lịch và theo dõi điện năng. Nút nguồn và đèn trạng thái có trên thiết bị.",
+          "metadata": {
+            "paragraph": 8
+          },
+          "score": 0.49177891782381233,
+          "source": "/api/rag/documents/ba073b1f-8603-5131-bee0-63afb3052b15/source"
+        }
+      ],
+      "latency_ms": 26.11,
+      "answer": "Ổ cắm tham chiếu Tapo P110 V1 EU chịu tải tối đa 3680 W.",
+      "faithfulness": {
+        "claims": [
+          {
+            "claim": "Ổ cắm tham chiếu Tapo P110 V1 EU chịu tải tối đa 3680 W.",
+            "supported": true,
+            "supporting_context_ids": [
+              "c0"
+            ]
+          }
+        ]
+      },
+      "correctness": {
+        "covered_fact_ids": [
+          "answer"
+        ],
+        "contradiction": false,
+        "reason": ""
+      }
+    },
+    {
+      "id": "rag-17",
+      "filename": "reference-samsung-du8000-43.md",
+      "query": "TV Samsung UA43DU8000KXXV có bao nhiêu HDMI và USB-A?",
+      "evidence_any": [
+        "3 cổng HDMI và 2 USB-A"
+      ],
+      "filtered": false,
+      "facts": [
+        {
+          "id": "answer",
+          "text": "Có 3 HDMI và 2 USB-A."
+        }
+      ],
+      "relevant_chunk_ids": [
+        "85385d8b-1bb3-5f6b-bb95-45ce11561797"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "85385d8b-1bb3-5f6b-bb95-45ce11561797",
+          "document_id": "e49be68c-4def-5e0d-867f-d36c76ed7e3e",
+          "title": "reference-samsung-du8000-43.md",
+          "filename": "reference-samsung-du8000-43.md",
+          "ordinal": 7,
+          "content": "Model tham chiếu Samsung UA43DU8000KXXV — UA43DU8000KXXV có 3 cổng HDMI và 2 USB-A. Chọn đúng nguồn vào khi dùng thiết bị HDMI; khả năng hình ảnh phụ thuộc cả nguồn phát. 20 W là đầu ra âm thanh RMS, không phải công suất điện tiêu thụ của TV.",
+          "metadata": {
+            "paragraph": 8
+          },
+          "score": 0.8359651544656005,
+          "source": "/api/rag/documents/e49be68c-4def-5e0d-867f-d36c76ed7e3e/source"
+        },
+        {
+          "chunk_id": "bc0a6de9-2e2c-5d25-8a2e-681e700a5a4a",
+          "document_id": "e49be68c-4def-5e0d-867f-d36c76ed7e3e",
+          "title": "reference-samsung-du8000-43.md",
+          "filename": "reference-samsung-du8000-43.md",
+          "ordinal": 5,
+          "content": "Model tham chiếu Samsung UA43DU8000KXXV — Samsung UA43DU8000KXXV là TV Crystal UHD DU8000 43 inch, bản Việt Nam 2024. Thông số công bố: 4K 3840 × 2160, tần số quét 50 Hz, âm thanh 2 kênh tổng RMS 20 W, hệ điều hành Tizen Smart TV.",
+          "metadata": {
+            "paragraph": 6
+          },
+          "score": 0.7468940624186479,
+          "source": "/api/rag/documents/e49be68c-4def-5e0d-867f-d36c76ed7e3e/source"
+        },
+        {
+          "chunk_id": "6741f144-e2e1-51d3-9fce-00e2847c5cf5",
+          "document_id": "e49be68c-4def-5e0d-867f-d36c76ed7e3e",
+          "title": "reference-samsung-du8000-43.md",
+          "filename": "reference-samsung-du8000-43.md",
+          "ordinal": 13,
+          "content": "Nguồn chính thức của Samsung UA43DU8000KXXV: https://www.samsung.com/vn/tvs/uhd-4k-tv/du8000-43-inch-crystal-uhd-4k-tizen-os-smart-tv-ua43du8000kxxv/",
+          "metadata": {
+            "paragraph": 14
+          },
+          "score": 0.6726315758660574,
+          "source": "/api/rag/documents/e49be68c-4def-5e0d-867f-d36c76ed7e3e/source"
+        },
+        {
+          "chunk_id": "12fdf27a-96af-536c-93b5-9a1e725dc3db",
+          "document_id": "e49be68c-4def-5e0d-867f-d36c76ed7e3e",
+          "title": "reference-samsung-du8000-43.md",
+          "filename": "reference-samsung-du8000-43.md",
+          "ordinal": 0,
+          "content": "# Model tham chiếu: Samsung UA43DU8000KXXV",
+          "metadata": {
+            "paragraph": 1
+          },
+          "score": 0.6328018257434002,
+          "source": "/api/rag/documents/e49be68c-4def-5e0d-867f-d36c76ed7e3e/source"
+        },
+        {
+          "chunk_id": "e5de5024-78d2-517d-9010-8a29441238cd",
+          "document_id": "e49be68c-4def-5e0d-867f-d36c76ed7e3e",
+          "title": "reference-samsung-du8000-43.md",
+          "filename": "reference-samsung-du8000-43.md",
+          "ordinal": 14,
+          "content": "Nguồn chính thức của Samsung UA43DU8000KXXV: https://www.samsung.com/vn/support/model/UA43DU8000KXXV/",
+          "metadata": {
+            "paragraph": 15
+          },
+          "score": 0.6215181094727943,
+          "source": "/api/rag/documents/e49be68c-4def-5e0d-867f-d36c76ed7e3e/source"
+        }
+      ],
+      "latency_ms": 23.06,
+      "answer": "TV Samsung UA43DU8000KXXV có 3 cổng HDMI và 2 USB-A.",
+      "faithfulness": {
+        "claims": [
+          {
+            "claim": "TV Samsung UA43DU8000KXXV có 3 cổng HDMI.",
+            "supported": true,
+            "supporting_context_ids": [
+              "c0"
+            ]
+          },
+          {
+            "claim": "TV Samsung UA43DU8000KXXV có 2 USB-A.",
+            "supported": true,
+            "supporting_context_ids": [
+              "c0"
+            ]
+          }
+        ]
+      },
+      "correctness": {
+        "covered_fact_ids": [
+          "answer"
+        ],
+        "contradiction": false,
+        "reason": ""
+      }
+    },
+    {
+      "id": "rag-18",
+      "filename": "reference-daikin-ftkf25zvmv.md",
+      "query": "Chế độ DRY trên remote dòng Daikin FTKF dùng để làm gì?",
+      "evidence_any": [
+        "DRY khử ẩm"
+      ],
+      "filtered": true,
+      "facts": [
+        {
+          "id": "answer",
+          "text": "DRY là chế độ khử ẩm."
+        }
+      ],
+      "relevant_chunk_ids": [
+        "739dc877-a2c8-5fb3-a5ff-78922cc99028"
+      ],
+      "chunks": [
+        {
+          "chunk_id": "739dc877-a2c8-5fb3-a5ff-78922cc99028",
+          "document_id": "717173d1-f00d-5f46-adce-d6bbcb83e6dc",
+          "title": "reference-daikin-ftkf25zvmv.md",
+          "filename": "reference-daikin-ftkf25zvmv.md",
+          "ordinal": 7,
+          "content": "Model tham chiếu Daikin FTKF25ZVMV/RKF25ZVMV — Hướng dẫn dòng FTKF/FTKB của Daikin mô tả ON/OFF, COOL làm lạnh, DRY khử ẩm và FAN ONLY chỉ chạy quạt. Nút FAN điều chỉnh gió; SWING điều chỉnh hướng gió. Hướng dẫn dòng nêu bước chỉnh nhiệt độ 0,5°C, không đồng nghĩa HomeMate hỗ trợ bước đó.",
+          "metadata": {
+            "paragraph": 8
+          },
+          "score": 0.6245732049233323,
+          "source": "/api/rag/documents/717173d1-f00d-5f46-adce-d6bbcb83e6dc/source"
+        },
+        {
+          "chunk_id": "f55c3763-803c-5d8b-88a8-c20ea835ea28",
+          "document_id": "717173d1-f00d-5f46-adce-d6bbcb83e6dc",
+          "title": "reference-daikin-ftkf25zvmv.md",
+          "filename": "reference-daikin-ftkf25zvmv.md",
+          "ordinal": 1,
+          "content": "Daikin FTKF25ZVMV/RKF25ZVMV là sản phẩm thật được chọn làm MODEL THAM CHIẾU cho mô phỏng HomeMate, không phải xác nhận đã lắp phần cứng này. Khu vực/biến thể: VN. Nguồn được kiểm tra ngày 2026-12-03.",
+          "metadata": {
+            "paragraph": 2
+          },
+          "score": 0.5724389275822183,
+          "source": "/api/rag/documents/717173d1-f00d-5f46-adce-d6bbcb83e6dc/source"
+        },
+        {
+          "chunk_id": "ebc1c3cc-8182-55db-a335-924980be9c62",
+          "document_id": "717173d1-f00d-5f46-adce-d6bbcb83e6dc",
+          "title": "reference-daikin-ftkf25zvmv.md",
+          "filename": "reference-daikin-ftkf25zvmv.md",
+          "ordinal": 9,
+          "content": "Model tham chiếu Daikin FTKF25ZVMV/RKF25ZVMV — Khi cần manual hoặc xử lý mã lỗi, tra đúng mã dàn lạnh FTKF25ZVMV và dàn nóng RKF25ZVMV trên cổng tài liệu Daikin. Hồ sơ này chưa xác minh bảng mã lỗi, chu kỳ bảo dưỡng hay phụ kiện điều khiển mạng của bộ máy. Không áp dụng mã lỗi của model khác.",
+          "metadata": {
+            "paragraph": 10
+          },
+          "score": 0.5714436029015909,
+          "source": "/api/rag/documents/717173d1-f00d-5f46-adce-d6bbcb83e6dc/source"
+        },
+        {
+          "chunk_id": "9e6e5495-bb4d-5de1-a39d-f15ca192ecf3",
+          "document_id": "717173d1-f00d-5f46-adce-d6bbcb83e6dc",
+          "title": "reference-daikin-ftkf25zvmv.md",
+          "filename": "reference-daikin-ftkf25zvmv.md",
+          "ordinal": 11,
+          "content": "Daikin FTKF25ZVMV/RKF25ZVMV: bản tóm tắt tự biên soạn, không sao chép toàn bộ manual. Thông tin khác vùng/phiên bản không tự áp dụng. Chưa có số serial, ngày mua, firmware đang cài, bảo hành theo hóa đơn, mã lỗi và lịch bảo dưỡng được xác minh cho thiết bị trong nhà. Không tự tạo mã lỗi, lịch thay phụ kiện hoặc hướng dẫn sửa chữa điện/nước.",
+          "metadata": {
+            "paragraph": 12
+          },
+          "score": 0.5261356856785525,
+          "source": "/api/rag/documents/717173d1-f00d-5f46-adce-d6bbcb83e6dc/source"
+        },
+        {
+          "chunk_id": "b149733d-02a5-5f2b-abe4-b43563931cc2",
+          "document_id": "717173d1-f00d-5f46-adce-d6bbcb83e6dc",
+          "title": "reference-daikin-ftkf25zvmv.md",
+          "filename": "reference-daikin-ftkf25zvmv.md",
+          "ordinal": 3,
+          "content": "Với Daikin FTKF25ZVMV/RKF25ZVMV, thông số và chức năng nhà sản xuất dưới đây chỉ dùng giải đáp kiến thức. Muốn thao tác hoặc đọc trạng thái hiện tại phải gọi backend. Không coi tính năng của model tham chiếu là API đã tích hợp.",
+          "metadata": {
+            "paragraph": 4
+          },
+          "score": 0.5199190712141263,
+          "source": "/api/rag/documents/717173d1-f00d-5f46-adce-d6bbcb83e6dc/source"
+        }
+      ],
+      "latency_ms": 22.97,
+      "answer": "Chế độ DRY trên remote dòng Daikin FTKF dùng để khử ẩm.",
+      "faithfulness": {
+        "claims": [
+          {
+            "claim": "Chế độ DRY trên remote dòng Daikin FTKF dùng để khử ẩm.",
+            "supported": true,
+            "supporting_context_ids": [
+              "c0"
+            ]
+          }
+        ]
+      },
+      "correctness": {
+        "covered_fact_ids": [
+          "answer"
+        ],
+        "contradiction": false,
+        "reason": ""
+      }
+    }
+  ],
+  "version": "rag-metrics-v1",
+  "measured_at": "2026-12-07T16:48:37.123649+00:00",
+  "cases_sha256": "7bb02d61522764e4aae4c718690c53234365ca356dc719d3daaf6cefc10e93d8",
+  "worker_sha256": "852ea98ddd58a07979f572ea235adfa8184857df6b4253c3eeea0d63f9b3bf01",
+  "metrics": {
+    "at_1": {
+      "precision_at_k": {
+        "value": 0.8333333333333334,
+        "numerator": 15.0,
+        "denominator": 18,
+        "scope": "gold relevant chunks, ranked top 1; errors counted as empty retrieval",
+        "status": "measured"
+      },
+      "recall_at_k": {
+        "value": 0.8333333333333334,
+        "numerator": 15.0,
+        "denominator": 18,
+        "scope": "gold relevant chunks, ranked top 1; errors counted as empty retrieval",
+        "status": "measured"
+      },
+      "mrr_at_k": {
+        "value": 0.8333333333333334,
+        "numerator": 15.0,
+        "denominator": 18,
+        "scope": "gold relevant chunks, ranked top 1; errors counted as empty retrieval",
+        "status": "measured"
+      },
+      "k": 1,
+      "queries": 18,
+      "retrieval_errors": 0,
+      "queries_without_gold": 0
+    },
+    "at_3": {
+      "precision_at_k": {
+        "value": 0.2962962962962962,
+        "numerator": 5.333333333333332,
+        "denominator": 18,
+        "scope": "gold relevant chunks, ranked top 3; errors counted as empty retrieval",
+        "status": "measured"
+      },
+      "recall_at_k": {
+        "value": 0.8888888888888888,
+        "numerator": 16.0,
+        "denominator": 18,
+        "scope": "gold relevant chunks, ranked top 3; errors counted as empty retrieval",
+        "status": "measured"
+      },
+      "mrr_at_k": {
+        "value": 0.8611111111111112,
+        "numerator": 15.5,
+        "denominator": 18,
+        "scope": "gold relevant chunks, ranked top 3; errors counted as empty retrieval",
+        "status": "measured"
+      },
+      "k": 3,
+      "queries": 18,
+      "retrieval_errors": 0,
+      "queries_without_gold": 0
+    },
+    "at_5": {
+      "precision_at_k": {
+        "value": 0.1777777777777778,
+        "numerator": 3.2000000000000006,
+        "denominator": 18,
+        "scope": "gold relevant chunks, ranked top 5; errors counted as empty retrieval",
+        "status": "measured"
+      },
+      "recall_at_k": {
+        "value": 0.8888888888888888,
+        "numerator": 16.0,
+        "denominator": 18,
+        "scope": "gold relevant chunks, ranked top 5; errors counted as empty retrieval",
+        "status": "measured"
+      },
+      "mrr_at_k": {
+        "value": 0.8611111111111112,
+        "numerator": 15.5,
+        "denominator": 18,
+        "scope": "gold relevant chunks, ranked top 5; errors counted as empty retrieval",
+        "status": "measured"
+      },
+      "k": 5,
+      "queries": 18,
+      "retrieval_errors": 0,
+      "queries_without_gold": 0
+    },
+    "faithfulness": {
+      "value": 1.0,
+      "numerator": 22,
+      "denominator": 22,
+      "scope": "LLM-estimated claim entailment; supporting IDs constrained to retrieved chunks; no reference facts exposed",
+      "status": "judge_estimate",
+      "assessment_answers": 18,
+      "answers_without_factual_claims": 0
+    },
+    "reference_fact_coverage": {
+      "value": 0.8888888888888888,
+      "numerator": 16,
+      "denominator": 18,
+      "scope": "LLM-estimated required facts, missing assessments count as uncovered",
+      "status": "judge_estimate"
+    },
+    "answer_correctness": {
+      "value": 0.8888888888888888,
+      "numerator": 16,
+      "denominator": 18,
+      "scope": "all required reference facts conveyed and no material contradiction; judge estimate",
+      "status": "judge_estimate"
+    },
+    "answer_assessment_coverage": {
+      "value": 1.0,
+      "numerator": 18,
+      "denominator": 18,
+      "scope": "successful independent correctness assessments",
+      "status": "measured"
+    },
+    "faithfulness_assessment_coverage": {
+      "value": 1.0,
+      "numerator": 18,
+      "denominator": 18,
+      "scope": "successful independent faithfulness assessments",
+      "status": "measured"
+    }
+  },
+  "generation": {
+    "provider": "openai",
+    "model": "gpt-4o-mini",
+    "usage": [
+      {
+        "prompt_tokens": 487,
+        "completion_tokens": 19,
+        "total_tokens": 506,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 486,
+        "completion_tokens": 22,
+        "total_tokens": 508,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 480,
+        "completion_tokens": 33,
+        "total_tokens": 513,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 344,
+        "completion_tokens": 21,
+        "total_tokens": 365,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 425,
+        "completion_tokens": 17,
+        "total_tokens": 442,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 375,
+        "completion_tokens": 31,
+        "total_tokens": 406,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 390,
+        "completion_tokens": 15,
+        "total_tokens": 405,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 440,
+        "completion_tokens": 40,
+        "total_tokens": 480,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 408,
+        "completion_tokens": 18,
+        "total_tokens": 426,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 388,
+        "completion_tokens": 20,
+        "total_tokens": 408,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 361,
+        "completion_tokens": 16,
+        "total_tokens": 377,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 429,
+        "completion_tokens": 21,
+        "total_tokens": 450,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 328,
+        "completion_tokens": 15,
+        "total_tokens": 343,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 433,
+        "completion_tokens": 11,
+        "total_tokens": 444,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 533,
+        "completion_tokens": 20,
+        "total_tokens": 553,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 471,
+        "completion_tokens": 22,
+        "total_tokens": 493,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 387,
+        "completion_tokens": 22,
+        "total_tokens": 409,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 536,
+        "completion_tokens": 19,
+        "total_tokens": 555,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    ],
+    "scope": "isolated answer generation from retrieved context, not the production tool-agent"
+  },
+  "judge": {
+    "provider": "openai",
+    "model": "gpt-4o-mini",
+    "version": "semantic-judge-v3",
+    "usage": [
+      {
+        "prompt_tokens": 712,
+        "completion_tokens": 39,
+        "total_tokens": 751,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 245,
+        "completion_tokens": 18,
+        "total_tokens": 263,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 714,
+        "completion_tokens": 42,
+        "total_tokens": 756,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 244,
+        "completion_tokens": 18,
+        "total_tokens": 262,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 719,
+        "completion_tokens": 70,
+        "total_tokens": 789,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 262,
+        "completion_tokens": 48,
+        "total_tokens": 310,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 570,
+        "completion_tokens": 53,
+        "total_tokens": 623,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 249,
+        "completion_tokens": 53,
+        "total_tokens": 302,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 649,
+        "completion_tokens": 37,
+        "total_tokens": 686,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 246,
+        "completion_tokens": 42,
+        "total_tokens": 288,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 612,
+        "completion_tokens": 77,
+        "total_tokens": 689,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 257,
+        "completion_tokens": 18,
+        "total_tokens": 275,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 611,
+        "completion_tokens": 33,
+        "total_tokens": 644,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 232,
+        "completion_tokens": 18,
+        "total_tokens": 250,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 686,
+        "completion_tokens": 73,
+        "total_tokens": 759,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 286,
+        "completion_tokens": 52,
+        "total_tokens": 338,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 633,
+        "completion_tokens": 38,
+        "total_tokens": 671,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 243,
+        "completion_tokens": 18,
+        "total_tokens": 261,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 613,
+        "completion_tokens": 40,
+        "total_tokens": 653,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 246,
+        "completion_tokens": 18,
+        "total_tokens": 264,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 582,
+        "completion_tokens": 36,
+        "total_tokens": 618,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 239,
+        "completion_tokens": 18,
+        "total_tokens": 257,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 655,
+        "completion_tokens": 53,
+        "total_tokens": 708,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 244,
+        "completion_tokens": 44,
+        "total_tokens": 288,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 547,
+        "completion_tokens": 35,
+        "total_tokens": 582,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 249,
+        "completion_tokens": 56,
+        "total_tokens": 305,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 651,
+        "completion_tokens": 31,
+        "total_tokens": 682,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 231,
+        "completion_tokens": 38,
+        "total_tokens": 269,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 760,
+        "completion_tokens": 40,
+        "total_tokens": 800,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 244,
+        "completion_tokens": 18,
+        "total_tokens": 262,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 700,
+        "completion_tokens": 42,
+        "total_tokens": 742,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 260,
+        "completion_tokens": 18,
+        "total_tokens": 278,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 615,
+        "completion_tokens": 68,
+        "total_tokens": 683,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 246,
+        "completion_tokens": 18,
+        "total_tokens": 264,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 762,
+        "completion_tokens": 39,
+        "total_tokens": 801,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      },
+      {
+        "prompt_tokens": 241,
+        "completion_tokens": 18,
+        "total_tokens": 259,
+        "prompt_tokens_details": {
+          "cached_tokens": 0,
+          "audio_tokens": 0
+        },
+        "completion_tokens_details": {
+          "reasoning_tokens": 0,
+          "audio_tokens": 0,
+          "accepted_prediction_tokens": 0,
+          "rejected_prediction_tokens": 0
+        }
+      }
+    ],
+    "human_reviewed": false
+  },
+  "reassessed_from_sha256": "2b775356e3e55cb32a4a7f92f20c1b4a5e9344d05529783621b22750fcaa15ab"
+}

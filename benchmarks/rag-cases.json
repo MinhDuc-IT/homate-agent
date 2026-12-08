@@ -1,0 +1,277 @@
+{
+  "version": "rag-gold-v1",
+  "relevance_unit": "chunk containing the authored reference evidence in the specified product profile",
+  "corpus_glob": "docs/knowledge/products/reference-*.md",
+  "queries": [
+    {
+      "id": "rag-01",
+      "filename": "reference-tapo-c220-v2.md",
+      "query": "Tapo C220 V2 lắp được thẻ nhớ tối đa bao nhiêu?",
+      "evidence_any": [
+        "microSD tối đa 512 GB"
+      ],
+      "filtered": false,
+      "facts": [
+        {
+          "id": "answer",
+          "text": "Thẻ microSD tối đa 512 GB, mua riêng."
+        }
+      ]
+    },
+    {
+      "id": "rag-02",
+      "filename": "reference-tapo-c220-v2.md",
+      "query": "Độ phân giải camera tham chiếu Tapo C220 V2 là bao nhiêu?",
+      "evidence_any": [
+        "2K QHD 4 MP"
+      ],
+      "filtered": true,
+      "facts": [
+        {
+          "id": "answer",
+          "text": "2K QHD 4 MP."
+        }
+      ]
+    },
+    {
+      "id": "rag-03",
+      "filename": "reference-tapo-c220-v2.md",
+      "query": "Camera Tapo C220 V2 có được xác nhận chống nước để lắp ngoài trời không?",
+      "evidence_any": [
+        "chứng nhận lắp ngoài trời hoặc chống nước"
+      ],
+      "filtered": false,
+      "facts": [
+        {
+          "id": "answer",
+          "text": "Tài liệu không xác nhận lắp ngoài trời hoặc chống nước."
+        }
+      ]
+    },
+    {
+      "id": "rag-04",
+      "filename": "reference-xiaomi-standing-fan-2.md",
+      "query": "Quạt Xiaomi Mi Smart Standing Fan 2 công suất định mức bao nhiêu?",
+      "evidence_any": [
+        "công suất định mức 15 W"
+      ],
+      "filtered": false,
+      "facts": [
+        {
+          "id": "answer",
+          "text": "Công suất định mức 15 W, không phải điện đo tức thời."
+        }
+      ]
+    },
+    {
+      "id": "rag-05",
+      "filename": "reference-xiaomi-standing-fan-2.md",
+      "query": "Mi Smart Standing Fan 2 chỉnh được mấy mức gió trong app hãng?",
+      "evidence_any": [
+        "100 mức chỉnh tốc độ"
+      ],
+      "filtered": true,
+      "facts": [
+        {
+          "id": "answer",
+          "text": "100 mức trong ứng dụng hãng, không tự quy đổi sang các mức HomeMate."
+        }
+      ]
+    },
+    {
+      "id": "rag-06",
+      "filename": "reference-xiaomi-standing-fan-2.md",
+      "query": "Quạt Xiaomi Fan 2 dùng Wi-Fi băng tần nào?",
+      "evidence_any": [
+        "Wi-Fi 2,4 GHz IEEE"
+      ],
+      "filtered": false,
+      "facts": [
+        {
+          "id": "answer",
+          "text": "Wi-Fi 2,4 GHz IEEE 802.11 b/g/n."
+        }
+      ]
+    },
+    {
+      "id": "rag-07",
+      "filename": "reference-sonos-era-100.md",
+      "query": "Sonos Era 100 có nhận nhạc Bluetooth không?",
+      "evidence_any": [
+        "Wi-Fi, Bluetooth và Apple AirPlay 2"
+      ],
+      "filtered": false,
+      "facts": [
+        {
+          "id": "answer",
+          "text": "Có hỗ trợ Bluetooth theo model tham chiếu."
+        }
+      ]
+    },
+    {
+      "id": "rag-08",
+      "filename": "reference-sonos-era-100.md",
+      "query": "Cắm dây âm thanh 3,5 mm thẳng vào USB-C của Sonos Era 100 được không?",
+      "evidence_any": [
+        "Sonos Line-In Adapter"
+      ],
+      "filtered": true,
+      "facts": [
+        {
+          "id": "answer",
+          "text": "Cần Sonos Line-In Adapter và dây phù hợp, không cắm trực tiếp jack 3,5 mm vào USB-C."
+        }
+      ]
+    },
+    {
+      "id": "rag-09",
+      "filename": "reference-sonos-era-100.md",
+      "query": "Tắt microphone trên Sonos Era 100 có phải tắt âm lượng loa không?",
+      "evidence_any": [
+        "tắt micro không phải tắt âm lượng loa"
+      ],
+      "filtered": false,
+      "facts": [
+        {
+          "id": "answer",
+          "text": "Không, tắt micro khác tắt âm lượng loa."
+        }
+      ]
+    },
+    {
+      "id": "rag-10",
+      "filename": "reference-aqara-curtain-e1-track.md",
+      "query": "Aqara Curtain Driver E1 bản ray kéo rèm nặng tối đa bao nhiêu?",
+      "evidence_any": [
+        "12 kg"
+      ],
+      "filtered": false,
+      "facts": [
+        {
+          "id": "answer",
+          "text": "Tải kéo tối đa công bố 12 kg."
+        }
+      ]
+    },
+    {
+      "id": "rag-11",
+      "filename": "reference-aqara-curtain-e1-track.md",
+      "query": "Pin của Curtain Driver E1 Track có dung lượng bao nhiêu?",
+      "evidence_any": [
+        "6000 mAh"
+      ],
+      "filtered": true,
+      "facts": [
+        {
+          "id": "answer",
+          "text": "Pin sạc 6000 mAh, sạc USB-C."
+        }
+      ]
+    },
+    {
+      "id": "rag-12",
+      "filename": "reference-aqara-curtain-e1-track.md",
+      "query": "Curtain Driver E1 bản ray có cần hub không?",
+      "evidence_any": [
+        "cần hub Aqara tương thích"
+      ],
+      "filtered": false,
+      "facts": [
+        {
+          "id": "answer",
+          "text": "Dùng Zigbee 3.0 và cần hub Aqara tương thích."
+        }
+      ]
+    },
+    {
+      "id": "rag-13",
+      "filename": "reference-aqara-roller-e1.md",
+      "query": "Aqara Roller Shade Driver E1 là bộ kéo ray hay kéo dây hạt?",
+      "evidence_any": [
+        "dây kéo dạng chuỗi hạt"
+      ],
+      "filtered": false,
+      "facts": [
+        {
+          "id": "answer",
+          "text": "Bộ dẫn động dây hạt của rèm cuốn, khác bộ kéo rèm trên ray."
+        }
+      ]
+    },
+    {
+      "id": "rag-14",
+      "filename": "reference-aqara-u200.md",
+      "query": "Aqara U200 kết nối Matter qua Wi-Fi hay Thread?",
+      "evidence_any": [
+        "Matter over Thread"
+      ],
+      "filtered": true,
+      "facts": [
+        {
+          "id": "answer",
+          "text": "Matter over Thread, ứng dụng Aqara có Bluetooth."
+        }
+      ]
+    },
+    {
+      "id": "rag-15",
+      "filename": "reference-tapo-l530e-v1.md",
+      "query": "Bóng Tapo L530E V1 độ sáng trắng tối đa bao nhiêu lumen?",
+      "evidence_any": [
+        "806 lumen"
+      ],
+      "filtered": false,
+      "facts": [
+        {
+          "id": "answer",
+          "text": "Độ sáng trắng tối đa 806 lumen."
+        }
+      ]
+    },
+    {
+      "id": "rag-16",
+      "filename": "reference-tapo-p110-v1.md",
+      "query": "Ổ cắm tham chiếu Tapo P110 V1 EU chịu tải tối đa bao nhiêu watt?",
+      "evidence_any": [
+        "3680 W, 16 A"
+      ],
+      "filtered": true,
+      "facts": [
+        {
+          "id": "answer",
+          "text": "Tối đa 3680 W, 16 A; cần kiểm tra loại tải và biến thể."
+        }
+      ]
+    },
+    {
+      "id": "rag-17",
+      "filename": "reference-samsung-du8000-43.md",
+      "query": "TV Samsung UA43DU8000KXXV có bao nhiêu HDMI và USB-A?",
+      "evidence_any": [
+        "3 cổng HDMI và 2 USB-A"
+      ],
+      "filtered": false,
+      "facts": [
+        {
+          "id": "answer",
+          "text": "Có 3 HDMI và 2 USB-A."
+        }
+      ]
+    },
+    {
+      "id": "rag-18",
+      "filename": "reference-daikin-ftkf25zvmv.md",
+      "query": "Chế độ DRY trên remote dòng Daikin FTKF dùng để làm gì?",
+      "evidence_any": [
+        "DRY khử ẩm"
+      ],
+      "filtered": true,
+      "facts": [
+        {
+          "id": "answer",
+          "text": "DRY là chế độ khử ẩm."
+        }
+      ]
+    }
+  ]
+}
