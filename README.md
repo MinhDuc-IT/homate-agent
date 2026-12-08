@@ -124,6 +124,10 @@ Không có `TEST_DATABASE_URL`, integration tests backend được skip. Các te
 
 ## Phạm vi hiện tại
 
+Benchmark text-agent có bản v1 đóng băng và bản v2 gồm 130 kịch bản (50 một lượt, 80 hội thoại nhiều lượt), thêm các cách nói đời thường và bộ chấm hành động tương đương. Chạy bằng LLM thật trên fixtures cô lập. Xem [cách chạy, chỉ số và giới hạn đánh giá](docs/benchmark.md). Kiểm tra v2 không gọi provider: `.venv/Scripts/python.exe -m benchmarks.run --cases benchmarks/cases-v2.json`.
+
+Bộ chỉ số gồm Plan/Argument Accuracy, Tool Selection P/R/F1, Dialogue Success, Clarification P/R/F1, đề xuất ngoài ý định, RAG Precision/Recall/MRR/Faithfulness, WER/KWS, latency và ESR qua MQTT giả lập. Xem [kết quả và phạm vi từng phép đo](benchmarks/results/metrics-2026-12-08.md). Có observations để tính lại offline; chỉ số thiếu dữ liệu được đánh dấu `not_measured`.
+
 Chat/Aura có hội thoại lưu phía server, hỏi rõ nhiều lượt, sửa/hủy yêu cầu, kế hoạch có phiên bản và kết quả từng bước. Chưa có memory sở thích dài hạn. Xem [agent workflow](docs/agent-workflow.md).
 
 Backend hiện dành cho một process. Receipt chống thực thi lặp nhưng không tạo transaction nguyên tử cho mọi side effect; kịch bản có thể chạy một phần khi persistence lỗi. Chi tiết phục hồi và trạng thái xác nhận xem tài liệu AI.
