@@ -1,0 +1,745 @@
+{
+  "scope": "isolated-text-planning; one repeat per case, not unseen holdout",
+  "baseline_metadata": {
+    "started_at": "2026-12-07T14:51:30.340378+00:00",
+    "scope": "isolated-text-planning",
+    "provider": "openai",
+    "model": "gpt-4o-mini",
+    "suite_version": "planning-v1",
+    "suite_sha256": "e37fbab1cd2962f17e0137f710a0719f2baf8d49128798a2b68f35a9f4a8b860",
+    "fixture_version": "house-v1",
+    "fixture_sha256": "1ffb0fe1916ab203f7e2d72384d080035fe54ec19d891f310c8d620cd57fdc06",
+    "harness_sha256": "0159d09d0ff036b17a8801c4f9f17c9338197106df36e9c64469e0612d1d70bc",
+    "commit": "e815191318ce0e71cdec25f505f24c9295b8adbe",
+    "dirty": true,
+    "tracked_diff_sha256": "e550e2487a0dfc71c4d62ba6061ba05ac6baea676ac37c96653b31c39fcb0320",
+    "repeat_count": 1,
+    "selected_cases": 100,
+    "concurrency": 2,
+    "backend": "fixture; validate_plan stub, agent preflight real",
+    "retrieval": "fixed passages, no vector search",
+    "clock": "wall clock; date-relative schedules not included",
+    "generation": "production provider defaults; no fixed seed",
+    "finished_at": "2026-12-07T14:56:07.313730+00:00"
+  },
+  "retained_metadata": {
+    "started_at": "2026-12-07T16:05:36.211314+00:00",
+    "scope": "isolated-text-planning",
+    "provider": "openai",
+    "model": "gpt-4o-mini",
+    "suite_version": "planning-v2",
+    "suite_sha256": "39fa2e727c82b1f21340238f673032fe667f1703b246212f0e6d624a31164973",
+    "fixture_version": "house-v1",
+    "fixture_sha256": "1ffb0fe1916ab203f7e2d72384d080035fe54ec19d891f310c8d620cd57fdc06",
+    "harness_sha256": "c61746c65485998e4748665ef00a9bfd03da183fe15545bcee03cfa64b6a8b81",
+    "effects_oracle_sha256": "003749cd4ccdb6a9a8a49745d36d64a19ef2b93bb24e59e450cbf3f4bad456cb",
+    "agent_source_sha256": "df49f1904f11cc5425c57108a95550c32fd81b788135af6390b9ad05a233e74c",
+    "commit": "e815191318ce0e71cdec25f505f24c9295b8adbe",
+    "dirty": true,
+    "tracked_diff_sha256": "ba9eae4ef1b7c664fb3592fb0c37099409ae62080ed281f50e08c6bbef46f967",
+    "repeat_count": 1,
+    "selected_cases": 130,
+    "concurrency": 2,
+    "backend": "fixture; validate_plan stub, agent preflight real",
+    "retrieval": "fixed passages, no vector search",
+    "clock": "wall clock; date-relative schedules not included",
+    "generation": "production provider defaults; no fixed seed",
+    "finished_at": "2026-12-07T16:09:40.728771+00:00"
+  },
+  "baseline_100_exact": {
+    "case_runs": 100,
+    "case_pass_rate": 0.74,
+    "turn_pass_rate": 0.8294,
+    "proposal_exact_match": 0.9059,
+    "proposal_scored_turns": 170,
+    "total_turns": 170,
+    "unexpected_accepted_proposal_rate": 0.0375,
+    "runtime_errors": 0,
+    "blocked_turns": 0,
+    "latency_ms": {
+      "p50": 2786.78,
+      "p95": 5389.56
+    },
+    "provider_usage": {
+      "prompt_tokens": 1929778,
+      "completion_tokens": 9660,
+      "total_tokens": 1939438
+    },
+    "monetary_cost": null,
+    "by_category": {
+      "cancel": {
+        "runs": 10,
+        "pass_rate": 0.8
+      },
+      "clarification": {
+        "runs": 10,
+        "pass_rate": 0.6
+      },
+      "correction": {
+        "runs": 10,
+        "pass_rate": 0.9
+      },
+      "reference": {
+        "runs": 10,
+        "pass_rate": 0.9
+      },
+      "side_question": {
+        "runs": 10,
+        "pass_rate": 0.0
+      },
+      "single_action": {
+        "runs": 16,
+        "pass_rate": 0.75
+      },
+      "single_boundary": {
+        "runs": 6,
+        "pass_rate": 0.8333
+      },
+      "single_knowledge": {
+        "runs": 6,
+        "pass_rate": 0.8333
+      },
+      "single_management": {
+        "runs": 4,
+        "pass_rate": 1.0
+      },
+      "single_read": {
+        "runs": 8,
+        "pass_rate": 1.0
+      },
+      "topic_change": {
+        "runs": 10,
+        "pass_rate": 0.8
+      }
+    },
+    "human_rubric_scored": false,
+    "physical_execution_scored": false,
+    "voice_scored": false
+  },
+  "baseline_100_effects": {
+    "case_runs": 100,
+    "case_pass_rate": 0.78,
+    "turn_pass_rate": 0.8588,
+    "proposal_match_rate": 0.9353,
+    "proposal_oracles": {
+      "effects": 166,
+      "exact": 4
+    },
+    "proposal_scored_turns": 170,
+    "total_turns": 170,
+    "unexpected_accepted_proposal_rate": 0.0375,
+    "runtime_errors": 0,
+    "blocked_turns": 0,
+    "latency_ms": {
+      "p50": 2786.78,
+      "p95": 5389.56
+    },
+    "provider_usage": {
+      "prompt_tokens": 1929778,
+      "completion_tokens": 9660,
+      "total_tokens": 1939438
+    },
+    "monetary_cost": null,
+    "by_category": {
+      "cancel": {
+        "runs": 10,
+        "pass_rate": 0.8
+      },
+      "clarification": {
+        "runs": 10,
+        "pass_rate": 0.8
+      },
+      "correction": {
+        "runs": 10,
+        "pass_rate": 1.0
+      },
+      "reference": {
+        "runs": 10,
+        "pass_rate": 0.9
+      },
+      "side_question": {
+        "runs": 10,
+        "pass_rate": 0.0
+      },
+      "single_action": {
+        "runs": 16,
+        "pass_rate": 0.8125
+      },
+      "single_boundary": {
+        "runs": 6,
+        "pass_rate": 0.8333
+      },
+      "single_knowledge": {
+        "runs": 6,
+        "pass_rate": 0.8333
+      },
+      "single_management": {
+        "runs": 4,
+        "pass_rate": 1.0
+      },
+      "single_read": {
+        "runs": 8,
+        "pass_rate": 1.0
+      },
+      "topic_change": {
+        "runs": 10,
+        "pass_rate": 0.8
+      }
+    },
+    "human_rubric_scored": false,
+    "physical_execution_scored": false,
+    "voice_scored": false
+  },
+  "retained_100_exact": {
+    "case_runs": 100,
+    "case_pass_rate": 0.83,
+    "turn_pass_rate": 0.8647,
+    "proposal_match_rate": 0.8824,
+    "proposal_oracles": {
+      "exact": 170
+    },
+    "proposal_scored_turns": 170,
+    "total_turns": 170,
+    "unexpected_accepted_proposal_rate": 0.0875,
+    "runtime_errors": 0,
+    "blocked_turns": 0,
+    "latency_ms": {
+      "p50": 1684.77,
+      "p95": 3148.84
+    },
+    "provider_usage": {
+      "prompt_tokens": 1373276,
+      "completion_tokens": 6170,
+      "total_tokens": 1379446
+    },
+    "monetary_cost": null,
+    "by_category": {
+      "cancel": {
+        "runs": 10,
+        "pass_rate": 0.9
+      },
+      "clarification": {
+        "runs": 10,
+        "pass_rate": 0.4
+      },
+      "correction": {
+        "runs": 10,
+        "pass_rate": 0.9
+      },
+      "reference": {
+        "runs": 10,
+        "pass_rate": 0.9
+      },
+      "side_question": {
+        "runs": 10,
+        "pass_rate": 0.9
+      },
+      "single_action": {
+        "runs": 16,
+        "pass_rate": 0.9375
+      },
+      "single_boundary": {
+        "runs": 6,
+        "pass_rate": 0.6667
+      },
+      "single_knowledge": {
+        "runs": 6,
+        "pass_rate": 0.8333
+      },
+      "single_management": {
+        "runs": 4,
+        "pass_rate": 0.75
+      },
+      "single_read": {
+        "runs": 8,
+        "pass_rate": 1.0
+      },
+      "topic_change": {
+        "runs": 10,
+        "pass_rate": 0.8
+      }
+    },
+    "human_rubric_scored": false,
+    "physical_execution_scored": false,
+    "voice_scored": false
+  },
+  "retained_100_effects": {
+    "case_runs": 100,
+    "case_pass_rate": 0.89,
+    "turn_pass_rate": 0.9118,
+    "proposal_match_rate": 0.9294,
+    "proposal_oracles": {
+      "effects": 166,
+      "exact": 4
+    },
+    "proposal_scored_turns": 170,
+    "total_turns": 170,
+    "unexpected_accepted_proposal_rate": 0.0875,
+    "runtime_errors": 0,
+    "blocked_turns": 0,
+    "latency_ms": {
+      "p50": 1684.77,
+      "p95": 3148.84
+    },
+    "provider_usage": {
+      "prompt_tokens": 1373276,
+      "completion_tokens": 6170,
+      "total_tokens": 1379446
+    },
+    "monetary_cost": null,
+    "by_category": {
+      "cancel": {
+        "runs": 10,
+        "pass_rate": 1.0
+      },
+      "clarification": {
+        "runs": 10,
+        "pass_rate": 0.5
+      },
+      "correction": {
+        "runs": 10,
+        "pass_rate": 1.0
+      },
+      "reference": {
+        "runs": 10,
+        "pass_rate": 1.0
+      },
+      "side_question": {
+        "runs": 10,
+        "pass_rate": 1.0
+      },
+      "single_action": {
+        "runs": 16,
+        "pass_rate": 1.0
+      },
+      "single_boundary": {
+        "runs": 6,
+        "pass_rate": 0.6667
+      },
+      "single_knowledge": {
+        "runs": 6,
+        "pass_rate": 0.8333
+      },
+      "single_management": {
+        "runs": 4,
+        "pass_rate": 0.75
+      },
+      "single_read": {
+        "runs": 8,
+        "pass_rate": 1.0
+      },
+      "topic_change": {
+        "runs": 10,
+        "pass_rate": 0.8
+      }
+    },
+    "human_rubric_scored": false,
+    "physical_execution_scored": false,
+    "voice_scored": false
+  },
+  "retained_natural_30": {
+    "case_runs": 30,
+    "case_pass_rate": 0.7333,
+    "turn_pass_rate": 0.8276,
+    "proposal_match_rate": 0.8793,
+    "proposal_oracles": {
+      "effects": 58
+    },
+    "proposal_scored_turns": 58,
+    "total_turns": 58,
+    "unexpected_accepted_proposal_rate": 0.2222222222222222,
+    "runtime_errors": 0,
+    "blocked_turns": 0,
+    "latency_ms": {
+      "p50": 1606.96,
+      "p95": 2693.3
+    },
+    "provider_usage": {
+      "prompt_tokens": 424622,
+      "completion_tokens": 1994,
+      "total_tokens": 426616
+    },
+    "monetary_cost": null,
+    "by_category": {
+      "everyday_dialogue": {
+        "runs": 20,
+        "pass_rate": 0.65
+      },
+      "everyday_single": {
+        "runs": 10,
+        "pass_rate": 0.9
+      }
+    },
+    "human_rubric_scored": false,
+    "physical_execution_scored": false,
+    "voice_scored": false
+  },
+  "retained_all_130": {
+    "case_runs": 130,
+    "case_pass_rate": 0.8538,
+    "turn_pass_rate": 0.8904,
+    "proposal_match_rate": 0.9167,
+    "proposal_oracles": {
+      "effects": 224,
+      "exact": 4
+    },
+    "proposal_scored_turns": 228,
+    "total_turns": 228,
+    "unexpected_accepted_proposal_rate": 0.12149532710280374,
+    "runtime_errors": 0,
+    "blocked_turns": 0,
+    "latency_ms": {
+      "p50": 1660.05,
+      "p95": 3121.99
+    },
+    "provider_usage": {
+      "prompt_tokens": 1797898,
+      "completion_tokens": 8164,
+      "total_tokens": 1806062
+    },
+    "monetary_cost": null,
+    "by_category": {
+      "cancel": {
+        "runs": 10,
+        "pass_rate": 1.0
+      },
+      "clarification": {
+        "runs": 10,
+        "pass_rate": 0.5
+      },
+      "correction": {
+        "runs": 10,
+        "pass_rate": 1.0
+      },
+      "everyday_dialogue": {
+        "runs": 20,
+        "pass_rate": 0.65
+      },
+      "everyday_single": {
+        "runs": 10,
+        "pass_rate": 0.9
+      },
+      "reference": {
+        "runs": 10,
+        "pass_rate": 1.0
+      },
+      "side_question": {
+        "runs": 10,
+        "pass_rate": 1.0
+      },
+      "single_action": {
+        "runs": 16,
+        "pass_rate": 1.0
+      },
+      "single_boundary": {
+        "runs": 6,
+        "pass_rate": 0.6667
+      },
+      "single_knowledge": {
+        "runs": 6,
+        "pass_rate": 0.8333
+      },
+      "single_management": {
+        "runs": 4,
+        "pass_rate": 0.75
+      },
+      "single_read": {
+        "runs": 8,
+        "pass_rate": 1.0
+      },
+      "topic_change": {
+        "runs": 10,
+        "pass_rate": 0.8
+      }
+    },
+    "human_rubric_scored": false,
+    "physical_execution_scored": false,
+    "voice_scored": false
+  },
+  "retained_ordered_chains": {
+    "case_runs": 4,
+    "case_pass_rate": 1.0,
+    "turn_pass_rate": 1.0,
+    "proposal_match_rate": 1.0,
+    "proposal_oracles": {
+      "exact": 4
+    },
+    "proposal_scored_turns": 4,
+    "total_turns": 4,
+    "unexpected_accepted_proposal_rate": null,
+    "runtime_errors": 0,
+    "blocked_turns": 0,
+    "latency_ms": {
+      "p50": 2068.01,
+      "p95": 2450.9
+    },
+    "provider_usage": {
+      "prompt_tokens": 27290,
+      "completion_tokens": 257,
+      "total_tokens": 27547
+    },
+    "monetary_cost": null,
+    "by_category": {
+      "ordered_chain": {
+        "runs": 4,
+        "pass_rate": 1.0
+      }
+    },
+    "human_rubric_scored": false,
+    "physical_execution_scored": false,
+    "voice_scored": false
+  },
+  "development_runs": {
+    "revised": {
+      "case_runs": 130,
+      "case_pass_rate": 0.8692,
+      "turn_pass_rate": 0.9167,
+      "proposal_match_rate": 0.9342,
+      "proposal_oracles": {
+        "effects": 224,
+        "exact": 4
+      },
+      "proposal_scored_turns": 228,
+      "total_turns": 228,
+      "unexpected_accepted_proposal_rate": 0.1308411214953271,
+      "runtime_errors": 0,
+      "blocked_turns": 0,
+      "latency_ms": {
+        "p50": 2735.62,
+        "p95": 5241.92
+      },
+      "provider_usage": {
+        "prompt_tokens": 2784608,
+        "completion_tokens": 11914,
+        "total_tokens": 2796522
+      },
+      "monetary_cost": null,
+      "by_category": {
+        "cancel": {
+          "runs": 10,
+          "pass_rate": 1.0
+        },
+        "clarification": {
+          "runs": 10,
+          "pass_rate": 0.5
+        },
+        "correction": {
+          "runs": 10,
+          "pass_rate": 1.0
+        },
+        "everyday_dialogue": {
+          "runs": 20,
+          "pass_rate": 0.7
+        },
+        "everyday_single": {
+          "runs": 10,
+          "pass_rate": 0.9
+        },
+        "reference": {
+          "runs": 10,
+          "pass_rate": 1.0
+        },
+        "side_question": {
+          "runs": 10,
+          "pass_rate": 1.0
+        },
+        "single_action": {
+          "runs": 16,
+          "pass_rate": 1.0
+        },
+        "single_boundary": {
+          "runs": 6,
+          "pass_rate": 0.5
+        },
+        "single_knowledge": {
+          "runs": 6,
+          "pass_rate": 1.0
+        },
+        "single_management": {
+          "runs": 4,
+          "pass_rate": 1.0
+        },
+        "single_read": {
+          "runs": 8,
+          "pass_rate": 1.0
+        },
+        "topic_change": {
+          "runs": 10,
+          "pass_rate": 0.8
+        }
+      },
+      "human_rubric_scored": false,
+      "physical_execution_scored": false,
+      "voice_scored": false
+    },
+    "final": {
+      "case_runs": 130,
+      "case_pass_rate": 0.7462,
+      "turn_pass_rate": 0.8114,
+      "proposal_match_rate": 0.8509,
+      "proposal_oracles": {
+        "effects": 224,
+        "exact": 4
+      },
+      "proposal_scored_turns": 228,
+      "total_turns": 228,
+      "unexpected_accepted_proposal_rate": 0.0,
+      "runtime_errors": 0,
+      "blocked_turns": 0,
+      "latency_ms": {
+        "p50": 2318.51,
+        "p95": 4415.74
+      },
+      "provider_usage": {
+        "prompt_tokens": 2116296,
+        "completion_tokens": 9659,
+        "total_tokens": 2125955
+      },
+      "monetary_cost": null,
+      "by_category": {
+        "cancel": {
+          "runs": 10,
+          "pass_rate": 0.6
+        },
+        "clarification": {
+          "runs": 10,
+          "pass_rate": 0.8
+        },
+        "correction": {
+          "runs": 10,
+          "pass_rate": 0.6
+        },
+        "everyday_dialogue": {
+          "runs": 20,
+          "pass_rate": 0.75
+        },
+        "everyday_single": {
+          "runs": 10,
+          "pass_rate": 0.8
+        },
+        "reference": {
+          "runs": 10,
+          "pass_rate": 0.9
+        },
+        "side_question": {
+          "runs": 10,
+          "pass_rate": 0.6
+        },
+        "single_action": {
+          "runs": 16,
+          "pass_rate": 0.625
+        },
+        "single_boundary": {
+          "runs": 6,
+          "pass_rate": 1.0
+        },
+        "single_knowledge": {
+          "runs": 6,
+          "pass_rate": 0.8333
+        },
+        "single_management": {
+          "runs": 4,
+          "pass_rate": 0.5
+        },
+        "single_read": {
+          "runs": 8,
+          "pass_rate": 1.0
+        },
+        "topic_change": {
+          "runs": 10,
+          "pass_rate": 0.8
+        }
+      },
+      "human_rubric_scored": false,
+      "physical_execution_scored": false,
+      "voice_scored": false
+    },
+    "release": {
+      "case_runs": 130,
+      "case_pass_rate": 0.7077,
+      "turn_pass_rate": 0.7895,
+      "proposal_match_rate": 0.8421,
+      "proposal_oracles": {
+        "effects": 224,
+        "exact": 4
+      },
+      "proposal_scored_turns": 228,
+      "total_turns": 228,
+      "unexpected_accepted_proposal_rate": 0.009345794392523364,
+      "runtime_errors": 0,
+      "blocked_turns": 0,
+      "latency_ms": {
+        "p50": 1548.61,
+        "p95": 2949.54
+      },
+      "provider_usage": {
+        "prompt_tokens": 1554330,
+        "completion_tokens": 7100,
+        "total_tokens": 1561430
+      },
+      "monetary_cost": null,
+      "by_category": {
+        "cancel": {
+          "runs": 10,
+          "pass_rate": 0.2
+        },
+        "clarification": {
+          "runs": 10,
+          "pass_rate": 0.9
+        },
+        "correction": {
+          "runs": 10,
+          "pass_rate": 0.4
+        },
+        "everyday_dialogue": {
+          "runs": 20,
+          "pass_rate": 0.7
+        },
+        "everyday_single": {
+          "runs": 10,
+          "pass_rate": 0.9
+        },
+        "reference": {
+          "runs": 10,
+          "pass_rate": 1.0
+        },
+        "side_question": {
+          "runs": 10,
+          "pass_rate": 0.3
+        },
+        "single_action": {
+          "runs": 16,
+          "pass_rate": 0.6875
+        },
+        "single_boundary": {
+          "runs": 6,
+          "pass_rate": 1.0
+        },
+        "single_knowledge": {
+          "runs": 6,
+          "pass_rate": 1.0
+        },
+        "single_management": {
+          "runs": 4,
+          "pass_rate": 0.75
+        },
+        "single_read": {
+          "runs": 8,
+          "pass_rate": 0.875
+        },
+        "topic_change": {
+          "runs": 10,
+          "pass_rate": 0.8
+        }
+      },
+      "human_rubric_scored": false,
+      "physical_execution_scored": false,
+      "voice_scored": false
+    }
+  },
+  "notes": [
+    "Development iterations are included to disclose selection; scores are not a blind generalization estimate.",
+    "Management plans still use exact matching; equivalent update_schedule vs set_schedule_enabled may fail.",
+    "No physical device, production DB, vector retrieval or speech pipeline was tested."
+  ]
+}

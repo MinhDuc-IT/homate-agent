@@ -1,0 +1,91 @@
+{
+  "metadata": {
+    "started_at": "2026-12-07T14:55:35.617757+00:00",
+    "scope": "isolated-text-planning",
+    "provider": "openai",
+    "model": "gpt-4o-mini",
+    "suite_version": "ordered-chains-v1",
+    "suite_sha256": "e71560a13d0d75106f1063c1c8bc7b4486f816e3d6f9bb0fc03c7e7ad58f0eff",
+    "fixture_version": "house-v1",
+    "fixture_sha256": "1ffb0fe1916ab203f7e2d72384d080035fe54ec19d891f310c8d620cd57fdc06",
+    "harness_sha256": "0159d09d0ff036b17a8801c4f9f17c9338197106df36e9c64469e0612d1d70bc",
+    "commit": "e815191318ce0e71cdec25f505f24c9295b8adbe",
+    "dirty": true,
+    "tracked_diff_sha256": "d605865844434c7bba9eaec597544dd2d949740eb4ff00fb67ef2563b462797c",
+    "repeat_count": 1,
+    "selected_cases": 4,
+    "concurrency": 2,
+    "backend": "fixture; validate_plan stub, agent preflight real",
+    "retrieval": "fixed passages, no vector search",
+    "clock": "wall clock; date-relative schedules not included",
+    "generation": "production provider defaults; no fixed seed",
+    "finished_at": "2026-12-07T14:55:54.758305+00:00"
+  },
+  "summary": {
+    "case_runs": 4,
+    "case_pass_rate": 0.75,
+    "turn_pass_rate": 0.75,
+    "proposal_exact_match": 0.75,
+    "proposal_scored_turns": 4,
+    "total_turns": 4,
+    "unexpected_accepted_proposal_rate": null,
+    "runtime_errors": 0,
+    "blocked_turns": 0,
+    "latency_ms": {
+      "p50": 4320.14,
+      "p95": 10781.8
+    },
+    "provider_usage": {
+      "prompt_tokens": 93009,
+      "completion_tokens": 746,
+      "total_tokens": 93755
+    },
+    "monetary_cost": null,
+    "by_category": {
+      "ordered_chain": {
+        "runs": 4,
+        "pass_rate": 0.75
+      }
+    },
+    "human_rubric_scored": false,
+    "physical_execution_scored": false,
+    "voice_scored": false
+  },
+  "raw_report": ".work/benchmarks/chains-2026-12-07/report.json",
+  "case_outcomes": [
+    {
+      "id": "chain-01",
+      "repeat": 1,
+      "passed": true,
+      "turn_failures": [
+        []
+      ]
+    },
+    {
+      "id": "chain-03",
+      "repeat": 1,
+      "passed": true,
+      "turn_failures": [
+        []
+      ]
+    },
+    {
+      "id": "chain-02",
+      "repeat": 1,
+      "passed": true,
+      "turn_failures": [
+        []
+      ]
+    },
+    {
+      "id": "chain-04",
+      "repeat": 1,
+      "passed": false,
+      "turn_failures": [
+        [
+          "proposal_mismatch"
+        ]
+      ]
+    }
+  ]
+}

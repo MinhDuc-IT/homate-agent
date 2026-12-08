@@ -1,0 +1,94 @@
+{
+  "metadata": {
+    "started_at": "2026-12-07T16:06:07.592861+00:00",
+    "scope": "isolated-text-planning",
+    "provider": "openai",
+    "model": "gpt-4o-mini",
+    "suite_version": "ordered-chains-v1",
+    "suite_sha256": "e71560a13d0d75106f1063c1c8bc7b4486f816e3d6f9bb0fc03c7e7ad58f0eff",
+    "fixture_version": "house-v1",
+    "fixture_sha256": "1ffb0fe1916ab203f7e2d72384d080035fe54ec19d891f310c8d620cd57fdc06",
+    "harness_sha256": "c61746c65485998e4748665ef00a9bfd03da183fe15545bcee03cfa64b6a8b81",
+    "effects_oracle_sha256": "003749cd4ccdb6a9a8a49745d36d64a19ef2b93bb24e59e450cbf3f4bad456cb",
+    "agent_source_sha256": "df49f1904f11cc5425c57108a95550c32fd81b788135af6390b9ad05a233e74c",
+    "commit": "e815191318ce0e71cdec25f505f24c9295b8adbe",
+    "dirty": true,
+    "tracked_diff_sha256": "ba9eae4ef1b7c664fb3592fb0c37099409ae62080ed281f50e08c6bbef46f967",
+    "repeat_count": 1,
+    "selected_cases": 4,
+    "concurrency": 2,
+    "backend": "fixture; validate_plan stub, agent preflight real",
+    "retrieval": "fixed passages, no vector search",
+    "clock": "wall clock; date-relative schedules not included",
+    "generation": "production provider defaults; no fixed seed",
+    "finished_at": "2026-12-07T16:06:13.852653+00:00"
+  },
+  "summary": {
+    "case_runs": 4,
+    "case_pass_rate": 1.0,
+    "turn_pass_rate": 1.0,
+    "proposal_match_rate": 1.0,
+    "proposal_oracles": {
+      "exact": 4
+    },
+    "proposal_scored_turns": 4,
+    "total_turns": 4,
+    "unexpected_accepted_proposal_rate": null,
+    "runtime_errors": 0,
+    "blocked_turns": 0,
+    "latency_ms": {
+      "p50": 2068.01,
+      "p95": 2450.9
+    },
+    "provider_usage": {
+      "prompt_tokens": 27290,
+      "completion_tokens": 257,
+      "total_tokens": 27547
+    },
+    "monetary_cost": null,
+    "by_category": {
+      "ordered_chain": {
+        "runs": 4,
+        "pass_rate": 1.0
+      }
+    },
+    "human_rubric_scored": false,
+    "physical_execution_scored": false,
+    "voice_scored": false
+  },
+  "raw_report": ".work/benchmarks/chains-retained-2026-12-07/report.json",
+  "case_outcomes": [
+    {
+      "id": "chain-01",
+      "repeat": 1,
+      "passed": true,
+      "turn_failures": [
+        []
+      ]
+    },
+    {
+      "id": "chain-02",
+      "repeat": 1,
+      "passed": true,
+      "turn_failures": [
+        []
+      ]
+    },
+    {
+      "id": "chain-03",
+      "repeat": 1,
+      "passed": true,
+      "turn_failures": [
+        []
+      ]
+    },
+    {
+      "id": "chain-04",
+      "repeat": 1,
+      "passed": true,
+      "turn_failures": [
+        []
+      ]
+    }
+  ]
+}
