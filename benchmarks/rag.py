@@ -55,6 +55,11 @@ async def answers(report, output, model=None, reuse=False):
     finally: await judge.close()
     if not reuse: report['generation']={'provider':settings.llm_provider,'model':settings.model,'usage':generation_usage}
     report['judge']={'provider':judge.provider,'model':judge.model,'version':VERSION,'usage':judge.usage,'human_reviewed':False}
+    summarize_answers(report)
+
+
+def summarize_answers(report):
+    """Recompute assessment metrics offline without invoking a judge."""
     supported=claims=covered=facts=correct=faith_n=correct_n=abstentions=0
     for row in report['results']:
         facts+=len(row['facts'])

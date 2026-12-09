@@ -11,6 +11,7 @@ test-results/
 .local-postgres/
 .local-postgres.log
 .work/
+benchmarks/results/runs/**/kws-audio/
 
 apps/speech-service/models/
 
