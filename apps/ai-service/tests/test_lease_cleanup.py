@@ -2,11 +2,11 @@ import asyncio
 from uuid import uuid4
 import httpx
 import pytest
-from homate_ai.agent.models import BackendError, ModelReply
+from homate_ai.agent.models import AgentUnavailable, BackendError, ModelReply
 from homate_ai.agent.tool_agent import ToolConversationAgent
 from homate_ai.clients.workflow import WorkflowClient
 from test_runtime import Backend, Model, Workflow, chat
-from test_tool_agent import call
+from test_tool_agent import call, plan
 
 
 class CleanupWorkflow(Workflow):
@@ -87,3 +87,28 @@ def test_workflow_release_uses_scoped_token_not_user_token():
         async with httpx.AsyncClient(base_url='http://backend', transport=httpx.MockTransport(handler)) as c:
             assert await WorkflowClient(c).release('cleanup-only', str(uuid4()), str(uuid4())) == {'status': 'released'}
     asyncio.run(run())
+
+
+def test_reasoning_timeout_releases_lease_without_committing_and_logs_safe_timings(caplog):
+    class WaitingModel:
+        async def complete(self, *args):
+            await asyncio.Event().wait()
+    workflow = CleanupWorkflow()
+    agent = ToolConversationAgent(WaitingModel(), Backend(), workflow, reasoning_timeout=.02)
+    with pytest.raises(AgentUnavailable) as error:
+        chat(agent, 'PRIVATE_USER_CONTENT')
+    assert error.value.code == 'agent_turn_timeout'
+    assert len(workflow.released) == 1 and not workflow.commits
+    assert 'agent_turn_timeout' in caplog.text and 'complete' in caplog.text
+    assert 'PRIVATE_USER_CONTENT' not in caplog.text and 'cleanup-only' not in caplog.text
+
+
+def test_reasoning_budget_never_cancels_backend_commit_after_dispatch():
+    class SlowCommit(CleanupWorkflow):
+        async def commit(self, *args, **kwargs):
+            await asyncio.sleep(.05)
+            return await super().commit(*args, **kwargs)
+    workflow = SlowCommit()
+    result = chat(ToolConversationAgent(Model([plan()]), Backend(), workflow, reasoning_timeout=.02), 'Đặt điều hòa phòng ngủ 24 độ')
+    assert result['pending_actions'] and len(workflow.commits) == 1
+    assert not workflow.released

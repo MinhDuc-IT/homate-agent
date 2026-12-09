@@ -51,6 +51,10 @@ Catalog gồm tra cứu snapshot/điện năng/kịch bản/lịch/lịch sử c
 
 Mỗi lượt text/voice chưa được cache đều đọc snapshot theo quyền user. Server đưa kết quả đọc thật vào cặp lời gọi/kết quả `get_home_snapshot` trong transcript trước khi model suy luận. Cặp này được server chủ động tạo để cấp dữ liệu, không phải bằng chứng user đã chọn một thiết bị. Snapshot cũ trong transcript được đánh dấu lịch sử; lời user và câu trả lời trước vẫn được giữ để hiểu câu ngắn/hỏi tiếp. Dữ liệu mới không tự chọn đối tượng thay người dùng.
 
+Snapshot mới được đặt **trước** lời user hiện tại để câu lệnh/câu bổ sung là thông điệp cuối lúc bắt đầu suy luận. Prompt nhấn mạnh việc giữ hành động và tham số từ hội thoại, ưu tiên lời sửa mới nhất và phân biệt manual sản phẩm với controls HomeMate. Không bổ sung bảng memory hay biến lưu riêng cho từng loại câu nói.
+
+Ngân sách suy luận mặc định 25 giây tính từ `start_turn`; mỗi lần gọi LLM dùng phần thời gian còn lại, ngoài giới hạn 10 vòng. Timeout không hủy `commit`/thực thi backend sau khi gửi. Lease được dọn khi thất bại; log `agent_turn_failed` lưu request ID, mã lỗi và timing theo node/tool, không lưu câu nói, tham số hoặc token. Đây không phải cam kết latency toàn luồng vì STT, đọc tool và commit có thời gian riêng.
+
 `agent/device_contract.py` sinh `supported_actions` từ controls từng thiết bị: action, tham số bắt buộc, khoảng giá trị/enum và việc có cho phép tham số phụ. Đây là mô tả hợp đồng API, không phải bảng ánh xạ câu tiếng Việt hay tên thiết bị. `agent/tool_prompt.py` chứa hướng dẫn quyết định; validator/backend vẫn là nơi kiểm tra quyền, controls, trạng thái và điều kiện thực thi. Lỗi kế hoạch trả lại cả bước bị từ chối để model sửa cách biểu diễn, giữ nguyên ý định. ID lọc tài liệu phải thuộc snapshot trước khi gọi RAG.
 
 Các thay đổi này không bảo đảm model luôn hiểu đúng ý định. Tự chọn đối tượng, từ chối nhầm hoặc thay giá trị vẫn cần được đo trên benchmark; không coi prompt là hàng rào kiểm chứng ngữ nghĩa tuyệt đối.

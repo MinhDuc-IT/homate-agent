@@ -93,9 +93,9 @@ def test_voice_reads_a_new_snapshot_for_each_followup_without_an_extra_model_rou
         await agent.chat('valid', str(uuid4()), 'Còn phòng khách?', [], first['conversation_id'],
                          first['conversation_version'], voice_context={})
         assert len(model.messages) == 2 and len(backend.calls) == 2
-        assert model.messages[0][-1]['role'] == model.messages[1][-1]['role'] == 'tool'
-        assert '"observation": 1' in model.messages[0][-1]['content']
-        assert '"observation": 2' in model.messages[1][-1]['content']
+        assert model.messages[0][-1]['role'] == model.messages[1][-1]['role'] == 'user'
+        assert '"observation": 1' in model.messages[0][-2]['content']
+        assert '"observation": 2' in model.messages[1][-2]['content']
         assert '"observation": 1' not in str(model.messages[1])
     asyncio.run(run())
 
@@ -116,7 +116,7 @@ def test_text_refreshes_state_without_model_calling_a_read_tool():
         first=await agent.chat('valid',str(uuid4()),'Đọc trạng thái',[])
         await agent.chat('valid',str(uuid4()),'Kiểm tra lại',[],first['conversation_id'],first['conversation_version'])
         assert backend.reads==2
-        current=model.messages[1][-1]['content']
+        current=model.messages[1][-2]['content']
         assert '"generation": 2' in current
         assert 'supported_actions' in current
         assert not any(m.get('role')=='tool' and '"generation": 1' in m.get('content','') for m in model.messages[1])
@@ -212,7 +212,7 @@ def test_fragment_and_read_followup_use_saved_tool_transcript_after_reload():
     assert any(m['role'] == 'tool' for m in messages)
     assert any(m.get('content') == 'Bạn muốn xem phòng nào?' for m in messages)
     assert [m['content'] for m in messages if m['role']=='user'][-1] == 'phòng ngủ'
-    assert messages[-1]['role']=='tool'
+    assert messages[-1]['role']=='user'
     assert second['reply'] == 'Phòng ngủ đang đặt 26°C.'
 
 

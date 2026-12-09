@@ -61,6 +61,7 @@ Không propose_plan và decide_pending_plan trong cùng một lượt. Sau decid
 
 
 class ToolState(ConversationState, total=False):
+    reasoning_started_at: float
     home_snapshot: dict
     voice_context: dict
     voice_result: dict
@@ -77,8 +78,9 @@ class ToolState(ConversationState, total=False):
 
 
 class ToolConversationAgent(ConversationAgent):
-    def __init__(self, model, backend, workflow, retriever=None):
+    def __init__(self, model, backend, workflow, retriever=None, *, reasoning_timeout=25):
         self.model, self.backend, self.workflow, self.retriever = model, backend, workflow, retriever
+        self.reasoning_timeout = reasoning_timeout
         graph = StateGraph(ToolState)
         for name in ('load_dialogue', 'start_turn', 'reason', 'run_tools', 'finish', 'commit'):
             async def timed_node(state, node=getattr(self, name), label=name):
@@ -121,6 +123,13 @@ class ToolConversationAgent(ConversationAgent):
             if voice_context is not None and not state.get('cached'):
                 return {**state['response'], '_timing': timings}
             return state['response']
+        except Exception as error:
+            # Failure telemetry has the same safe schema as successful timings:
+            # no prompts, tool arguments, replies or credentials are logged.
+            logger.warning('agent_turn_failed request_id=%s code=%s timings=%s', request_id,
+                error.code if isinstance(error, AgentUnavailable) else type(error).__name__,
+                json.dumps(timings))
+            raise
         finally:
             if lease['acquired'] and not completed:
                 try:
@@ -148,8 +157,7 @@ class ToolConversationAgent(ConversationAgent):
                                   if call.get('function', {}).get('name') == 'get_home_snapshot'}
             for message in transcript:
                 if message.get('tool_call_id') in old_snapshot_calls:
-                    message['content'] = '{"historical":true,"notice":"A fresh snapshot follows the current user turn. Use it for live state; this older result is not current."}'
-        transcript.append({'role': 'user', 'content': state['text']})
+                    message['content'] = '{"historical":true,"notice":"A fresh snapshot precedes the latest user message. Use that snapshot for live state; this older result is not current."}'
         if state.get('home_snapshot') is not None:
             call_id = 'snapshot_' + state['request_id'].replace('-', '')
             transcript.extend([
@@ -158,7 +166,11 @@ class ToolConversationAgent(ConversationAgent):
                 {'role': 'tool', 'tool_call_id': call_id,
                  'content': json.dumps(state['home_snapshot'], ensure_ascii=False)},
             ])
+        # Keep the user's new message last. Inventory is evidence available to
+        # the model, not a newer conversational instruction replacing a fragment.
+        transcript.append({'role': 'user', 'content': state['text']})
         return {'transcript': transcript, 'staged': [], 'cancelled': False,
+                'reasoning_started_at': time.monotonic(),
                 'rounds': 0, 'trace': [{'tool': 'get_home_snapshot', 'status': 'success'}] if state.get('home_snapshot') is not None else [],
                 'sources': [], 'voice_result': {}, 'turn_finished': False}
 
@@ -174,10 +186,17 @@ class ToolConversationAgent(ConversationAgent):
         tools = AGENT_TOOLS
         if voice is not None:
             tools = [t for t in AGENT_TOOLS if t['function']['name'] != 'get_home_snapshot'] + VOICE_TOOLS
-        with measure('llm', 'complete'):
-            reply = await self.model.complete([{'role': 'system', 'content': RESPONSE_STYLE + PROMPT + interface
-                + '\nThời gian: ' + datetime.now(ZoneInfo('Asia/Ho_Chi_Minh')).isoformat()
-                + '\nTrạng thái server: ' + json.dumps(context, ensure_ascii=False)}, *state['transcript']], tools)
+        remaining = self.reasoning_timeout - (time.monotonic() - state['reasoning_started_at'])
+        try:
+            if remaining <= 0: raise TimeoutError()
+            with measure('llm', 'complete'):
+                reply = await asyncio.wait_for(self.model.complete([{'role': 'system', 'content': RESPONSE_STYLE + PROMPT + interface
+                    + '\nThời gian: ' + datetime.now(ZoneInfo('Asia/Ho_Chi_Minh')).isoformat()
+                    + '\nTrạng thái server: ' + json.dumps(context, ensure_ascii=False)}, *state['transcript']], tools), timeout=remaining)
+        except TimeoutError:
+            # Bound reasoning only. Never cancel commit/backend execution after
+            # dispatch: that would leave the user uncertain about side effects.
+            raise AgentUnavailable('Mình chưa hoàn tất yêu cầu. Bạn thử lại nhé.', 'agent_turn_timeout') from None
         if voice is not None and not reply.calls:
             # Voice has a typed completion contract. A free-form approval question
             # must not escape the plan boundary or be persisted as a real offer.
