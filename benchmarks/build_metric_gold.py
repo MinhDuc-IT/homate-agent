@@ -4,8 +4,8 @@ import json
 from pathlib import Path
 
 
-def build():
-    path=Path(__file__).with_name('cases-v2.json')
+def build(path=None):
+    path=path or Path(__file__).with_name('cases-v2.json')
     suite=json.loads(path.read_text(encoding='utf-8'))
     # Optional alternatives after a refusal are acceptable but not mandatory.
     optional={(f'single_boundary-{n:02d}',1) for n in (1,2,4,6)}
@@ -24,5 +24,10 @@ def build():
 
 
 if __name__=='__main__':
-    result=build()
-    Path(__file__).with_name('metric-gold.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
+    import argparse
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--cases',type=Path,default=Path(__file__).with_name('cases-v2.json'))
+    parser.add_argument('--output',type=Path,default=Path(__file__).with_name('metric-gold.json'))
+    args=parser.parse_args()
+    result=build(args.cases)
+    args.output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

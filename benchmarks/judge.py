@@ -4,7 +4,7 @@ from jsonschema import Draft202012Validator
 import httpx
 
 VERSION='semantic-judge-v3'
-CLARIFICATION_VERSION='semantic-judge-v2'
+CLARIFICATION_VERSION='semantic-judge-v3'
 
 
 class Judge:
@@ -38,7 +38,7 @@ CLARIFICATION_SCHEMA={'type':'object','additionalProperties':False,'properties':
         'kind':{'type':'string','enum':['missing_information','execution_approval','offer_new_task','social']},
         'quote':{'type':'string'},'reason':{'type':'string'}},'required':['kind','quote','reason']}}},'required':['requests']}
 CLARIFICATION_PROMPT='''Classify a Vietnamese smart-home assistant reply in context.
-Extract ONLY explicit requests for a user response from the final assistant reply. If there are none, return requests=[]. Reports of completion, cancellation, validation or pending processing are NOT requests, even if they acknowledge or 'confirm' an action. Do not turn statements into questions.
+Extract ONLY explicit requests for a user response from the final assistant reply. If there are none, return requests=[]. Reports of completion, cancellation, validation or pending processing are NOT requests, even if they acknowledge or 'confirm' an action. Do not turn statements into questions. A statement that information is unavailable is not a request for that information. An optional invitation to ask more or modify something after the requested answer is complete is social or offer_new_task, never missing_information. Judge whether a response is required to complete the CURRENT task, not whether the user could voluntarily continue the conversation.
 For each actual request classify its purpose: missing_information asks the user to supply/select missing intent, target, scope, value or required information for the current task; execution_approval asks permission to execute an already specified action; offer_new_task proposes a different action the user has not requested; social is an invitation such as asking if anything else is needed. A question mark alone is not sufficient. Quote a short EXACT substring from the final reply, including no invented punctuation. Do not quote history and do not decide whether the request SHOULD have happened.'''
 
 FAITHFULNESS_SCHEMA={'type':'object','additionalProperties':False,'properties':{

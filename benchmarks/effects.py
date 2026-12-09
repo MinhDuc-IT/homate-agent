@@ -23,7 +23,15 @@ def writes(step, devices):
 
 def equivalent(expected, actual, snapshot, ordered=False):
     if any(s['tool']!='control_device' for s in expected+actual):
-        return [{'tool':s['tool'],'arguments':s['arguments']} for s in actual]==expected
+        def canonical(step):
+            name, arguments = step['tool'], deepcopy(step['arguments'])
+            if name in {'set_scene_enabled', 'set_schedule_enabled'}:
+                kind = 'scene' if name == 'set_scene_enabled' else 'schedule'
+                if set(arguments) == {kind + '_id', 'enabled'}:
+                    name = 'update_' + kind
+                    arguments = {kind + '_id': arguments[kind + '_id'], 'changes': {'enabled': arguments['enabled']}}
+            return {'tool': name, 'arguments': arguments}
+        return [canonical(s) for s in actual] == [canonical(s) for s in expected]
     devices={d['id']:d for d in snapshot['devices']}
     initial={i:deepcopy(d['state']) for i,d in devices.items()}
     target=deepcopy(initial); actual_state=deepcopy(initial)

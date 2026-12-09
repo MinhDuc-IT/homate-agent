@@ -9,7 +9,7 @@ from benchmarks.fixtures import Backend
 from benchmarks.run import check, summary
 
 
-def regrade(report, suite):
+def regrade(report, suite, *, suite_sha256=None):
     cases={c['id']:c for c in suite['cases']}
     output=deepcopy(report)
     output['results']=[]
@@ -34,7 +34,9 @@ def regrade(report, suite):
         output['results'].append(row)
     output['summary']=summary(output['results'])
     output['regrading']={'suite_version':suite['version'],'provider_called':False,
-        'effects_oracle_sha256':hashlib.sha256(Path(__file__).with_name('effects.py').read_bytes()).hexdigest()}
+        'effects_oracle_sha256':hashlib.sha256(Path(__file__).with_name('effects.py').read_bytes()).hexdigest(),
+        'original_suite_sha256':report['metadata'].get('suite_sha256'),
+        'suite_sha256':suite_sha256}
     return output
 
 
@@ -46,7 +48,8 @@ def main():
     args=parser.parse_args()
     if args.output.resolve()==args.report.resolve():
         parser.error('Keep the original report; choose a separate output path')
-    result=regrade(json.loads(args.report.read_text(encoding='utf-8')),json.loads(args.cases.read_text(encoding='utf-8')))
+    result=regrade(json.loads(args.report.read_text(encoding='utf-8')),json.loads(args.cases.read_text(encoding='utf-8')),
+                   suite_sha256=hashlib.sha256(args.cases.read_bytes()).hexdigest())
     args.output.parent.mkdir(parents=True,exist_ok=True)
     args.output.write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
     print(json.dumps(result['summary']))

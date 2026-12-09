@@ -13,6 +13,15 @@ from benchmarks.effects import equivalent
 from benchmarks.regrade import regrade
 
 
+@pytest.mark.parametrize('kind', ['scene', 'schedule'])
+def test_effect_oracle_accepts_enabled_alias_but_rejects_extra_mutation(kind):
+    expected = [{'tool': 'set_'+kind+'_enabled', 'arguments': {kind+'_id': 'target', 'enabled': False}}]
+    actual = [{'tool': 'update_'+kind, 'arguments': {kind+'_id': 'target', 'changes': {'enabled': False}}}]
+    assert equivalent(expected, actual, SNAPSHOT)
+    actual[0]['arguments']['changes']['name'] = 'unrequested rename'
+    assert not equivalent(expected, actual, SNAPSHOT)
+
+
 def test_regrading_keeps_observations_and_original_immutable():
     step=command('cam-bed','start_recording')
     report={'metadata':{'model':'recorded'},'results':[{'id':'sample','category':'x','passed':False,
@@ -25,6 +34,7 @@ def test_regrading_keeps_observations_and_original_immutable():
     assert revised['summary']['case_pass_rate']==1
     assert report==original
     assert revised['metadata']==original['metadata']
+    assert revised['regrading']['original_suite_sha256'] is None
     suite['cases'][0]['turns'][0]['text']='different'
     with pytest.raises(ValueError,match='different user inputs'):
         regrade(report,suite)

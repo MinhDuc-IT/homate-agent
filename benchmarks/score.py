@@ -102,13 +102,17 @@ def main():
     report,suite,gold=read(args.report),read(args.cases),read(args.gold)
     if gold['suite_sha256']!=hashlib.sha256(args.cases.read_bytes()).hexdigest():
         parser.error('Gold labels belong to a different corpus')
-    if report['metadata'].get('suite_sha256')!=gold['suite_sha256']:
+    scored_suite=report.get('regrading',{}).get('suite_sha256') or report['metadata'].get('suite_sha256')
+    if scored_suite!=gold['suite_sha256']:
         parser.error('Report and corpus differ; regrade explicitly before comparing oracles')
-    path=args.judgements or args.output.with_name('clarification-judgements-v2.json')
-    if not args.judge and path.exists() and (read(path).get('source_fingerprint')!=fingerprint(report) or read(path)['version']!=VERSION):
-        parser.error('Judgements are not bound to this report/judge version')
+    path=args.judgements or args.output.with_name('clarification-judgements-'+VERSION+'.json')
+    # Offline replay preserves the recorded judge version, rather than silently
+    # treating historical labels as output from the latest prompt.
+    if not args.judge and path.exists() and read(path).get('source_fingerprint')!=fingerprint(report):
+        parser.error('Judgements are not bound to this report')
     observations=asyncio.run(label_replies(report,path,args.judge_model)) if args.judge else (read(path)['observations'] if path.exists() else [])
     result=build_report(report,suite,gold,observations)
+    if report.get('regrading'): result['regrading']=report['regrading']
     result['report_sha256']=hashlib.sha256(args.report.read_bytes()).hexdigest()
     result['labels_sha256']=hashlib.sha256(args.gold.read_bytes()).hexdigest()
     result['scoring_source_sha256']=hashlib.sha256(Path(__file__).read_bytes()+Path(__file__).with_name('metrics.py').read_bytes()).hexdigest()
