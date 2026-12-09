@@ -1,0 +1,25 @@
+{
+  "version": "synthetic-speech-v1",
+  "speech": [
+    {"id": "speech-01", "reference": "Xin chào bạn"},
+    {"id": "speech-02", "reference": "Nhà có những thiết bị nào"},
+    {"id": "speech-03", "reference": "Điều hòa phòng khách đang đặt bao nhiêu độ"},
+    {"id": "speech-04", "reference": "Còn phòng ngủ thì sao"},
+    {"id": "speech-05", "reference": "Giảm nó xuống hai độ"},
+    {"id": "speech-06", "reference": "Bật đèn bếp giúp tôi"},
+    {"id": "speech-07", "reference": "Không phải phòng khách mà là phòng ngủ"},
+    {"id": "speech-08", "reference": "Thôi hủy yêu cầu lúc nãy đi"},
+    {"id": "speech-09", "reference": "Đóng rèm phòng khách lại"},
+    {"id": "speech-10", "reference": "Loa phòng khách nhỏ đi một chút"},
+    {"id": "speech-11", "reference": "Hôm nay nhà mình dùng bao nhiêu điện"},
+    {"id": "speech-12", "reference": "Đặt điều hòa phòng ngủ hai mươi sáu độ"}
+  ],
+  "kws": [
+    {"path": ".work/Friday-David.wav", "positive": true},
+    {"path": ".work/Friday-Zira.wav", "positive": true},
+    {"path": ".work/Monday-David.wav", "positive": false},
+    {"path": ".work/Monday-Zira.wav", "positive": false},
+    {"path": ".work/ready-David.wav", "positive": false},
+    {"path": ".work/ready-Zira.wav", "positive": false}
+  ]
+}

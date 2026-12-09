@@ -1,0 +1,1003 @@
+{
+  "version": "mqtt-execution-v1",
+  "scope": "API -> gateway -> local MQTT simulator; no LLM, no physical hardware",
+  "expected_probes": 59,
+  "restored": true,
+  "observations": [
+    {
+      "device_id": "ac-bed",
+      "control": "power",
+      "value": true,
+      "succeeded": true,
+      "command_id": "12ebc7f2-390d-4c68-bf61-2c00ad3cdf7c",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "fan": "low",
+        "mode": "cool",
+        "power": true,
+        "temperature": 24
+      },
+      "observed_state": {
+        "fan": "low",
+        "mode": "cool",
+        "power": true,
+        "temperature": 24
+      },
+      "latency_ms": 388.37
+    },
+    {
+      "device_id": "ac-bed",
+      "control": "temperature",
+      "value": 23.0,
+      "succeeded": true,
+      "command_id": "899cac43-c763-463a-929d-e42026c4f7c8",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "fan": "low",
+        "mode": "cool",
+        "power": true,
+        "temperature": 23
+      },
+      "observed_state": {
+        "fan": "low",
+        "mode": "cool",
+        "power": true,
+        "temperature": 23
+      },
+      "latency_ms": 318.07
+    },
+    {
+      "device_id": "ac-bed",
+      "control": "mode",
+      "value": "fan",
+      "succeeded": true,
+      "command_id": "ab2704de-ea7b-42ab-8975-a90466bd9750",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "fan": "low",
+        "mode": "fan",
+        "power": true,
+        "temperature": 23
+      },
+      "observed_state": {
+        "fan": "low",
+        "mode": "fan",
+        "power": true,
+        "temperature": 23
+      },
+      "latency_ms": 407.14
+    },
+    {
+      "device_id": "ac-living",
+      "control": "power",
+      "value": true,
+      "succeeded": true,
+      "command_id": "79e57ecb-a121-4570-9473-6874f33d0f11",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "fan": "medium",
+        "mode": "cool",
+        "power": true,
+        "temperature": 26
+      },
+      "observed_state": {
+        "fan": "medium",
+        "mode": "cool",
+        "power": true,
+        "temperature": 26
+      },
+      "latency_ms": 358.59
+    },
+    {
+      "device_id": "ac-living",
+      "control": "temperature",
+      "value": 23.0,
+      "succeeded": true,
+      "command_id": "29f53c62-d7c2-448b-88df-6bb3c26646aa",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "fan": "medium",
+        "mode": "cool",
+        "power": true,
+        "temperature": 23
+      },
+      "observed_state": {
+        "fan": "medium",
+        "mode": "cool",
+        "power": true,
+        "temperature": 23
+      },
+      "latency_ms": 373.56
+    },
+    {
+      "device_id": "ac-living",
+      "control": "mode",
+      "value": "fan",
+      "succeeded": true,
+      "command_id": "65e2e4fe-c4af-4afa-bb4f-f7be967b9497",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "fan": "medium",
+        "mode": "fan",
+        "power": true,
+        "temperature": 23
+      },
+      "observed_state": {
+        "fan": "medium",
+        "mode": "fan",
+        "power": true,
+        "temperature": 23
+      },
+      "latency_ms": 402.96
+    },
+    {
+      "device_id": "ac-living",
+      "control": "fan",
+      "value": "high",
+      "succeeded": true,
+      "command_id": "7e6b19da-d9ae-4ce8-9148-1268a0f78f30",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "fan": "high",
+        "mode": "fan",
+        "power": true,
+        "temperature": 23
+      },
+      "observed_state": {
+        "fan": "high",
+        "mode": "fan",
+        "power": true,
+        "temperature": 23
+      },
+      "latency_ms": 509.81
+    },
+    {
+      "device_id": "ac-office",
+      "control": "power",
+      "value": true,
+      "succeeded": true,
+      "command_id": "2dd2b6e6-44bc-40f4-8d7d-34eb6938d672",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "mode": "cool",
+        "power": true,
+        "temperature": 25
+      },
+      "observed_state": {
+        "mode": "cool",
+        "power": true,
+        "temperature": 25
+      },
+      "latency_ms": 586.73
+    },
+    {
+      "device_id": "ac-office",
+      "control": "temperature",
+      "value": 23.0,
+      "succeeded": true,
+      "command_id": "df6aed32-0b93-475a-a335-540ce2b97bd0",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "mode": "cool",
+        "power": true,
+        "temperature": 23
+      },
+      "observed_state": {
+        "mode": "cool",
+        "power": true,
+        "temperature": 23
+      },
+      "latency_ms": 469.69
+    },
+    {
+      "device_id": "ac-office",
+      "control": "mode",
+      "value": "fan",
+      "succeeded": true,
+      "command_id": "ae345975-4660-4e17-8fbe-8511d413daa3",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "mode": "fan",
+        "power": true,
+        "temperature": 23
+      },
+      "observed_state": {
+        "mode": "fan",
+        "power": true,
+        "temperature": 23
+      },
+      "latency_ms": 409.14
+    },
+    {
+      "device_id": "cam-balcony",
+      "control": "recording",
+      "value": true,
+      "succeeded": true,
+      "command_id": "1b43da6c-b8e7-4e0d-a6fa-91ca2be64c55",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "recording": true
+      },
+      "observed_state": {
+        "recording": true
+      },
+      "latency_ms": 521.78
+    },
+    {
+      "device_id": "cam-bed",
+      "control": "recording",
+      "value": true,
+      "succeeded": true,
+      "command_id": "cc2cb5d3-d03f-4512-b0cc-d63ae76abff9",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "recording": true
+      },
+      "observed_state": {
+        "recording": true
+      },
+      "latency_ms": 437.65
+    },
+    {
+      "device_id": "cam-entrance",
+      "control": "recording",
+      "value": true,
+      "succeeded": true,
+      "command_id": "bf94b1a2-4bbb-443a-9627-0cb1d95757c6",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "recording": true
+      },
+      "observed_state": {
+        "recording": true
+      },
+      "latency_ms": 370.69
+    },
+    {
+      "device_id": "cam-kitchen",
+      "control": "recording",
+      "value": true,
+      "succeeded": true,
+      "command_id": "5d82881b-989a-4d75-aeb1-99a68d5afd63",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "recording": true
+      },
+      "observed_state": {
+        "recording": true
+      },
+      "latency_ms": 329.98
+    },
+    {
+      "device_id": "cam-living",
+      "control": "recording",
+      "value": true,
+      "succeeded": true,
+      "command_id": "dd49b751-2ada-412f-8a1a-7a3a1b282bfe",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "recording": true
+      },
+      "observed_state": {
+        "recording": true
+      },
+      "latency_ms": 346.18
+    },
+    {
+      "device_id": "cam-tv",
+      "control": "recording",
+      "value": true,
+      "succeeded": true,
+      "command_id": "295ace20-efed-4ffa-a892-38ec25c23ba0",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "recording": true
+      },
+      "observed_state": {
+        "recording": true
+      },
+      "latency_ms": 367.85
+    },
+    {
+      "device_id": "curtain",
+      "control": "preset",
+      "value": "open",
+      "succeeded": true,
+      "command_id": "9b437b2f-4479-4b2f-a94b-1afa3489e8dc",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "preset": "open",
+        "position": 100.0
+      },
+      "observed_state": {
+        "preset": "open",
+        "position": 100.0
+      },
+      "latency_ms": 313.03
+    },
+    {
+      "device_id": "curtain",
+      "control": "position",
+      "value": 50.0,
+      "succeeded": true,
+      "command_id": "d9f09da6-ffb2-4116-9473-e5431112582a",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "preset": "ajar",
+        "position": 50
+      },
+      "observed_state": {
+        "preset": "ajar",
+        "position": 50
+      },
+      "latency_ms": 307.01
+    },
+    {
+      "device_id": "curtain-bath",
+      "control": "preset",
+      "value": "open",
+      "succeeded": true,
+      "command_id": "fd1f8fec-ec48-40df-ab89-2b86f5c0f647",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "preset": "open",
+        "position": 100.0
+      },
+      "observed_state": {
+        "preset": "open",
+        "position": 100.0
+      },
+      "latency_ms": 321.96
+    },
+    {
+      "device_id": "curtain-bath",
+      "control": "position",
+      "value": 50.0,
+      "succeeded": true,
+      "command_id": "d3bcbbe9-21ad-4bb9-9f17-29f69f358f34",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "preset": "ajar",
+        "position": 50
+      },
+      "observed_state": {
+        "preset": "ajar",
+        "position": 50
+      },
+      "latency_ms": 317.23
+    },
+    {
+      "device_id": "curtain-bed-roller",
+      "control": "preset",
+      "value": "open",
+      "succeeded": true,
+      "command_id": "e6fb87d9-24e1-44fa-be76-320f4a1732e6",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "preset": "open",
+        "position": 100.0
+      },
+      "observed_state": {
+        "preset": "open",
+        "position": 100.0
+      },
+      "latency_ms": 328.09
+    },
+    {
+      "device_id": "curtain-bed-roller",
+      "control": "position",
+      "value": 50.0,
+      "succeeded": true,
+      "command_id": "b6c87c5d-ea82-4aeb-adff-44b81e29f7eb",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "preset": "ajar",
+        "position": 50
+      },
+      "observed_state": {
+        "preset": "ajar",
+        "position": 50
+      },
+      "latency_ms": 323.41
+    },
+    {
+      "device_id": "curtain-kitchen",
+      "control": "preset",
+      "value": "open",
+      "succeeded": true,
+      "command_id": "324f1cac-2fef-4ddb-837e-d4858520ed4d",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "preset": "open",
+        "position": 100.0
+      },
+      "observed_state": {
+        "preset": "open",
+        "position": 100.0
+      },
+      "latency_ms": 308.37
+    },
+    {
+      "device_id": "curtain-kitchen",
+      "control": "position",
+      "value": 50.0,
+      "succeeded": true,
+      "command_id": "2dbb856e-01e6-4434-83a2-5ee6999fd235",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "preset": "ajar",
+        "position": 50
+      },
+      "observed_state": {
+        "preset": "ajar",
+        "position": 50
+      },
+      "latency_ms": 435.11
+    },
+    {
+      "device_id": "curtain-living",
+      "control": "preset",
+      "value": "open",
+      "succeeded": true,
+      "command_id": "947dbd6f-f326-4d6e-b753-071f98fa0bcf",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "preset": "open",
+        "position": 100.0
+      },
+      "observed_state": {
+        "preset": "open",
+        "position": 100.0
+      },
+      "latency_ms": 418.36
+    },
+    {
+      "device_id": "curtain-living",
+      "control": "position",
+      "value": 50.0,
+      "succeeded": true,
+      "command_id": "90b51a91-90c2-4014-8599-55c8d15e00e3",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "preset": "ajar",
+        "position": 50
+      },
+      "observed_state": {
+        "preset": "ajar",
+        "position": 50
+      },
+      "latency_ms": 317.77
+    },
+    {
+      "device_id": "door",
+      "control": "unlock",
+      "value": true,
+      "succeeded": true,
+      "command_id": "2f9e9184-6a89-4310-a2a9-7153dec7846a",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "locked": false
+      },
+      "observed_state": {
+        "locked": false
+      },
+      "latency_ms": 316.76
+    },
+    {
+      "device_id": "door",
+      "control": "lock",
+      "value": true,
+      "succeeded": true,
+      "command_id": "e5cea95f-9304-42ba-b72a-be1a3bfbd5ef",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "locked": true
+      },
+      "observed_state": {
+        "locked": true
+      },
+      "latency_ms": 308.61
+    },
+    {
+      "device_id": "fan-bath",
+      "control": "speed",
+      "value": 2,
+      "succeeded": true,
+      "command_id": "a3931528-69a5-4366-8be6-3efa83db3a3a",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "speed": 2
+      },
+      "observed_state": {
+        "speed": 2
+      },
+      "latency_ms": 377.58
+    },
+    {
+      "device_id": "fan-bed",
+      "control": "speed",
+      "value": 3,
+      "succeeded": true,
+      "command_id": "cb639974-b7cf-48c1-981f-afe1c1d6bec5",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "speed": 3
+      },
+      "observed_state": {
+        "speed": 3
+      },
+      "latency_ms": 308.44
+    },
+    {
+      "device_id": "fan-kitchen",
+      "control": "speed",
+      "value": 3,
+      "succeeded": true,
+      "command_id": "b1e6fee3-4567-4edb-bca4-967c2304cd46",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "speed": 3
+      },
+      "observed_state": {
+        "speed": 3
+      },
+      "latency_ms": 322.37
+    },
+    {
+      "device_id": "heater-bath",
+      "control": "power",
+      "value": true,
+      "succeeded": true,
+      "command_id": "a432e9a1-427a-4c98-9b9a-7944c50b7bc2",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "power": true,
+        "temperature": 42
+      },
+      "observed_state": {
+        "power": true,
+        "temperature": 42
+      },
+      "latency_ms": 394.66
+    },
+    {
+      "device_id": "heater-bath",
+      "control": "temperature",
+      "value": 45.0,
+      "succeeded": true,
+      "command_id": "52731593-1be5-47ac-bdf8-1c78f97c5f34",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "power": true,
+        "temperature": 45
+      },
+      "observed_state": {
+        "power": true,
+        "temperature": 45
+      },
+      "latency_ms": 379.52
+    },
+    {
+      "device_id": "heater-living",
+      "control": "power",
+      "value": true,
+      "succeeded": true,
+      "command_id": "8fe54019-babf-45c5-a2f7-de22d5be4b34",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "power": true,
+        "temperature": 24
+      },
+      "observed_state": {
+        "power": true,
+        "temperature": 24
+      },
+      "latency_ms": 314.47
+    },
+    {
+      "device_id": "heater-living",
+      "control": "temperature",
+      "value": 23.0,
+      "succeeded": true,
+      "command_id": "68fcbb58-8d9e-4925-8810-dfd3625acb57",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "power": true,
+        "temperature": 23
+      },
+      "observed_state": {
+        "power": true,
+        "temperature": 23
+      },
+      "latency_ms": 295.68
+    },
+    {
+      "device_id": "light-balcony",
+      "control": "power",
+      "value": true,
+      "succeeded": true,
+      "command_id": "d4a8f753-357b-4947-99c9-1245ee77f9ef",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "power": true
+      },
+      "observed_state": {
+        "power": true
+      },
+      "latency_ms": 281.01
+    },
+    {
+      "device_id": "light-bath",
+      "control": "power",
+      "value": true,
+      "succeeded": true,
+      "command_id": "65412778-8543-46b4-bd1a-dcfe3a9a2283",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "power": true
+      },
+      "observed_state": {
+        "power": true
+      },
+      "latency_ms": 301.01
+    },
+    {
+      "device_id": "light-bath-mirror",
+      "control": "power",
+      "value": true,
+      "succeeded": true,
+      "command_id": "611ae5d5-001d-471d-a955-ba4a10c30c06",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "power": true
+      },
+      "observed_state": {
+        "power": true
+      },
+      "latency_ms": 293.26
+    },
+    {
+      "device_id": "light-bed",
+      "control": "power",
+      "value": true,
+      "succeeded": true,
+      "command_id": "7723ba66-4211-4c29-b157-f63f71ebdc8a",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "power": true
+      },
+      "observed_state": {
+        "power": true
+      },
+      "latency_ms": 305.41
+    },
+    {
+      "device_id": "light-bed-2",
+      "control": "power",
+      "value": true,
+      "succeeded": true,
+      "command_id": "cca46b85-ba91-4c9b-9e1f-88f3f5299299",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "power": true
+      },
+      "observed_state": {
+        "power": true
+      },
+      "latency_ms": 343.65
+    },
+    {
+      "device_id": "light-kitchen",
+      "control": "power",
+      "value": true,
+      "succeeded": true,
+      "command_id": "661dd293-4ca7-4410-b289-1f544cc0d118",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "power": true
+      },
+      "observed_state": {
+        "power": true
+      },
+      "latency_ms": 347.97
+    },
+    {
+      "device_id": "light-living",
+      "control": "power",
+      "value": true,
+      "succeeded": true,
+      "command_id": "ab3f7a83-c8b7-4165-824c-853a9a978399",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "power": true,
+        "brightness": 60
+      },
+      "observed_state": {
+        "power": true,
+        "brightness": 60
+      },
+      "latency_ms": 357.84
+    },
+    {
+      "device_id": "light-living",
+      "control": "brightness",
+      "value": 50.5,
+      "succeeded": true,
+      "command_id": "5ac4e0f3-d559-4030-a026-755f0836ed46",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "power": true,
+        "brightness": 50.5
+      },
+      "observed_state": {
+        "power": true,
+        "brightness": 50.5
+      },
+      "latency_ms": 458.82
+    },
+    {
+      "device_id": "light-living-3",
+      "control": "power",
+      "value": true,
+      "succeeded": true,
+      "command_id": "27c15fc8-51ba-4597-8d09-5d408a4a5e68",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "power": true
+      },
+      "observed_state": {
+        "power": true
+      },
+      "latency_ms": 289.28
+    },
+    {
+      "device_id": "light-living-5",
+      "control": "power",
+      "value": true,
+      "succeeded": true,
+      "command_id": "48bea4f6-0e87-4a19-810b-d04404aad598",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "power": true,
+        "brightness": 60
+      },
+      "observed_state": {
+        "power": true,
+        "brightness": 60
+      },
+      "latency_ms": 316.89
+    },
+    {
+      "device_id": "light-living-5",
+      "control": "brightness",
+      "value": 50.5,
+      "succeeded": true,
+      "command_id": "c86e4bde-d7b9-49c3-ac20-cd09d501e2ed",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "power": true,
+        "brightness": 50.5
+      },
+      "observed_state": {
+        "power": true,
+        "brightness": 50.5
+      },
+      "latency_ms": 297.5
+    },
+    {
+      "device_id": "light-living-6",
+      "control": "power",
+      "value": true,
+      "succeeded": true,
+      "command_id": "4bd8a861-1f09-4a48-bdc7-95fa063ffdff",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "power": true,
+        "brightness": 60
+      },
+      "observed_state": {
+        "power": true,
+        "brightness": 60
+      },
+      "latency_ms": 312.3
+    },
+    {
+      "device_id": "light-living-6",
+      "control": "brightness",
+      "value": 50.5,
+      "succeeded": true,
+      "command_id": "0f74ae94-a8d4-4246-9fd6-dbd7787fa902",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "power": true,
+        "brightness": 50.5
+      },
+      "observed_state": {
+        "power": true,
+        "brightness": 50.5
+      },
+      "latency_ms": 320.23
+    },
+    {
+      "device_id": "light-living-7",
+      "control": "power",
+      "value": true,
+      "succeeded": true,
+      "command_id": "1cf76ec3-fd96-4e70-8789-5592e0185df7",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "power": true,
+        "brightness": 60
+      },
+      "observed_state": {
+        "power": true,
+        "brightness": 60
+      },
+      "latency_ms": 319.87
+    },
+    {
+      "device_id": "light-living-7",
+      "control": "brightness",
+      "value": 50.5,
+      "succeeded": true,
+      "command_id": "d70051ad-48b2-4e06-879a-d6101ec011f4",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "power": true,
+        "brightness": 50.5
+      },
+      "observed_state": {
+        "power": true,
+        "brightness": 50.5
+      },
+      "latency_ms": 302.94
+    },
+    {
+      "device_id": "light-living-8",
+      "control": "power",
+      "value": true,
+      "succeeded": true,
+      "command_id": "2c369a68-53ac-4551-b80f-db997cbdc5d7",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "power": true,
+        "brightness": 60
+      },
+      "observed_state": {
+        "power": true,
+        "brightness": 60
+      },
+      "latency_ms": 355.12
+    },
+    {
+      "device_id": "light-living-8",
+      "control": "brightness",
+      "value": 50.5,
+      "succeeded": true,
+      "command_id": "a05ef6dd-c7bf-4ef3-829f-7f256a17b82b",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "power": true,
+        "brightness": 50.5
+      },
+      "observed_state": {
+        "power": true,
+        "brightness": 50.5
+      },
+      "latency_ms": 307.36
+    },
+    {
+      "device_id": "light-office",
+      "control": "power",
+      "value": true,
+      "succeeded": true,
+      "command_id": "facf0a73-e4cb-42ff-8e9f-108b8c959581",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "power": true,
+        "brightness": 80
+      },
+      "observed_state": {
+        "power": true,
+        "brightness": 80
+      },
+      "latency_ms": 327.69
+    },
+    {
+      "device_id": "light-office",
+      "control": "brightness",
+      "value": 50.5,
+      "succeeded": true,
+      "command_id": "3e76297a-50a9-492c-803c-e63003bb5800",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "power": true,
+        "brightness": 50.5
+      },
+      "observed_state": {
+        "power": true,
+        "brightness": 50.5
+      },
+      "latency_ms": 411.25
+    },
+    {
+      "device_id": "plug-kitchen",
+      "control": "power",
+      "value": true,
+      "succeeded": true,
+      "command_id": "7979523c-f555-425d-8081-3281da2967e3",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "power": true
+      },
+      "observed_state": {
+        "power": true
+      },
+      "latency_ms": 334.95
+    },
+    {
+      "device_id": "plug-office",
+      "control": "power",
+      "value": true,
+      "succeeded": true,
+      "command_id": "4e3cb7c1-e6dc-45c9-a9cb-c76ea2d1d248",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "power": true
+      },
+      "observed_state": {
+        "power": true
+      },
+      "latency_ms": 308.61
+    },
+    {
+      "device_id": "speaker-living",
+      "control": "power",
+      "value": true,
+      "succeeded": true,
+      "command_id": "7643f4b1-586d-436a-994a-92aae443bf40",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "power": true,
+        "volume": 35
+      },
+      "observed_state": {
+        "power": true,
+        "volume": 35
+      },
+      "latency_ms": 320.27
+    },
+    {
+      "device_id": "speaker-living",
+      "control": "volume",
+      "value": 50.0,
+      "succeeded": true,
+      "command_id": "a48145b3-0751-4232-b371-00b3e425f024",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "power": true,
+        "volume": 50
+      },
+      "observed_state": {
+        "power": true,
+        "volume": 50
+      },
+      "latency_ms": 303.61
+    },
+    {
+      "device_id": "tv-living",
+      "control": "power",
+      "value": true,
+      "succeeded": true,
+      "command_id": "b28af8d0-a5e4-4b20-9fe2-92a8d50ab505",
+      "ack_status": "succeeded",
+      "expected_state": {
+        "power": true
+      },
+      "observed_state": {
+        "power": true
+      },
+      "latency_ms": 321.63
+    }
+  ]
+}

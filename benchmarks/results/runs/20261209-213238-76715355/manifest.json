@@ -1,0 +1,59 @@
+{
+  "version": "benchmark-pipeline-v1",
+  "run_id": "20261209-213238-76715355",
+  "date": "2026-12-09",
+  "started_at": "2026-12-09T14:32:38.624070+00:00",
+  "finished_at": "2026-12-09T14:32:39.351918+00:00",
+  "run_directory": "I:\\MinhDuc\\Coding\\Final Year Project\\Project\\homate-agent\\benchmarks\\results\\runs\\20261209-213238-76715355",
+  "mode": "replay",
+  "status": "completed",
+  "selected_components": [
+    "agent",
+    "rag",
+    "voice",
+    "mqtt"
+  ],
+  "stages": {
+    "agent_score": {
+      "status": "completed",
+      "mode": "replay"
+    },
+    "rag": {
+      "status": "completed",
+      "mode": "replay"
+    },
+    "voice_latency": {
+      "status": "completed",
+      "mode": "replay"
+    },
+    "voice": {
+      "status": "completed",
+      "mode": "replay"
+    },
+    "mqtt": {
+      "status": "completed",
+      "mode": "replay"
+    }
+  },
+  "warnings": [
+    "Replay: thời gian run là lúc tính lại; observations và phiên bản judge giữ từ phép đo cũ, không phải đo mới."
+  ],
+  "settings": {
+    "repeats": 1,
+    "concurrency": 2,
+    "voice_repeats": 3,
+    "agent_only": null,
+    "kws": "auto"
+  },
+  "input_sha256": {
+    "cases.json": "c34733fe01412005a8a3b41679ce341564cbd1f71fd4404d6b35f07e94e5eb64",
+    "gold.json": "cf65b69ffb42e708fc2f3918d6eeeabde2c445b89443287f0c7767bf04171823",
+    "rag-cases.json": "7bb02d61522764e4aae4c718690c53234365ca356dc719d3daaf6cefc10e93d8",
+    "voice-cases.json": "79f552e932366b44cacae22ad7b34470465846ff2edb3e7854f8262441c7aab4"
+  },
+  "replayed_from": {
+    "run_id": "pipeline-import-b0c098a5",
+    "manifest_sha256": "bf6dcf24f7365ea2e433a6858371b4fb72a54904a91f8c26fb095cf4e732dad6",
+    "original_mode": "imported_historical_observations"
+  }
+}

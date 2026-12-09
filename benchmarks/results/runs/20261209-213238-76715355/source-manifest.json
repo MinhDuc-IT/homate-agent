@@ -1,0 +1,54 @@
+{
+  "version": "historical-component-import-v1",
+  "run_id": "pipeline-import-b0c098a5",
+  "mode": "imported_historical_observations",
+  "selected_components": [
+    "agent",
+    "rag",
+    "voice",
+    "mqtt"
+  ],
+  "note": "Existing observations from retained experiments, not a new live run.",
+  "source_files": {
+    "cases.json": {
+      "path": "benchmarks/cases-v3.json",
+      "sha256": "c34733fe01412005a8a3b41679ce341564cbd1f71fd4404d6b35f07e94e5eb64"
+    },
+    "gold.json": {
+      "path": "benchmarks/metric-gold-v3.json",
+      "sha256": "cf65b69ffb42e708fc2f3918d6eeeabde2c445b89443287f0c7767bf04171823"
+    },
+    "rag-cases.json": {
+      "path": "benchmarks/rag-cases.json",
+      "sha256": "7bb02d61522764e4aae4c718690c53234365ca356dc719d3daaf6cefc10e93d8"
+    },
+    "voice-cases.json": {
+      "path": "benchmarks/voice-cases.json",
+      "sha256": "79f552e932366b44cacae22ad7b34470465846ff2edb3e7854f8262441c7aab4"
+    },
+    "agent-observations.json": {
+      "path": "benchmarks/results/fixes-2026-12-08/planning-after.json",
+      "sha256": "028b00fe139b8dbc986b351cf09e9d3d70ee8f7982f57c6b6cfabf2e7b499879"
+    },
+    "judge-observations.json": {
+      "path": "benchmarks/results/fixes-2026-12-08/clarification-after.json",
+      "sha256": "87f5fcee571157ae521def666e6146fbc97d75183ff0e079ae140cbf6b99274d"
+    },
+    "rag-observations.json": {
+      "path": "benchmarks/results/fixes-2026-12-08/rag-after.json",
+      "sha256": "41ca6602169d12a174665a0016bab3c2a1493bed1b1a566ebd4596f231e6db10"
+    },
+    "voice-observations.json": {
+      "path": "benchmarks/results/voice-metrics-2026-12-08.json",
+      "sha256": "a51aada461ec48cd8af67a5ebd7e335b9bee35b48f9db9a26c409532a83d7c26"
+    },
+    "latency-observations.json": {
+      "path": "benchmarks/results/fixes-2026-12-08/voice-after-observations.json",
+      "sha256": "3b20287e1b5a3b6c9ba648598e2996157ba64df467f188c5d7fa98a9098cc78b"
+    },
+    "mqtt-observations.json": {
+      "path": "benchmarks/results/mqtt-execution-2026-12-08.json",
+      "sha256": "4c3a0aaf149216586ac02ce90f77120133025e33ea78bdff3b818d3811e5dd72"
+    }
+  }
+}

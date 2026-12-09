@@ -1,0 +1,230 @@
+{
+  "version": "voice-component-metrics-v1",
+  "measured_at": "2026-12-07T16:50:44.422118+00:00",
+  "speech": {
+    "metrics": {
+      "word_error_rate": {
+        "value": 0.09090909090909091,
+        "numerator": 7,
+        "denominator": 77,
+        "scope": "synthetic TTS -> deployed STT; NFC/lowercase/punctuation normalization, no number rewriting",
+        "status": "measured"
+      },
+      "successful_samples": 12,
+      "total_samples": 12,
+      "errors": 0
+    },
+    "samples": [
+      {
+        "id": "speech-01",
+        "reference": "Xin chào bạn",
+        "origin": "local TTS synthetic speech",
+        "audio_sha256": "d6163bb930381266cfa3b7afff98647424a6eaee7bd406a508948b1416760bd5",
+        "transcript": "XIN CHÀO BẠN",
+        "stt_http_ms": 5680.43
+      },
+      {
+        "id": "speech-02",
+        "reference": "Nhà có những thiết bị nào",
+        "origin": "local TTS synthetic speech",
+        "audio_sha256": "d83b4064239b14b6fba563c1256ed88e8a845e2403ddcf468e723991614798a9",
+        "transcript": "NHÀ CÓ NHỮNG THIẾT BỊ NÀO",
+        "stt_http_ms": 187.75
+      },
+      {
+        "id": "speech-03",
+        "reference": "Điều hòa phòng khách đang đặt bao nhiêu độ",
+        "origin": "local TTS synthetic speech",
+        "audio_sha256": "1ef1656f50a098da6c61d29238715e349ee32a6b8f21e7de45324eb9da2ea04c",
+        "transcript": "ĐIỀU HÒA PHÒNG KHÁCH ĐANG ĐẶT BAO NHIÊU ĐỘ",
+        "stt_http_ms": 228.38
+      },
+      {
+        "id": "speech-04",
+        "reference": "Còn phòng ngủ thì sao",
+        "origin": "local TTS synthetic speech",
+        "audio_sha256": "7299090e135e5b927dbd17a72dd55dc6dabaf2983811c881c192c1aaa7e186ec",
+        "transcript": "CÒN PHÒNG NGỦ THÌ SAO",
+        "stt_http_ms": 187.79
+      },
+      {
+        "id": "speech-05",
+        "reference": "Giảm nó xuống hai độ",
+        "origin": "local TTS synthetic speech",
+        "audio_sha256": "cd46cc857434e67fcc623bde2f59451ff2a1e6a7b375aad57eba46fd2c841f4b",
+        "transcript": "GIẢM NÓ XUỐNG HAI ĐỘ",
+        "stt_http_ms": 154.24
+      },
+      {
+        "id": "speech-06",
+        "reference": "Bật đèn bếp giúp tôi",
+        "origin": "local TTS synthetic speech",
+        "audio_sha256": "14b195f87fac88e238798d455a424b13dee19f0e9352dfe6c1b2da38268d4c0c",
+        "transcript": "BẬT ĐÈN BIẾT GIÚP TÔI",
+        "stt_http_ms": 148.48
+      },
+      {
+        "id": "speech-07",
+        "reference": "Không phải phòng khách mà là phòng ngủ",
+        "origin": "local TTS synthetic speech",
+        "audio_sha256": "ae0b8b8a2f3c7d497d81935658dc944bb31cd0789b2bc9549fa84b2d90cd3846",
+        "transcript": "KHÔNG PHẢI PHÒNG KHÁCH MÀ LÀ PHÒNG NGỦ",
+        "stt_http_ms": 166.76
+      },
+      {
+        "id": "speech-08",
+        "reference": "Thôi hủy yêu cầu lúc nãy đi",
+        "origin": "local TTS synthetic speech",
+        "audio_sha256": "716f8dc868749716848da935d53b1da54af0791c2983995b2b76cd8e078518c8",
+        "transcript": "PHONG THỦY YÊU CẦU LÚC NÃY ĐI",
+        "stt_http_ms": 300.81
+      },
+      {
+        "id": "speech-09",
+        "reference": "Đóng rèm phòng khách lại",
+        "origin": "local TTS synthetic speech",
+        "audio_sha256": "6d220497e0c8e727eab3a56dfd65685e6851bf9bb14d932e8fed6162f4454a63",
+        "transcript": "ĐÓNG XEM PHÒNG KHÁCH LẠNH",
+        "stt_http_ms": 188.64
+      },
+      {
+        "id": "speech-10",
+        "reference": "Loa phòng khách nhỏ đi một chút",
+        "origin": "local TTS synthetic speech",
+        "audio_sha256": "59c0982745dcae324a28d5537dbd7757d3dc57633b43719c7ad7bcf20ca76ef8",
+        "transcript": "LO PHÒNG KHÁCH NHỎ ĐI MỘT CHÚT",
+        "stt_http_ms": 143.15
+      },
+      {
+        "id": "speech-11",
+        "reference": "Hôm nay nhà mình dùng bao nhiêu điện",
+        "origin": "local TTS synthetic speech",
+        "audio_sha256": "ebd8d46afb6f836c2583d9053da630d8dd67c44a66493415cedbfc3baee68ea5",
+        "transcript": "HÔM NAY NHÀ MÌNH DÙNG BAO NHIÊU ĐIỆN",
+        "stt_http_ms": 129.14
+      },
+      {
+        "id": "speech-12",
+        "reference": "Đặt điều hòa phòng ngủ hai mươi sáu độ",
+        "origin": "local TTS synthetic speech",
+        "audio_sha256": "e58c7f9d6316912a231a3e304642fcf4d056d8a86d6ece47592bbc57846df88d",
+        "transcript": "ĐÃ ĐIỀU HÒA PHÒNG NGỦ HAI MƯƠI SÁU ĐỘ",
+        "stt_http_ms": 248.5
+      }
+    ]
+  },
+  "kws": {
+    "metrics": {
+      "false_accept_rate": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 4,
+        "scope": "negative synthetic clips, per-clip; not false accepts/hour",
+        "status": "measured"
+      },
+      "false_reject_rate": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 2,
+        "scope": "positive synthetic clips",
+        "status": "measured"
+      },
+      "valid_samples": 6,
+      "total_samples": 6,
+      "errors": 0
+    },
+    "samples": [
+      {
+        "path": ".work/Friday-David.wav",
+        "positive": true,
+        "origin": "synthetic local English voice clip",
+        "audio_sha256": "b505c4c0fff9b435aff52c07083dab2016987749d4c980c21b7f03fe110aead4",
+        "end_sample": 17920,
+        "detected": true
+      },
+      {
+        "path": ".work/Friday-Zira.wav",
+        "positive": true,
+        "origin": "synthetic local English voice clip",
+        "audio_sha256": "6ab727235ce1edf5691cc15ea47fbe6162cc7dac3f0a8caa602572d34a354dc0",
+        "end_sample": 17920,
+        "detected": true
+      },
+      {
+        "path": ".work/Monday-David.wav",
+        "positive": false,
+        "origin": "synthetic local English voice clip",
+        "audio_sha256": "98907b8d4419e19727687642a779e95bb64213a66ef4d572e3c8e33b99cec361",
+        "detected": false
+      },
+      {
+        "path": ".work/Monday-Zira.wav",
+        "positive": false,
+        "origin": "synthetic local English voice clip",
+        "audio_sha256": "8cf0721e723b406ae4bb952468b70ecdc7ebf2d7c888c06e52b2902e6ba605a1",
+        "detected": false
+      },
+      {
+        "path": ".work/ready-David.wav",
+        "positive": false,
+        "origin": "synthetic local English voice clip",
+        "audio_sha256": "ae41f21521b2dd91c14da84c2abf9dfc91838b29c973c4b2e6f6da75d974324b",
+        "detected": false
+      },
+      {
+        "path": ".work/ready-Zira.wav",
+        "positive": false,
+        "origin": "synthetic local English voice clip",
+        "audio_sha256": "4d8d27e9ce0d73de1e5b42ee824aef3f024171859ff84b70bac518fb3034ac47",
+        "detected": false
+      }
+    ]
+  },
+  "human_audio_wer": {
+    "value": null,
+    "status": "not_measured",
+    "reason": "No consented, transcribed human speech corpus supplied"
+  },
+  "latency": {
+    "first_meaningful_audio_ready": {
+      "p50_ms": 3083,
+      "p95_ms": 8470,
+      "samples": 8,
+      "scope": "conditional on agent completion telemetry; semantic answer correctness not scored"
+    },
+    "first_result_or_error_audio_ready": {
+      "p50_ms": 3098,
+      "p95_ms": 51736,
+      "samples": 9
+    },
+    "first_any_audio_ready": {
+      "p50_ms": 3089,
+      "p95_ms": 3116,
+      "samples": 9
+    },
+    "completion_ready": {
+      "p50_ms": 3303,
+      "p95_ms": 51913,
+      "samples": 9
+    },
+    "agent_incomplete_rate": {
+      "value": 0.1111111111111111,
+      "numerator": 1,
+      "denominator": 9,
+      "scope": "read-only unique voice turns missing agent completion telemetry; includes fallback; not semantic task success",
+      "status": "measured"
+    },
+    "scope": "utterance.end -> received server audio; excludes capture/VAD, browser playback and audible completion",
+    "perceived_speech_end_to_play": {
+      "value": null,
+      "status": "not_measured",
+      "reason": "Requires browser microphone/playback timestamps"
+    },
+    "barge_in_success_rate": {
+      "value": null,
+      "status": "not_measured",
+      "reason": "Requires timed interruption trials and observed playback cancellation"
+    }
+  },
+  "latency_source_sha256": "a0471fcb96eb4d79f8ff4fd7e54dc90e67d1014b81f9abac18af18c12a7f6aa8"
+}

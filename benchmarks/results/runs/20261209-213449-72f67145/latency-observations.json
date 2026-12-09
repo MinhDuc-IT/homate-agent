@@ -1,0 +1,856 @@
+{
+  "base": "http://127.0.0.1:5173",
+  "summary": {
+    "greeting": {
+      "samples": 3,
+      "failed": 0,
+      "median_ms": {
+        "stt_ms": 260,
+        "agent_ms": 9946,
+        "tts_ms": 10,
+        "reply_ready_ms": 11447,
+        "audio_ready_ms": 11451,
+        "with_vad_estimate_ms": 12151,
+        "other_ms": 9
+      }
+    },
+    "device_read": {
+      "samples": 3,
+      "failed": 0,
+      "median_ms": {
+        "stt_ms": 150,
+        "agent_ms": 9377,
+        "tts_ms": 13,
+        "reply_ready_ms": 9512,
+        "audio_ready_ms": 9527,
+        "with_vad_estimate_ms": 10227,
+        "other_ms": 8
+      }
+    },
+    "context_followup": {
+      "samples": 3,
+      "failed": 0,
+      "median_ms": {
+        "stt_ms": 133,
+        "agent_ms": 5443,
+        "tts_ms": 14,
+        "reply_ready_ms": 5650,
+        "audio_ready_ms": 5666,
+        "with_vad_estimate_ms": 6366,
+        "other_ms": 76
+      }
+    }
+  },
+  "samples": [
+    {
+      "case": "greeting",
+      "repeat": 1,
+      "turn_id": "1bc29365-b0c2-49bd-ab05-c6b9fc83def9",
+      "input": "Xin chào HomeMate.",
+      "first_any_audio_ms": 4025,
+      "progress_audio_ms": 4025,
+      "transcript": "XIN CHÀO HOA",
+      "agent_events": [
+        {
+          "category": "tool",
+          "name": "get_home_snapshot",
+          "ms": 632.44,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "load_dialogue",
+          "ms": 1339.9,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "start_turn",
+          "ms": 4.4,
+          "status": "ok"
+        },
+        {
+          "category": "llm_stream",
+          "name": "first_delta",
+          "ms": 3761.68,
+          "status": "ok"
+        },
+        {
+          "category": "llm_stream",
+          "name": "receive_complete",
+          "ms": 4746.06,
+          "status": "ok"
+        },
+        {
+          "category": "llm",
+          "name": "complete",
+          "ms": 4749.72,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "reason",
+          "ms": 4749.86,
+          "status": "ok"
+        },
+        {
+          "category": "tool",
+          "name": "finish_voice_turn",
+          "ms": 0.6,
+          "status": "success"
+        },
+        {
+          "category": "node",
+          "name": "run_tools",
+          "ms": 1.01,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "finish",
+          "ms": 2.92,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "commit",
+          "ms": 747.94,
+          "status": "ok"
+        }
+      ],
+      "reply": "Chào bạn! Bạn cần giúp gì hôm nay?",
+      "reply_ready_ms": 23001,
+      "tts_prepared": true,
+      "tts_first_ms": 1,
+      "audio_ready_ms": 23006,
+      "last_audio_ready_ms": 23759,
+      "reply_audio_ms": 1648,
+      "tts_ms": 755,
+      "stt_ms": 16055,
+      "agent_ms": 6910,
+      "agent_completed": true,
+      "with_vad_estimate_ms": 23706,
+      "other_ms": 39
+    },
+    {
+      "case": "device_read",
+      "repeat": 1,
+      "turn_id": "807a45d6-bd7d-463e-b633-f1a5fe1ff376",
+      "input": "Điều hòa phòng khách đang đặt bao nhiêu độ?",
+      "transcript": "ĐIỀU HÒA PHÒNG KHÁCH ĐANG ĐẶT BAO NHIÊU ĐỘ",
+      "first_any_audio_ms": 3247,
+      "progress_audio_ms": 3247,
+      "agent_events": [
+        {
+          "category": "tool",
+          "name": "get_home_snapshot",
+          "ms": 415.46,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "load_dialogue",
+          "ms": 721.14,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "start_turn",
+          "ms": 10.78,
+          "status": "ok"
+        },
+        {
+          "category": "llm_stream",
+          "name": "first_delta",
+          "ms": 7113.01,
+          "status": "ok"
+        },
+        {
+          "category": "llm_stream",
+          "name": "receive_complete",
+          "ms": 8328.96,
+          "status": "ok"
+        },
+        {
+          "category": "llm",
+          "name": "complete",
+          "ms": 8329.63,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "reason",
+          "ms": 8329.8,
+          "status": "ok"
+        },
+        {
+          "category": "tool",
+          "name": "finish_voice_turn",
+          "ms": 0.69,
+          "status": "success"
+        },
+        {
+          "category": "node",
+          "name": "run_tools",
+          "ms": 0.93,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "finish",
+          "ms": 1.77,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "commit",
+          "ms": 390.72,
+          "status": "ok"
+        }
+      ],
+      "reply": "Điều hòa phòng khách đang đặt 23°C.",
+      "reply_ready_ms": 10057,
+      "tts_prepared": true,
+      "tts_first_ms": 1,
+      "audio_ready_ms": 10084,
+      "last_audio_ready_ms": 10084,
+      "reply_audio_ms": 2067,
+      "tts_ms": 21,
+      "stt_ms": 541,
+      "agent_ms": 9510,
+      "agent_completed": true,
+      "with_vad_estimate_ms": 10784,
+      "other_ms": 12
+    },
+    {
+      "case": "context_followup",
+      "repeat": 1,
+      "turn_id": "b8b1acce-1931-4f6b-aa24-d249e48b5cb0",
+      "input": "Còn phòng ngủ thì sao?",
+      "transcript": "CÒN PHÒNG NGỦ THÌ SAO",
+      "first_any_audio_ms": 3676,
+      "progress_audio_ms": 3676,
+      "agent_events": [
+        {
+          "category": "tool",
+          "name": "get_home_snapshot",
+          "ms": 324.6,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "load_dialogue",
+          "ms": 535.45,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "start_turn",
+          "ms": 5.41,
+          "status": "ok"
+        },
+        {
+          "category": "llm_stream",
+          "name": "first_delta",
+          "ms": 2630.11,
+          "status": "ok"
+        },
+        {
+          "category": "llm_stream",
+          "name": "receive_complete",
+          "ms": 3379.37,
+          "status": "ok"
+        },
+        {
+          "category": "llm",
+          "name": "complete",
+          "ms": 3379.96,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "reason",
+          "ms": 3380.08,
+          "status": "ok"
+        },
+        {
+          "category": "tool",
+          "name": "finish_voice_turn",
+          "ms": 0.47,
+          "status": "success"
+        },
+        {
+          "category": "node",
+          "name": "run_tools",
+          "ms": 0.85,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "finish",
+          "ms": 1.4,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "commit",
+          "ms": 483.84,
+          "status": "ok"
+        }
+      ],
+      "reply": "Điều hòa phòng ngủ đang đặt 22°C.",
+      "reply_ready_ms": 4742,
+      "tts_prepared": true,
+      "tts_first_ms": 1,
+      "audio_ready_ms": 4777,
+      "last_audio_ready_ms": 4777,
+      "reply_audio_ms": 2009,
+      "tts_ms": 29,
+      "stt_ms": 168,
+      "agent_ms": 4435,
+      "agent_completed": true,
+      "with_vad_estimate_ms": 5477,
+      "other_ms": 145
+    },
+    {
+      "case": "greeting",
+      "repeat": 2,
+      "turn_id": "9ae83f2d-3e47-4de3-b8b4-be77330ae1e9",
+      "input": "Xin chào HomeMate.",
+      "transcript": "XIN CHÀO HOA",
+      "first_any_audio_ms": 3904,
+      "progress_audio_ms": 3904,
+      "agent_events": [
+        {
+          "category": "tool",
+          "name": "get_home_snapshot",
+          "ms": 353.24,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "load_dialogue",
+          "ms": 541.69,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "start_turn",
+          "ms": 4.13,
+          "status": "ok"
+        },
+        {
+          "category": "llm_stream",
+          "name": "first_delta",
+          "ms": 9483.1,
+          "status": "ok"
+        },
+        {
+          "category": "llm_stream",
+          "name": "receive_complete",
+          "ms": 10470.34,
+          "status": "ok"
+        },
+        {
+          "category": "llm",
+          "name": "complete",
+          "ms": 10470.78,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "reason",
+          "ms": 10472.96,
+          "status": "ok"
+        },
+        {
+          "category": "tool",
+          "name": "finish_voice_turn",
+          "ms": 0.23,
+          "status": "success"
+        },
+        {
+          "category": "node",
+          "name": "run_tools",
+          "ms": 0.35,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "finish",
+          "ms": 0.44,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "commit",
+          "ms": 136.03,
+          "status": "ok"
+        }
+      ],
+      "reply": "Chào bạn!",
+      "reply_ready_ms": 11447,
+      "tts_prepared": true,
+      "tts_first_ms": 0,
+      "audio_ready_ms": 11451,
+      "last_audio_ready_ms": 11451,
+      "reply_audio_ms": 383,
+      "tts_ms": 3,
+      "stt_ms": 260,
+      "agent_ms": 11179,
+      "agent_completed": true,
+      "with_vad_estimate_ms": 12151,
+      "other_ms": 9
+    },
+    {
+      "case": "device_read",
+      "repeat": 2,
+      "turn_id": "1f08e539-b9c0-4ca7-a069-80658cfbbc77",
+      "input": "Điều hòa phòng khách đang đặt bao nhiêu độ?",
+      "transcript": "ĐIỀU HÒA PHÒNG KHÁCH ĐANG ĐẶT BAO NHIÊU ĐỘ",
+      "first_any_audio_ms": 3101,
+      "progress_audio_ms": 3101,
+      "agent_events": [
+        {
+          "category": "tool",
+          "name": "get_home_snapshot",
+          "ms": 174.39,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "load_dialogue",
+          "ms": 290.2,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "start_turn",
+          "ms": 1.54,
+          "status": "ok"
+        },
+        {
+          "category": "llm_stream",
+          "name": "first_delta",
+          "ms": 5064.26,
+          "status": "ok"
+        },
+        {
+          "category": "llm_stream",
+          "name": "receive_complete",
+          "ms": 6121.94,
+          "status": "ok"
+        },
+        {
+          "category": "llm",
+          "name": "complete",
+          "ms": 6122.17,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "reason",
+          "ms": 6122.23,
+          "status": "ok"
+        },
+        {
+          "category": "tool",
+          "name": "finish_voice_turn",
+          "ms": 0.15,
+          "status": "success"
+        },
+        {
+          "category": "node",
+          "name": "run_tools",
+          "ms": 0.23,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "finish",
+          "ms": 0.35,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "commit",
+          "ms": 101.54,
+          "status": "ok"
+        }
+      ],
+      "reply": "Điều hòa phòng khách đang đặt 23°C.",
+      "reply_ready_ms": 6679,
+      "tts_prepared": true,
+      "tts_first_ms": 0,
+      "audio_ready_ms": 6686,
+      "last_audio_ready_ms": 6686,
+      "reply_audio_ms": 2055,
+      "tts_ms": 6,
+      "stt_ms": 150,
+      "agent_ms": 6524,
+      "agent_completed": true,
+      "with_vad_estimate_ms": 7386,
+      "other_ms": 6
+    },
+    {
+      "case": "context_followup",
+      "repeat": 2,
+      "turn_id": "38a29669-9a25-4bf4-b21a-fca064b886b3",
+      "input": "Còn phòng ngủ thì sao?",
+      "transcript": "CÒN PHÒNG NGỦ THÌ SAO",
+      "first_any_audio_ms": 3069,
+      "progress_audio_ms": 3069,
+      "agent_events": [
+        {
+          "category": "tool",
+          "name": "get_home_snapshot",
+          "ms": 126.9,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "load_dialogue",
+          "ms": 201.81,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "start_turn",
+          "ms": 1.36,
+          "status": "ok"
+        },
+        {
+          "category": "llm_stream",
+          "name": "first_delta",
+          "ms": 6323.05,
+          "status": "ok"
+        },
+        {
+          "category": "llm_stream",
+          "name": "receive_complete",
+          "ms": 7565.97,
+          "status": "ok"
+        },
+        {
+          "category": "llm",
+          "name": "complete",
+          "ms": 7566.56,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "reason",
+          "ms": 7566.63,
+          "status": "ok"
+        },
+        {
+          "category": "tool",
+          "name": "finish_voice_turn",
+          "ms": 1.95,
+          "status": "success"
+        },
+        {
+          "category": "node",
+          "name": "run_tools",
+          "ms": 3.09,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "finish",
+          "ms": 1.83,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "commit",
+          "ms": 126.82,
+          "status": "ok"
+        }
+      ],
+      "reply": "Điều hòa phòng ngủ đang đặt 22°C.",
+      "reply_ready_ms": 8048,
+      "tts_prepared": true,
+      "tts_first_ms": 0,
+      "audio_ready_ms": 8054,
+      "last_audio_ready_ms": 8054,
+      "reply_audio_ms": 1904,
+      "tts_ms": 5,
+      "stt_ms": 74,
+      "agent_ms": 7923,
+      "agent_completed": true,
+      "with_vad_estimate_ms": 8754,
+      "other_ms": 52
+    },
+    {
+      "case": "greeting",
+      "repeat": 3,
+      "turn_id": "5d43dca8-44c4-438d-85e3-d5dd60f7d379",
+      "input": "Xin chào HomeMate.",
+      "transcript": "XIN CHÀO HOA",
+      "first_any_audio_ms": 3085,
+      "progress_audio_ms": 3085,
+      "agent_events": [
+        {
+          "category": "tool",
+          "name": "get_home_snapshot",
+          "ms": 119.94,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "load_dialogue",
+          "ms": 192.93,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "start_turn",
+          "ms": 1.43,
+          "status": "ok"
+        },
+        {
+          "category": "llm_stream",
+          "name": "first_delta",
+          "ms": 8318.13,
+          "status": "ok"
+        },
+        {
+          "category": "llm_stream",
+          "name": "receive_complete",
+          "ms": 9566.23,
+          "status": "ok"
+        },
+        {
+          "category": "llm",
+          "name": "complete",
+          "ms": 9566.66,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "reason",
+          "ms": 9566.77,
+          "status": "ok"
+        },
+        {
+          "category": "tool",
+          "name": "finish_voice_turn",
+          "ms": 0.26,
+          "status": "success"
+        },
+        {
+          "category": "node",
+          "name": "run_tools",
+          "ms": 0.38,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "finish",
+          "ms": 0.99,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "commit",
+          "ms": 170.52,
+          "status": "ok"
+        }
+      ],
+      "reply": "Chào bạn, mình đây để giúp đỡ!",
+      "reply_ready_ms": 10034,
+      "tts_prepared": true,
+      "tts_first_ms": 1,
+      "audio_ready_ms": 10044,
+      "last_audio_ready_ms": 10044,
+      "reply_audio_ms": 1602,
+      "tts_ms": 10,
+      "stt_ms": 84,
+      "agent_ms": 9946,
+      "agent_completed": true,
+      "with_vad_estimate_ms": 10744,
+      "other_ms": 4
+    },
+    {
+      "case": "device_read",
+      "repeat": 3,
+      "turn_id": "1a2f94ad-7761-4a9d-999b-f54ce3e64a67",
+      "input": "Điều hòa phòng khách đang đặt bao nhiêu độ?",
+      "transcript": "ĐIỀU HÒA PHÒNG KHÁCH ĐANG ĐẶT BAO NHIÊU ĐỘ",
+      "first_any_audio_ms": 3146,
+      "progress_audio_ms": 3146,
+      "agent_events": [
+        {
+          "category": "tool",
+          "name": "get_home_snapshot",
+          "ms": 116.82,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "load_dialogue",
+          "ms": 204.31,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "start_turn",
+          "ms": 1.38,
+          "status": "ok"
+        },
+        {
+          "category": "llm_stream",
+          "name": "first_delta",
+          "ms": 7779.0,
+          "status": "ok"
+        },
+        {
+          "category": "llm_stream",
+          "name": "receive_complete",
+          "ms": 8728.33,
+          "status": "ok"
+        },
+        {
+          "category": "llm",
+          "name": "complete",
+          "ms": 8728.69,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "reason",
+          "ms": 8728.78,
+          "status": "ok"
+        },
+        {
+          "category": "tool",
+          "name": "finish_voice_turn",
+          "ms": 0.34,
+          "status": "success"
+        },
+        {
+          "category": "node",
+          "name": "run_tools",
+          "ms": 0.57,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "finish",
+          "ms": 5.25,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "commit",
+          "ms": 413.31,
+          "status": "ok"
+        }
+      ],
+      "reply": "Điều hòa phòng khách đang đặt 23°C.",
+      "reply_ready_ms": 9512,
+      "tts_prepared": true,
+      "tts_first_ms": 1,
+      "audio_ready_ms": 9527,
+      "last_audio_ready_ms": 9527,
+      "reply_audio_ms": 2020,
+      "tts_ms": 13,
+      "stt_ms": 129,
+      "agent_ms": 9377,
+      "agent_completed": true,
+      "with_vad_estimate_ms": 10227,
+      "other_ms": 8
+    },
+    {
+      "case": "context_followup",
+      "repeat": 3,
+      "turn_id": "66d02087-35be-4998-bb0c-04df6b8854f3",
+      "input": "Còn phòng ngủ thì sao?",
+      "transcript": "CÒN PHÒNG NGỦ THÌ SAO",
+      "first_any_audio_ms": 3177,
+      "progress_audio_ms": 3177,
+      "agent_events": [
+        {
+          "category": "tool",
+          "name": "get_home_snapshot",
+          "ms": 220.11,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "load_dialogue",
+          "ms": 334.58,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "start_turn",
+          "ms": 2.52,
+          "status": "ok"
+        },
+        {
+          "category": "llm_stream",
+          "name": "first_delta",
+          "ms": 3884.66,
+          "status": "ok"
+        },
+        {
+          "category": "llm_stream",
+          "name": "receive_complete",
+          "ms": 4842.09,
+          "status": "ok"
+        },
+        {
+          "category": "llm",
+          "name": "complete",
+          "ms": 4842.53,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "reason",
+          "ms": 4842.72,
+          "status": "ok"
+        },
+        {
+          "category": "tool",
+          "name": "finish_voice_turn",
+          "ms": 0.21,
+          "status": "success"
+        },
+        {
+          "category": "node",
+          "name": "run_tools",
+          "ms": 0.42,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "finish",
+          "ms": 0.88,
+          "status": "ok"
+        },
+        {
+          "category": "node",
+          "name": "commit",
+          "ms": 241.67,
+          "status": "ok"
+        }
+      ],
+      "reply": "Điều hòa phòng ngủ đang đặt 22°C.",
+      "reply_ready_ms": 5650,
+      "tts_prepared": true,
+      "tts_first_ms": 1,
+      "audio_ready_ms": 5666,
+      "last_audio_ready_ms": 5666,
+      "reply_audio_ms": 1985,
+      "tts_ms": 14,
+      "stt_ms": 133,
+      "agent_ms": 5443,
+      "agent_completed": true,
+      "with_vad_estimate_ms": 6366,
+      "other_ms": 76
+    }
+  ]
+}
