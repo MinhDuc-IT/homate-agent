@@ -6,6 +6,7 @@ from contextlib import contextmanager
 import hashlib
 import json
 import os
+from pathlib import Path
 import sys
 import time
 from uuid import uuid5, NAMESPACE_URL
@@ -16,6 +17,8 @@ from homate_rag.embedding.model import MODEL, DIMENSIONS
 from homate_rag.ingestion.chunking import split_document
 from homate_rag.indexing.connection import connect
 import homate_rag.indexing.pgvector as repository
+import homate_rag.retrieval.pipeline as retrieval_module
+import homate_rag.retrieval.ranking as ranking_module
 from homate_rag.retrieval.pipeline import RetrievalPipeline
 
 
@@ -64,7 +67,10 @@ def run(payload):
                 row.update(error=type(error).__name__,chunks=[])
             row['latency_ms']=round((time.perf_counter()-started)*1000,2)
             rows.append(row)
-        return {'scope':'isolated-production-RAG; temporary PostgreSQL tables, exact cosine search, real local embedding',
+        source_hash=hashlib.sha256(b''.join(Path(module.__file__).read_bytes()
+            for module in (repository,retrieval_module,ranking_module))).hexdigest()
+        return {'scope':'isolated-production-RAG; temporary PostgreSQL tables, dense + lexical candidates, BM25/RRF ranking, real local embedding',
+            'retrieval_source_sha256':source_hash,
             'model':MODEL,'dimensions':DIMENSIONS,'threshold':0.35,'chunk_count':len(corpus),
             'corpus':[{'filename':d['filename'],'sha256':d['sha256']} for d in documents],
             'indexing_vectors_measured':True,'query_model_warm':True,'k':payload['k'],'results':rows}

@@ -1,4 +1,5 @@
 import json
+import re
 from uuid import uuid4
 from psycopg.types.json import Jsonb
 from homate_rag.indexing.connection import connect
@@ -51,3 +52,20 @@ class PgVectorIndex:
                 ORDER BY c.embedding <=> %s::public.vector LIMIT %s''',
                 (json.dumps(vector),home_id,MODEL,device_id,device_id,json.dumps(vector),threshold,json.dumps(vector),limit)).fetchall()
             return rows
+
+    def search_text(self, home_id, query, device_id, limit):
+        # OR terms supply recall; ranking/fusion happens over the candidates.
+        # tsquery contains only tokenized words and is passed as a SQL parameter.
+        terms = sorted(set(re.findall(r'\w+', query.lower(), flags=re.UNICODE)))
+        if not terms: return []
+        expression = ' | '.join("'" + term + "'" for term in terms)
+        with connect(self.url) as conn:
+            return conn.execute('''SELECT c.id::text AS chunk_id, d.id::text AS document_id,
+                d.title, d.filename, c.ordinal, c.content, c.metadata,
+                ts_rank_cd(to_tsvector('simple',c.content),to_tsquery('simple',%s)) AS lexical_score
+                FROM chunks c JOIN documents d ON d.id=c.document_id
+                WHERE d.home_id=%s AND d.model=%s
+                AND (%s::text IS NULL OR EXISTS(SELECT 1 FROM document_devices dd WHERE dd.document_id=d.id AND dd.device_id=%s))
+                AND to_tsvector('simple',c.content) @@ to_tsquery('simple',%s)
+                ORDER BY lexical_score DESC, c.id LIMIT %s''',
+                (expression,home_id,MODEL,device_id,device_id,expression,limit)).fetchall()

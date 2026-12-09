@@ -8,6 +8,10 @@ Ngoài hướng dẫn mô phỏng trong `docs/knowledge/devices`, bộ [hồ sơ
 
 ## Cấu trúc theo luồng RAG
 
+Truy xuất kết hợp hai tập ứng viên cùng lọc `home_id`, model embedding và `device_id`: cosine pgvector (ngưỡng 0,35) và tìm từ PostgreSQL cấu hình `simple`. Mỗi nhánh lấy tối thiểu 40 ứng viên; hợp nhất theo chunk ID, xếp từ bằng BM25 và kết hợp thứ hạng dense/lexical bằng RRF. Tiêu đề Markdown và đoạn liên kết nguồn ít nội dung bị giảm ưu tiên, không bị xóa khỏi kho. Không có quy tắc riêng cho tên model hay câu benchmark; không cần nạp lại tài liệu hoặc đổi embedding.
+
+`score` vẫn là cosine nếu chunk xuất hiện trong nhánh dense; lexical-only có `score=null`. `retrieval_score` là điểm hợp nhất, `retrieval_method=hybrid_bm25_rrf`. Không dùng ngưỡng cosine để diễn giải điểm RRF. Nhánh từ hiện quét các đoạn đã lọc, chưa có GIN index; cần đo tải trước khi mở rộng kho lớn.
+
 ```text
 src/homate_rag/
 ├── ingestion/
