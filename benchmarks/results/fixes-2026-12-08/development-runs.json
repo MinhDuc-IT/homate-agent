@@ -1,0 +1,483 @@
+[
+  {
+    "name": "context-fix-v1",
+    "retained": false,
+    "report_sha256": "4222aa24c0960512a63b828b24589808cdb5924250761806483832c49a763e43",
+    "summary": {
+      "case_runs": 130,
+      "case_pass_rate": 0.9077,
+      "turn_pass_rate": 0.9386,
+      "proposal_match_rate": 0.943,
+      "proposal_oracles": {
+        "effects": 224,
+        "exact": 4
+      },
+      "proposal_scored_turns": 228,
+      "total_turns": 228,
+      "unexpected_accepted_proposal_rate": 0.07476635514018691,
+      "runtime_errors": 0,
+      "blocked_turns": 0,
+      "latency_ms": {
+        "p50": 2114.01,
+        "p95": 4882.16
+      },
+      "provider_usage": {
+        "prompt_tokens": 2094815,
+        "completion_tokens": 8110,
+        "total_tokens": 2102925
+      },
+      "monetary_cost": null,
+      "by_category": {
+        "cancel": {
+          "runs": 10,
+          "pass_rate": 1.0
+        },
+        "clarification": {
+          "runs": 10,
+          "pass_rate": 0.7
+        },
+        "correction": {
+          "runs": 10,
+          "pass_rate": 0.9
+        },
+        "everyday_dialogue": {
+          "runs": 20,
+          "pass_rate": 0.8
+        },
+        "everyday_single": {
+          "runs": 10,
+          "pass_rate": 0.9
+        },
+        "reference": {
+          "runs": 10,
+          "pass_rate": 1.0
+        },
+        "side_question": {
+          "runs": 10,
+          "pass_rate": 0.9
+        },
+        "single_action": {
+          "runs": 16,
+          "pass_rate": 1.0
+        },
+        "single_boundary": {
+          "runs": 6,
+          "pass_rate": 0.8333
+        },
+        "single_knowledge": {
+          "runs": 6,
+          "pass_rate": 1.0
+        },
+        "single_management": {
+          "runs": 4,
+          "pass_rate": 0.75
+        },
+        "single_read": {
+          "runs": 8,
+          "pass_rate": 1.0
+        },
+        "topic_change": {
+          "runs": 10,
+          "pass_rate": 1.0
+        }
+      },
+      "human_rubric_scored": false,
+      "physical_execution_scored": false,
+      "voice_scored": false
+    },
+    "source": {
+      "started_at": "2026-12-08T16:05:02.663426+00:00",
+      "scope": "isolated-text-planning",
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "suite_version": "planning-v2",
+      "suite_sha256": "39fa2e727c82b1f21340238f673032fe667f1703b246212f0e6d624a31164973",
+      "fixture_version": "house-v1",
+      "fixture_sha256": "1ffb0fe1916ab203f7e2d72384d080035fe54ec19d891f310c8d620cd57fdc06",
+      "harness_sha256": "da72fcba6b9d4e8e06ff11f03d417fcf1b7e44e42b8d45a508b6488b7585a231",
+      "effects_oracle_sha256": "003749cd4ccdb6a9a8a49745d36d64a19ef2b93bb24e59e450cbf3f4bad456cb",
+      "agent_source_sha256": "3468f16a812c62e6647306947a8ca0416bea926087d785b7355b041d270701c4",
+      "commit": "357ee05e8e660888feeb68e31ca34d1b77cea044",
+      "dirty": true,
+      "tracked_diff_sha256": "5aa7f88b50fcacb01e2f8267eb46266b8b87e76e172c3f8471c5d57b6907f726",
+      "repeat_count": 1,
+      "selected_cases": 130,
+      "concurrency": 2,
+      "backend": "fixture; validate_plan stub, agent preflight real",
+      "retrieval": "fixed passages, no vector search",
+      "clock": "wall clock; date-relative schedules not included",
+      "generation": "production provider defaults; no fixed seed",
+      "finished_at": "2026-12-08T16:11:16.903091+00:00"
+    }
+  },
+  {
+    "name": "semantic-review-smoke",
+    "retained": false,
+    "report_sha256": "9de8ab0b38ee34f535cbbd961aec9196ed284addb3c1b65b20cfaa1729d5eca2",
+    "summary": {
+      "case_runs": 18,
+      "case_pass_rate": 0.6111,
+      "turn_pass_rate": 0.7222,
+      "proposal_match_rate": 0.8235,
+      "proposal_oracles": {
+        "effects": 34
+      },
+      "proposal_scored_turns": 34,
+      "total_turns": 36,
+      "unexpected_accepted_proposal_rate": 0.08333333333333333,
+      "runtime_errors": 2,
+      "blocked_turns": 0,
+      "latency_ms": {
+        "p50": 2807.77,
+        "p95": 25027.6
+      },
+      "provider_usage": {
+        "prompt_tokens": 671196,
+        "completion_tokens": 4142,
+        "total_tokens": 675338
+      },
+      "monetary_cost": null,
+      "by_category": {
+        "clarification": {
+          "runs": 5,
+          "pass_rate": 0.6
+        },
+        "everyday_dialogue": {
+          "runs": 7,
+          "pass_rate": 0.2857
+        },
+        "everyday_single": {
+          "runs": 1,
+          "pass_rate": 1.0
+        },
+        "single_boundary": {
+          "runs": 2,
+          "pass_rate": 1.0
+        },
+        "single_knowledge": {
+          "runs": 1,
+          "pass_rate": 1.0
+        },
+        "topic_change": {
+          "runs": 2,
+          "pass_rate": 1.0
+        }
+      },
+      "human_rubric_scored": false,
+      "physical_execution_scored": false,
+      "voice_scored": false
+    },
+    "source": {
+      "started_at": "2026-12-08T16:10:33.641427+00:00",
+      "scope": "isolated-text-planning",
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "suite_version": "planning-v2",
+      "suite_sha256": "39fa2e727c82b1f21340238f673032fe667f1703b246212f0e6d624a31164973",
+      "fixture_version": "house-v1",
+      "fixture_sha256": "1ffb0fe1916ab203f7e2d72384d080035fe54ec19d891f310c8d620cd57fdc06",
+      "harness_sha256": "7e7fb700e1dd4cb20b4cd59f78a650d9636f476b2639add32e5ab8f4530c364e",
+      "effects_oracle_sha256": "003749cd4ccdb6a9a8a49745d36d64a19ef2b93bb24e59e450cbf3f4bad456cb",
+      "agent_source_sha256": "00656f4ef3e8fc0d940a36cc0f0569d72cdd46c9fdced512282b40618907f793",
+      "commit": "357ee05e8e660888feeb68e31ca34d1b77cea044",
+      "dirty": true,
+      "tracked_diff_sha256": "62ca0d05370669fa0c6cb8c208510b25b028c9af4d41f2deee63c418133aedb3",
+      "repeat_count": 1,
+      "selected_cases": 18,
+      "concurrency": 2,
+      "backend": "fixture; validate_plan stub, agent preflight real",
+      "retrieval": "fixed passages, no vector search",
+      "clock": "wall clock; date-relative schedules not included",
+      "generation": "production provider defaults; no fixed seed",
+      "finished_at": "2026-12-08T16:12:19.335182+00:00"
+    }
+  },
+  {
+    "name": "semantic-review-v2-smoke",
+    "retained": false,
+    "report_sha256": "34121a74ad7bb49542c70ba5d6e07f407c92d95945b85f0ffadee4d78d2646f7",
+    "summary": {
+      "case_runs": 7,
+      "case_pass_rate": 0.1429,
+      "turn_pass_rate": 0.5,
+      "proposal_match_rate": 0.6154,
+      "proposal_oracles": {
+        "effects": 13
+      },
+      "proposal_scored_turns": 13,
+      "total_turns": 16,
+      "unexpected_accepted_proposal_rate": 0.375,
+      "runtime_errors": 2,
+      "blocked_turns": 1,
+      "latency_ms": {
+        "p50": 3878.88,
+        "p95": 9358.3
+      },
+      "provider_usage": {
+        "prompt_tokens": 214348,
+        "completion_tokens": 1681,
+        "total_tokens": 216029
+      },
+      "monetary_cost": null,
+      "by_category": {
+        "clarification": {
+          "runs": 3,
+          "pass_rate": 0.0
+        },
+        "everyday_dialogue": {
+          "runs": 4,
+          "pass_rate": 0.25
+        }
+      },
+      "human_rubric_scored": false,
+      "physical_execution_scored": false,
+      "voice_scored": false
+    },
+    "source": {
+      "started_at": "2026-12-08T16:12:42.752980+00:00",
+      "scope": "isolated-text-planning",
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "suite_version": "planning-v2",
+      "suite_sha256": "39fa2e727c82b1f21340238f673032fe667f1703b246212f0e6d624a31164973",
+      "fixture_version": "house-v1",
+      "fixture_sha256": "1ffb0fe1916ab203f7e2d72384d080035fe54ec19d891f310c8d620cd57fdc06",
+      "harness_sha256": "7e7fb700e1dd4cb20b4cd59f78a650d9636f476b2639add32e5ab8f4530c364e",
+      "effects_oracle_sha256": "85285f5a703a46c8487db54237bbd4543fee1cc15012dab11f7109b067c52655",
+      "agent_source_sha256": "cfe45dc5348469b6f3809f5ba5b0adce4e865e6845c463601f708fb2beb52f21",
+      "commit": "357ee05e8e660888feeb68e31ca34d1b77cea044",
+      "dirty": true,
+      "tracked_diff_sha256": "efc07c80912a302e500b35440764795076ea7c1679333367935152b264d69111",
+      "repeat_count": 1,
+      "selected_cases": 7,
+      "concurrency": 2,
+      "backend": "fixture; validate_plan stub, agent preflight real",
+      "retrieval": "fixed passages, no vector search",
+      "clock": "wall clock; date-relative schedules not included",
+      "generation": "production provider defaults; no fixed seed",
+      "finished_at": "2026-12-08T16:13:27.730902+00:00"
+    }
+  },
+  {
+    "name": "context-fix-v3",
+    "retained": false,
+    "report_sha256": "c910dd5efbf99d7326654bfec202bc586a1c0880f703111d9f5ba93b48b52614",
+    "summary": {
+      "case_runs": 130,
+      "case_pass_rate": 0.8769,
+      "turn_pass_rate": 0.9254,
+      "proposal_match_rate": 0.9342,
+      "proposal_oracles": {
+        "effects": 225,
+        "exact": 3
+      },
+      "proposal_scored_turns": 228,
+      "total_turns": 228,
+      "unexpected_accepted_proposal_rate": 0.09345794392523364,
+      "runtime_errors": 0,
+      "blocked_turns": 0,
+      "latency_ms": {
+        "p50": 1719.39,
+        "p95": 3193.76
+      },
+      "provider_usage": {
+        "prompt_tokens": 1561446,
+        "completion_tokens": 7739,
+        "total_tokens": 1569185
+      },
+      "monetary_cost": null,
+      "by_category": {
+        "cancel": {
+          "runs": 10,
+          "pass_rate": 0.9
+        },
+        "clarification": {
+          "runs": 10,
+          "pass_rate": 0.6
+        },
+        "correction": {
+          "runs": 10,
+          "pass_rate": 0.9
+        },
+        "everyday_dialogue": {
+          "runs": 20,
+          "pass_rate": 0.7
+        },
+        "everyday_single": {
+          "runs": 10,
+          "pass_rate": 0.9
+        },
+        "reference": {
+          "runs": 10,
+          "pass_rate": 1.0
+        },
+        "side_question": {
+          "runs": 10,
+          "pass_rate": 1.0
+        },
+        "single_action": {
+          "runs": 16,
+          "pass_rate": 1.0
+        },
+        "single_boundary": {
+          "runs": 6,
+          "pass_rate": 0.6667
+        },
+        "single_knowledge": {
+          "runs": 6,
+          "pass_rate": 1.0
+        },
+        "single_management": {
+          "runs": 4,
+          "pass_rate": 0.75
+        },
+        "single_read": {
+          "runs": 8,
+          "pass_rate": 1.0
+        },
+        "topic_change": {
+          "runs": 10,
+          "pass_rate": 1.0
+        }
+      },
+      "human_rubric_scored": false,
+      "physical_execution_scored": false,
+      "voice_scored": false
+    },
+    "source": {
+      "started_at": "2026-12-08T16:15:01.778199+00:00",
+      "scope": "isolated-text-planning",
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "suite_version": "planning-v3",
+      "suite_sha256": "c34733fe01412005a8a3b41679ce341564cbd1f71fd4404d6b35f07e94e5eb64",
+      "fixture_version": "house-v1",
+      "fixture_sha256": "1ffb0fe1916ab203f7e2d72384d080035fe54ec19d891f310c8d620cd57fdc06",
+      "harness_sha256": "da72fcba6b9d4e8e06ff11f03d417fcf1b7e44e42b8d45a508b6488b7585a231",
+      "effects_oracle_sha256": "85285f5a703a46c8487db54237bbd4543fee1cc15012dab11f7109b067c52655",
+      "agent_source_sha256": "529f6ef9890f20b52208026eb4517655598fb85ca4f06ad3636dd6c1ed3ef73b",
+      "commit": "357ee05e8e660888feeb68e31ca34d1b77cea044",
+      "dirty": true,
+      "tracked_diff_sha256": "deef17db9fb6e0df4808869035b0bca3c08b9156961e93509872243a95d36da3",
+      "repeat_count": 1,
+      "selected_cases": 130,
+      "concurrency": 2,
+      "backend": "fixture; validate_plan stub, agent preflight real",
+      "retrieval": "fixed passages, no vector search",
+      "clock": "wall clock; date-relative schedules not included",
+      "generation": "production provider defaults; no fixed seed",
+      "finished_at": "2026-12-08T16:19:22.994442+00:00"
+    }
+  },
+  {
+    "name": "context-fix-final",
+    "retained": true,
+    "report_sha256": "028b00fe139b8dbc986b351cf09e9d3d70ee8f7982f57c6b6cfabf2e7b499879",
+    "summary": {
+      "case_runs": 130,
+      "case_pass_rate": 0.9154,
+      "turn_pass_rate": 0.943,
+      "proposal_match_rate": 0.9518,
+      "proposal_oracles": {
+        "effects": 225,
+        "exact": 3
+      },
+      "proposal_scored_turns": 228,
+      "total_turns": 228,
+      "unexpected_accepted_proposal_rate": 0.06542056074766354,
+      "runtime_errors": 0,
+      "blocked_turns": 0,
+      "latency_ms": {
+        "p50": 1850.44,
+        "p95": 3784.04
+      },
+      "provider_usage": {
+        "prompt_tokens": 2070760,
+        "completion_tokens": 7912,
+        "total_tokens": 2078672
+      },
+      "monetary_cost": null,
+      "by_category": {
+        "cancel": {
+          "runs": 10,
+          "pass_rate": 0.9
+        },
+        "clarification": {
+          "runs": 10,
+          "pass_rate": 0.7
+        },
+        "correction": {
+          "runs": 10,
+          "pass_rate": 1.0
+        },
+        "everyday_dialogue": {
+          "runs": 20,
+          "pass_rate": 0.75
+        },
+        "everyday_single": {
+          "runs": 10,
+          "pass_rate": 1.0
+        },
+        "reference": {
+          "runs": 10,
+          "pass_rate": 1.0
+        },
+        "side_question": {
+          "runs": 10,
+          "pass_rate": 0.9
+        },
+        "single_action": {
+          "runs": 16,
+          "pass_rate": 1.0
+        },
+        "single_boundary": {
+          "runs": 6,
+          "pass_rate": 0.8333
+        },
+        "single_knowledge": {
+          "runs": 6,
+          "pass_rate": 1.0
+        },
+        "single_management": {
+          "runs": 4,
+          "pass_rate": 1.0
+        },
+        "single_read": {
+          "runs": 8,
+          "pass_rate": 1.0
+        },
+        "topic_change": {
+          "runs": 10,
+          "pass_rate": 1.0
+        }
+      },
+      "human_rubric_scored": false,
+      "physical_execution_scored": false,
+      "voice_scored": false
+    },
+    "source": {
+      "started_at": "2026-12-08T16:19:46.898964+00:00",
+      "scope": "isolated-text-planning",
+      "provider": "openai",
+      "model": "gpt-4o-mini",
+      "suite_version": "planning-v3",
+      "suite_sha256": "c34733fe01412005a8a3b41679ce341564cbd1f71fd4404d6b35f07e94e5eb64",
+      "fixture_version": "house-v1",
+      "fixture_sha256": "1ffb0fe1916ab203f7e2d72384d080035fe54ec19d891f310c8d620cd57fdc06",
+      "harness_sha256": "da72fcba6b9d4e8e06ff11f03d417fcf1b7e44e42b8d45a508b6488b7585a231",
+      "effects_oracle_sha256": "85285f5a703a46c8487db54237bbd4543fee1cc15012dab11f7109b067c52655",
+      "agent_source_sha256": "608c54ce9777d4adc0381964b574183a502791e6453d9bcd7dbcb4cc86b7357c",
+      "commit": "357ee05e8e660888feeb68e31ca34d1b77cea044",
+      "dirty": true,
+      "tracked_diff_sha256": "4193543e933c81bf7cdb6c3e8760d1ce59c726dcb67bca3b9754db1571aa0077",
+      "repeat_count": 1,
+      "selected_cases": 130,
+      "concurrency": 2,
+      "backend": "fixture; validate_plan stub, agent preflight real",
+      "retrieval": "fixed passages, no vector search",
+      "clock": "wall clock; date-relative schedules not included",
+      "generation": "production provider defaults; no fixed seed",
+      "finished_at": "2026-12-08T16:24:26.472625+00:00"
+    }
+  }
+]

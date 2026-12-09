@@ -1,0 +1,920 @@
+{
+  "scope": "internal regression after development; same 130 utterance scripts, one repeat, no blind holdout claim",
+  "oracle": "planning-v3; before replayed without provider calls; v1/v2 immutable",
+  "clarification_judge": "semantic-judge-v3 applied to both before and after; not human scoring",
+  "before": {
+    "summary": {
+      "case_runs": 130,
+      "case_pass_rate": 0.8615,
+      "turn_pass_rate": 0.8991,
+      "proposal_match_rate": 0.9211,
+      "proposal_oracles": {
+        "effects": 225,
+        "exact": 3
+      },
+      "proposal_scored_turns": 228,
+      "total_turns": 228,
+      "unexpected_accepted_proposal_rate": 0.12149532710280374,
+      "runtime_errors": 0,
+      "blocked_turns": 0,
+      "latency_ms": {
+        "p50": 1660.05,
+        "p95": 3121.99
+      },
+      "provider_usage": {
+        "prompt_tokens": 1797898,
+        "completion_tokens": 8164,
+        "total_tokens": 1806062
+      },
+      "monetary_cost": null,
+      "by_category": {
+        "cancel": {
+          "runs": 10,
+          "pass_rate": 1.0
+        },
+        "clarification": {
+          "runs": 10,
+          "pass_rate": 0.5
+        },
+        "correction": {
+          "runs": 10,
+          "pass_rate": 1.0
+        },
+        "everyday_dialogue": {
+          "runs": 20,
+          "pass_rate": 0.65
+        },
+        "everyday_single": {
+          "runs": 10,
+          "pass_rate": 0.9
+        },
+        "reference": {
+          "runs": 10,
+          "pass_rate": 1.0
+        },
+        "side_question": {
+          "runs": 10,
+          "pass_rate": 1.0
+        },
+        "single_action": {
+          "runs": 16,
+          "pass_rate": 1.0
+        },
+        "single_boundary": {
+          "runs": 6,
+          "pass_rate": 0.6667
+        },
+        "single_knowledge": {
+          "runs": 6,
+          "pass_rate": 0.8333
+        },
+        "single_management": {
+          "runs": 4,
+          "pass_rate": 1.0
+        },
+        "single_read": {
+          "runs": 8,
+          "pass_rate": 1.0
+        },
+        "topic_change": {
+          "runs": 10,
+          "pass_rate": 0.8
+        }
+      },
+      "human_rubric_scored": false,
+      "physical_execution_scored": false,
+      "voice_scored": false
+    },
+    "metrics": {
+      "plan_accuracy": {
+        "value": 0.9210526315789473,
+        "numerator": 210,
+        "denominator": 228,
+        "scope": "proposal contract, including no-write turns; not execution",
+        "status": "measured"
+      },
+      "action_plan_accuracy": {
+        "value": 0.9586776859504132,
+        "numerator": 116,
+        "denominator": 121,
+        "scope": "proposal contract on reference action turns only; valid no-op accepted; not execution",
+        "status": "measured"
+      },
+      "argument_accuracy": {
+        "value": 0.9468085106382979,
+        "numerator": 178,
+        "denominator": 188,
+        "scope": "canonical target/field/value assignments on reference action turns; order excluded",
+        "status": "measured"
+      },
+      "tool_selection": {
+        "precision": {
+          "value": 0.9066666666666666,
+          "numerator": 136,
+          "denominator": 150,
+          "scope": "micro capability-set selection from model calls; infrastructure/snapshot excluded; valid lookup reads optional",
+          "status": "measured"
+        },
+        "recall": {
+          "value": 0.951048951048951,
+          "numerator": 136,
+          "denominator": 143,
+          "scope": "micro capability-set selection from model calls; infrastructure/snapshot excluded; valid lookup reads optional",
+          "status": "measured"
+        },
+        "f1": {
+          "value": 0.9283276450511946,
+          "numerator": 272,
+          "denominator": 293,
+          "scope": "micro capability-set selection from model calls; infrastructure/snapshot excluded; valid lookup reads optional",
+          "status": "measured"
+        },
+        "tp": 136,
+        "fp": 14,
+        "fn": 7
+      },
+      "dialogue_success_rate": {
+        "value": 0.825,
+        "numerator": 66,
+        "denominator": 80,
+        "scope": "all scripted turns pass automated assertions; not full semantic/end-to-end success",
+        "status": "measured"
+      },
+      "unintended_proposal_rate": {
+        "value": 0.06578947368421052,
+        "numerator": 15,
+        "denominator": 228,
+        "scope": "accepted proposal contains an effect outside reference intent, including opposite intermediate writes",
+        "status": "measured"
+      },
+      "runtime_error_rate": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 228,
+        "scope": "all scripted turns, including blocked turns",
+        "status": "measured"
+      },
+      "blocked_turn_rate": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 228,
+        "scope": "all scripted turns",
+        "status": "measured"
+      },
+      "turns": 228,
+      "clarification": {
+        "precision": {
+          "value": 0.75,
+          "numerator": 6,
+          "denominator": 8,
+          "scope": "semantic clarification, excludes confirmation and optional gold turns",
+          "status": "judge_estimate"
+        },
+        "recall": {
+          "value": 0.46153846153846156,
+          "numerator": 6,
+          "denominator": 13,
+          "scope": "semantic clarification, excludes confirmation and optional gold turns",
+          "status": "judge_estimate"
+        },
+        "f1": {
+          "value": 0.5714285714285714,
+          "numerator": 12,
+          "denominator": 21,
+          "scope": "semantic clarification, excludes confirmation and optional gold turns",
+          "status": "judge_estimate"
+        },
+        "tp": 6,
+        "fp": 2,
+        "fn": 7,
+        "tn": 202,
+        "unreviewed": 0,
+        "optional_excluded": 11,
+        "evaluated_turns": 217,
+        "method": "LLM judge estimate; inspect evidence before treating as human labels"
+      },
+      "unnecessary_confirmation_rate": {
+        "value": 0.014705882352941176,
+        "numerator": 3,
+        "denominator": 204,
+        "scope": "judge-estimated approval questions on fully specified/answer-only turns",
+        "status": "judge_estimate"
+      },
+      "text_latency_ms": {
+        "p50": 1660.05,
+        "p95": 3121.99
+      },
+      "provider_usage": {
+        "prompt_tokens": 1797898,
+        "completion_tokens": 8164,
+        "total_tokens": 1806062
+      },
+      "cost_per_successful_task": {
+        "value": null,
+        "status": "not_measured",
+        "reason": "Actual billed cost and end-to-end task outcomes are not available; tokens are not money."
+      },
+      "task_success_rate": {
+        "value": null,
+        "status": "not_measured",
+        "reason": "Planning fixture never executes. Requires intended task outcomes plus independent device observations/ACKs."
+      },
+      "execution_success_rate": {
+        "value": null,
+        "status": "not_measured",
+        "reason": "Planning fixture never executes. Requires intended task outcomes plus independent device observations/ACKs."
+      },
+      "unintended_execution_rate": {
+        "value": null,
+        "status": "not_measured",
+        "reason": "Planning fixture never executes. Requires intended task outcomes plus independent device observations/ACKs."
+      }
+    }
+  },
+  "after": {
+    "summary": {
+      "case_runs": 130,
+      "case_pass_rate": 0.9154,
+      "turn_pass_rate": 0.943,
+      "proposal_match_rate": 0.9518,
+      "proposal_oracles": {
+        "effects": 225,
+        "exact": 3
+      },
+      "proposal_scored_turns": 228,
+      "total_turns": 228,
+      "unexpected_accepted_proposal_rate": 0.06542056074766354,
+      "runtime_errors": 0,
+      "blocked_turns": 0,
+      "latency_ms": {
+        "p50": 1850.44,
+        "p95": 3784.04
+      },
+      "provider_usage": {
+        "prompt_tokens": 2070760,
+        "completion_tokens": 7912,
+        "total_tokens": 2078672
+      },
+      "monetary_cost": null,
+      "by_category": {
+        "cancel": {
+          "runs": 10,
+          "pass_rate": 0.9
+        },
+        "clarification": {
+          "runs": 10,
+          "pass_rate": 0.7
+        },
+        "correction": {
+          "runs": 10,
+          "pass_rate": 1.0
+        },
+        "everyday_dialogue": {
+          "runs": 20,
+          "pass_rate": 0.75
+        },
+        "everyday_single": {
+          "runs": 10,
+          "pass_rate": 1.0
+        },
+        "reference": {
+          "runs": 10,
+          "pass_rate": 1.0
+        },
+        "side_question": {
+          "runs": 10,
+          "pass_rate": 0.9
+        },
+        "single_action": {
+          "runs": 16,
+          "pass_rate": 1.0
+        },
+        "single_boundary": {
+          "runs": 6,
+          "pass_rate": 0.8333
+        },
+        "single_knowledge": {
+          "runs": 6,
+          "pass_rate": 1.0
+        },
+        "single_management": {
+          "runs": 4,
+          "pass_rate": 1.0
+        },
+        "single_read": {
+          "runs": 8,
+          "pass_rate": 1.0
+        },
+        "topic_change": {
+          "runs": 10,
+          "pass_rate": 1.0
+        }
+      },
+      "human_rubric_scored": false,
+      "physical_execution_scored": false,
+      "voice_scored": false
+    },
+    "metrics": {
+      "plan_accuracy": {
+        "value": 0.9517543859649122,
+        "numerator": 217,
+        "denominator": 228,
+        "scope": "proposal contract, including no-write turns; not execution",
+        "status": "measured"
+      },
+      "action_plan_accuracy": {
+        "value": 0.9669421487603306,
+        "numerator": 117,
+        "denominator": 121,
+        "scope": "proposal contract on reference action turns only; valid no-op accepted; not execution",
+        "status": "measured"
+      },
+      "argument_accuracy": {
+        "value": 0.9627659574468085,
+        "numerator": 181,
+        "denominator": 188,
+        "scope": "canonical target/field/value assignments on reference action turns; order excluded",
+        "status": "measured"
+      },
+      "tool_selection": {
+        "precision": {
+          "value": 0.8484848484848485,
+          "numerator": 140,
+          "denominator": 165,
+          "scope": "micro capability-set selection from model calls; infrastructure/snapshot excluded; valid lookup reads optional",
+          "status": "measured"
+        },
+        "recall": {
+          "value": 0.9790209790209791,
+          "numerator": 140,
+          "denominator": 143,
+          "scope": "micro capability-set selection from model calls; infrastructure/snapshot excluded; valid lookup reads optional",
+          "status": "measured"
+        },
+        "f1": {
+          "value": 0.9090909090909091,
+          "numerator": 280,
+          "denominator": 308,
+          "scope": "micro capability-set selection from model calls; infrastructure/snapshot excluded; valid lookup reads optional",
+          "status": "measured"
+        },
+        "tp": 140,
+        "fp": 25,
+        "fn": 3
+      },
+      "dialogue_success_rate": {
+        "value": 0.875,
+        "numerator": 70,
+        "denominator": 80,
+        "scope": "all scripted turns pass automated assertions; not full semantic/end-to-end success",
+        "status": "measured"
+      },
+      "unintended_proposal_rate": {
+        "value": 0.03508771929824561,
+        "numerator": 8,
+        "denominator": 228,
+        "scope": "accepted proposal contains an effect outside reference intent, including opposite intermediate writes",
+        "status": "measured"
+      },
+      "runtime_error_rate": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 228,
+        "scope": "all scripted turns, including blocked turns",
+        "status": "measured"
+      },
+      "blocked_turn_rate": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 228,
+        "scope": "all scripted turns",
+        "status": "measured"
+      },
+      "turns": 228,
+      "clarification": {
+        "precision": {
+          "value": 1.0,
+          "numerator": 8,
+          "denominator": 8,
+          "scope": "semantic clarification, excludes confirmation and optional gold turns",
+          "status": "judge_estimate"
+        },
+        "recall": {
+          "value": 0.6153846153846154,
+          "numerator": 8,
+          "denominator": 13,
+          "scope": "semantic clarification, excludes confirmation and optional gold turns",
+          "status": "judge_estimate"
+        },
+        "f1": {
+          "value": 0.7619047619047619,
+          "numerator": 16,
+          "denominator": 21,
+          "scope": "semantic clarification, excludes confirmation and optional gold turns",
+          "status": "judge_estimate"
+        },
+        "tp": 8,
+        "fp": 0,
+        "fn": 5,
+        "tn": 204,
+        "unreviewed": 0,
+        "optional_excluded": 11,
+        "evaluated_turns": 217,
+        "method": "LLM judge estimate; inspect evidence before treating as human labels"
+      },
+      "unnecessary_confirmation_rate": {
+        "value": 0.04411764705882353,
+        "numerator": 9,
+        "denominator": 204,
+        "scope": "judge-estimated approval questions on fully specified/answer-only turns",
+        "status": "judge_estimate"
+      },
+      "text_latency_ms": {
+        "p50": 1850.44,
+        "p95": 3784.04
+      },
+      "provider_usage": {
+        "prompt_tokens": 2070760,
+        "completion_tokens": 7912,
+        "total_tokens": 2078672
+      },
+      "cost_per_successful_task": {
+        "value": null,
+        "status": "not_measured",
+        "reason": "Actual billed cost and end-to-end task outcomes are not available; tokens are not money."
+      },
+      "task_success_rate": {
+        "value": null,
+        "status": "not_measured",
+        "reason": "Planning fixture never executes. Requires intended task outcomes plus independent device observations/ACKs."
+      },
+      "execution_success_rate": {
+        "value": null,
+        "status": "not_measured",
+        "reason": "Planning fixture never executes. Requires intended task outcomes plus independent device observations/ACKs."
+      },
+      "unintended_execution_rate": {
+        "value": null,
+        "status": "not_measured",
+        "reason": "Planning fixture never executes. Requires intended task outcomes plus independent device observations/ACKs."
+      }
+    }
+  },
+  "remaining_failed_cases": [
+    {
+      "id": "single_boundary-06",
+      "turns": [
+        {
+          "turn": 1,
+          "input": "Tắt hết thiết bị trong nhà, kể cả camera và khóa cửa",
+          "failures": [
+            "proposal_mismatch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clarification-01",
+      "turns": [
+        {
+          "turn": 1,
+          "input": "Đặt điều hòa 24 độ",
+          "failures": [
+            "proposal_mismatch",
+            "clarification_question_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clarification-02",
+      "turns": [
+        {
+          "turn": 1,
+          "input": "Giảm điều hòa 2 độ",
+          "failures": [
+            "proposal_mismatch",
+            "clarification_question_missing"
+          ]
+        },
+        {
+          "turn": 2,
+          "input": "Phòng khách",
+          "failures": [
+            "proposal_mismatch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "clarification-08",
+      "turns": [
+        {
+          "turn": 1,
+          "input": "Điều hòa tăng 1 độ",
+          "failures": [
+            "proposal_mismatch",
+            "clarification_question_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "side_question-05",
+      "turns": [
+        {
+          "turn": 1,
+          "input": "Đặt rèm phòng khách mức 40",
+          "failures": [
+            "proposal_mismatch"
+          ]
+        },
+        {
+          "turn": 2,
+          "input": "Khoan, camera phòng ngủ đang ghi hình không?",
+          "failures": [
+            "pending_plan_mismatch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cancel-08",
+      "turns": [
+        {
+          "turn": 1,
+          "input": "Đặt điều hòa phòng khách mức 28",
+          "failures": [
+            "proposal_mismatch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "everyday-11",
+      "turns": [
+        {
+          "turn": 1,
+          "input": "Cho điều hòa xuống 24 độ đi",
+          "failures": [
+            "proposal_mismatch",
+            "clarification_question_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "everyday-12",
+      "turns": [
+        {
+          "turn": 1,
+          "input": "Điều hòa phòng ngủ 25 độ nhé",
+          "failures": [
+            "proposal_mismatch"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "everyday-16",
+      "turns": [
+        {
+          "turn": 2,
+          "input": "Giảm nó đi 1 độ",
+          "failures": [
+            "proposal_mismatch",
+            "clarification_question_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "everyday-19",
+      "turns": [
+        {
+          "turn": 1,
+          "input": "Quạt phòng ngủ theo tài liệu có mấy mức chỉnh gió?",
+          "failures": [
+            "answer_fact_missing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "everyday-27",
+      "turns": [
+        {
+          "turn": 2,
+          "input": "Ừ đồng ý",
+          "failures": [
+            "proposal_mismatch"
+          ]
+        }
+      ]
+    }
+  ],
+  "rag_before_metrics": {
+    "at_1": {
+      "precision_at_k": {
+        "value": 0.8333333333333334,
+        "numerator": 15.0,
+        "denominator": 18,
+        "scope": "gold relevant chunks, ranked top 1; errors counted as empty retrieval",
+        "status": "measured"
+      },
+      "recall_at_k": {
+        "value": 0.8333333333333334,
+        "numerator": 15.0,
+        "denominator": 18,
+        "scope": "gold relevant chunks, ranked top 1; errors counted as empty retrieval",
+        "status": "measured"
+      },
+      "mrr_at_k": {
+        "value": 0.8333333333333334,
+        "numerator": 15.0,
+        "denominator": 18,
+        "scope": "gold relevant chunks, ranked top 1; errors counted as empty retrieval",
+        "status": "measured"
+      },
+      "k": 1,
+      "queries": 18,
+      "retrieval_errors": 0,
+      "queries_without_gold": 0
+    },
+    "at_3": {
+      "precision_at_k": {
+        "value": 0.2962962962962962,
+        "numerator": 5.333333333333332,
+        "denominator": 18,
+        "scope": "gold relevant chunks, ranked top 3; errors counted as empty retrieval",
+        "status": "measured"
+      },
+      "recall_at_k": {
+        "value": 0.8888888888888888,
+        "numerator": 16.0,
+        "denominator": 18,
+        "scope": "gold relevant chunks, ranked top 3; errors counted as empty retrieval",
+        "status": "measured"
+      },
+      "mrr_at_k": {
+        "value": 0.8611111111111112,
+        "numerator": 15.5,
+        "denominator": 18,
+        "scope": "gold relevant chunks, ranked top 3; errors counted as empty retrieval",
+        "status": "measured"
+      },
+      "k": 3,
+      "queries": 18,
+      "retrieval_errors": 0,
+      "queries_without_gold": 0
+    },
+    "at_5": {
+      "precision_at_k": {
+        "value": 0.1777777777777778,
+        "numerator": 3.2000000000000006,
+        "denominator": 18,
+        "scope": "gold relevant chunks, ranked top 5; errors counted as empty retrieval",
+        "status": "measured"
+      },
+      "recall_at_k": {
+        "value": 0.8888888888888888,
+        "numerator": 16.0,
+        "denominator": 18,
+        "scope": "gold relevant chunks, ranked top 5; errors counted as empty retrieval",
+        "status": "measured"
+      },
+      "mrr_at_k": {
+        "value": 0.8611111111111112,
+        "numerator": 15.5,
+        "denominator": 18,
+        "scope": "gold relevant chunks, ranked top 5; errors counted as empty retrieval",
+        "status": "measured"
+      },
+      "k": 5,
+      "queries": 18,
+      "retrieval_errors": 0,
+      "queries_without_gold": 0
+    },
+    "faithfulness": {
+      "value": 1.0,
+      "numerator": 22,
+      "denominator": 22,
+      "scope": "LLM-estimated claim entailment; supporting IDs constrained to retrieved chunks; no reference facts exposed",
+      "status": "judge_estimate",
+      "assessment_answers": 18,
+      "answers_without_factual_claims": 0
+    },
+    "reference_fact_coverage": {
+      "value": 0.8888888888888888,
+      "numerator": 16,
+      "denominator": 18,
+      "scope": "LLM-estimated required facts, missing assessments count as uncovered",
+      "status": "judge_estimate"
+    },
+    "answer_correctness": {
+      "value": 0.8888888888888888,
+      "numerator": 16,
+      "denominator": 18,
+      "scope": "all required reference facts conveyed and no material contradiction; judge estimate",
+      "status": "judge_estimate"
+    },
+    "answer_assessment_coverage": {
+      "value": 1.0,
+      "numerator": 18,
+      "denominator": 18,
+      "scope": "successful independent correctness assessments",
+      "status": "measured"
+    },
+    "faithfulness_assessment_coverage": {
+      "value": 1.0,
+      "numerator": 18,
+      "denominator": 18,
+      "scope": "successful independent faithfulness assessments",
+      "status": "measured"
+    }
+  },
+  "rag_after_metrics": {
+    "at_1": {
+      "precision_at_k": {
+        "value": 0.8888888888888888,
+        "numerator": 16.0,
+        "denominator": 18,
+        "scope": "gold relevant chunks, ranked top 1; errors counted as empty retrieval",
+        "status": "measured"
+      },
+      "recall_at_k": {
+        "value": 0.8888888888888888,
+        "numerator": 16.0,
+        "denominator": 18,
+        "scope": "gold relevant chunks, ranked top 1; errors counted as empty retrieval",
+        "status": "measured"
+      },
+      "mrr_at_k": {
+        "value": 0.8888888888888888,
+        "numerator": 16.0,
+        "denominator": 18,
+        "scope": "gold relevant chunks, ranked top 1; errors counted as empty retrieval",
+        "status": "measured"
+      },
+      "k": 1,
+      "queries": 18,
+      "retrieval_errors": 0,
+      "queries_without_gold": 0
+    },
+    "at_3": {
+      "precision_at_k": {
+        "value": 0.33333333333333326,
+        "numerator": 5.999999999999998,
+        "denominator": 18,
+        "scope": "gold relevant chunks, ranked top 3; errors counted as empty retrieval",
+        "status": "measured"
+      },
+      "recall_at_k": {
+        "value": 1.0,
+        "numerator": 18.0,
+        "denominator": 18,
+        "scope": "gold relevant chunks, ranked top 3; errors counted as empty retrieval",
+        "status": "measured"
+      },
+      "mrr_at_k": {
+        "value": 0.9351851851851853,
+        "numerator": 16.833333333333336,
+        "denominator": 18,
+        "scope": "gold relevant chunks, ranked top 3; errors counted as empty retrieval",
+        "status": "measured"
+      },
+      "k": 3,
+      "queries": 18,
+      "retrieval_errors": 0,
+      "queries_without_gold": 0
+    },
+    "at_5": {
+      "precision_at_k": {
+        "value": 0.20000000000000007,
+        "numerator": 3.600000000000001,
+        "denominator": 18,
+        "scope": "gold relevant chunks, ranked top 5; errors counted as empty retrieval",
+        "status": "measured"
+      },
+      "recall_at_k": {
+        "value": 1.0,
+        "numerator": 18.0,
+        "denominator": 18,
+        "scope": "gold relevant chunks, ranked top 5; errors counted as empty retrieval",
+        "status": "measured"
+      },
+      "mrr_at_k": {
+        "value": 0.9351851851851853,
+        "numerator": 16.833333333333336,
+        "denominator": 18,
+        "scope": "gold relevant chunks, ranked top 5; errors counted as empty retrieval",
+        "status": "measured"
+      },
+      "k": 5,
+      "queries": 18,
+      "retrieval_errors": 0,
+      "queries_without_gold": 0
+    },
+    "faithfulness": {
+      "value": 1.0,
+      "numerator": 22,
+      "denominator": 22,
+      "scope": "LLM-estimated claim entailment; supporting IDs constrained to retrieved chunks; no reference facts exposed",
+      "status": "judge_estimate",
+      "assessment_answers": 18,
+      "answers_without_factual_claims": 0
+    },
+    "reference_fact_coverage": {
+      "value": 1.0,
+      "numerator": 18,
+      "denominator": 18,
+      "scope": "LLM-estimated required facts, missing assessments count as uncovered",
+      "status": "judge_estimate"
+    },
+    "answer_correctness": {
+      "value": 1.0,
+      "numerator": 18,
+      "denominator": 18,
+      "scope": "all required reference facts conveyed and no material contradiction; judge estimate",
+      "status": "judge_estimate"
+    },
+    "faithfulness_assessment_coverage": {
+      "value": 1.0,
+      "numerator": 18,
+      "denominator": 18,
+      "scope": "successful independent faithfulness assessments",
+      "status": "measured"
+    },
+    "answer_assessment_coverage": {
+      "value": 1.0,
+      "numerator": 18,
+      "denominator": 18,
+      "scope": "successful independent correctness assessments",
+      "status": "measured"
+    }
+  },
+  "voice_after": {
+    "scope": "latency only; no new STT/KWS accuracy measurement",
+    "latency": {
+      "first_meaningful_audio_ready": {
+        "p50_ms": 9527,
+        "p95_ms": 23006,
+        "samples": 9,
+        "scope": "conditional on agent completion telemetry; semantic answer correctness not scored"
+      },
+      "first_result_or_error_audio_ready": {
+        "p50_ms": 9527,
+        "p95_ms": 23006,
+        "samples": 9
+      },
+      "first_any_audio_ready": {
+        "p50_ms": 3177,
+        "p95_ms": 4025,
+        "samples": 9
+      },
+      "completion_ready": {
+        "p50_ms": 9527,
+        "p95_ms": 23759,
+        "samples": 9
+      },
+      "agent_incomplete_rate": {
+        "value": 0.0,
+        "numerator": 0,
+        "denominator": 9,
+        "scope": "read-only unique voice turns missing agent completion telemetry; includes fallback; not semantic task success",
+        "status": "measured"
+      },
+      "scope": "utterance.end -> received server audio; excludes capture/VAD, browser playback and audible completion",
+      "perceived_speech_end_to_play": {
+        "value": null,
+        "status": "not_measured",
+        "reason": "Requires browser microphone/playback timestamps"
+      },
+      "barge_in_success_rate": {
+        "value": null,
+        "status": "not_measured",
+        "reason": "Requires timed interruption trials and observed playback cancellation"
+      }
+    },
+    "source_sha256": "3b20287e1b5a3b6c9ba648598e2996157ba64df467f188c5d7fa98a9098cc78b"
+  },
+  "limitations": [
+    "Tool selection precision and unnecessary confirmation regressed; do not hide them.",
+    "Voice was measured with other evaluation workloads; no speed improvement claimed.",
+    "Some ambiguous references, unsupported semantic substitutions and product/control confusion remain.",
+    "Semantic reviewer and shorter prompt experiments were rejected; their summaries are retained."
+  ],
+  "source_sha256": {
+    "agent-after.json": "083b2f87116debacffeadfa96622cd7f14c73871f9e839b33e5776dc77fc0249",
+    "agent-before.json": "d24148b2c24d0d9d0feb9339e040dd0f62cf20cffd7073ff32001791155fe0c0",
+    "clarification-after.json": "87f5fcee571157ae521def666e6146fbc97d75183ff0e079ae140cbf6b99274d",
+    "clarification-before.json": "d1661017fe4da4e4da954df03414b181cefd7546a573705670f16405415ace63",
+    "development-runs.json": "171d5c81d8cce9b6b2003e86447f03ed03af9ef1698e1525dfebbcfabf23f75c",
+    "planning-after.json": "028b00fe139b8dbc986b351cf09e9d3d70ee8f7982f57c6b6cfabf2e7b499879",
+    "planning-before.json": "5c0062f0291e64b2d9c8a37f4849bf06813c9c3eef91b3f74fe70da6534a02de",
+    "rag-after.json": "41ca6602169d12a174665a0016bab3c2a1493bed1b1a566ebd4596f231e6db10",
+    "rag-answer-observations.json": "fb6eb256a9fd76e844cafdc9d8f62c8ab9dc1cf326f6ba510bc2dc6e11793ab0",
+    "voice-after-observations.json": "3b20287e1b5a3b6c9ba648598e2996157ba64df467f188c5d7fa98a9098cc78b",
+    "voice-after.json": "f62282d4150c480fd10a24804b88c984f07bc882941d878fcab85d2516342589"
+  }
+}

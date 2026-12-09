@@ -1,0 +1,45 @@
+{
+  "scope": "latency only; no new STT/KWS accuracy measurement",
+  "latency": {
+    "first_meaningful_audio_ready": {
+      "p50_ms": 9527,
+      "p95_ms": 23006,
+      "samples": 9,
+      "scope": "conditional on agent completion telemetry; semantic answer correctness not scored"
+    },
+    "first_result_or_error_audio_ready": {
+      "p50_ms": 9527,
+      "p95_ms": 23006,
+      "samples": 9
+    },
+    "first_any_audio_ready": {
+      "p50_ms": 3177,
+      "p95_ms": 4025,
+      "samples": 9
+    },
+    "completion_ready": {
+      "p50_ms": 9527,
+      "p95_ms": 23759,
+      "samples": 9
+    },
+    "agent_incomplete_rate": {
+      "value": 0.0,
+      "numerator": 0,
+      "denominator": 9,
+      "scope": "read-only unique voice turns missing agent completion telemetry; includes fallback; not semantic task success",
+      "status": "measured"
+    },
+    "scope": "utterance.end -> received server audio; excludes capture/VAD, browser playback and audible completion",
+    "perceived_speech_end_to_play": {
+      "value": null,
+      "status": "not_measured",
+      "reason": "Requires browser microphone/playback timestamps"
+    },
+    "barge_in_success_rate": {
+      "value": null,
+      "status": "not_measured",
+      "reason": "Requires timed interruption trials and observed playback cancellation"
+    }
+  },
+  "source_sha256": "3b20287e1b5a3b6c9ba648598e2996157ba64df467f188c5d7fa98a9098cc78b"
+}

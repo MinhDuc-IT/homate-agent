@@ -1,5 +1,11 @@
 # Đo độ trễ voice
 
+## Kiểm tra lại sau sửa context ngày 08/12/2026
+
+Đã build/chạy lại AI và đo 3 lần cho chào hỏi, đọc điều hòa và hỏi tiếp phòng khác: 9/9 lượt có telemetry hoàn tất agent. First result audio p50/p95 **9.527/23.006 ms**, first any audio (gồm câu đệm) **3.177/4.025 ms**. Ca đầu có STT 16.055 ms; giữ nguyên trong báo cáo. Các workload benchmark khác chạy cùng thời gian nên chưa dùng lần đo này để kết luận tối ưu tốc độ. Không lặp lại fallback 51,7 giây trong 9 mẫu không chứng minh lỗi đã biến mất.
+
+`ToolConversationAgent` giới hạn phần suy luận 25 giây từ `start_turn`, ngoài giới hạn 10 vòng. Mỗi lời gọi LLM dùng thời gian còn lại; timeout dọn lease và ghi timing an toàn vào log. Không hủy commit/thực thi backend khi đã dispatch; STT, đọc tool và commit không thuộc giới hạn này, vì vậy đây không phải deadline toàn luồng. Xem [observations](../benchmarks/results/fixes-2026-12-08/voice-after-observations.json), [metric latency](../benchmarks/results/fixes-2026-12-08/voice-after.json) và [kết quả agent/RAG](benchmark.md).
+
 ## Sửa mốc audio KWS ngày 02/12/2026
 
 Sherpa 1.13.4 reset timestamp decoder sau im lặng; Python không trả offset và C API `start_time` cũng bằng 0 trong ca đã tái hiện. Bản cũ dùng timestamp này trực tiếp nên sau 10 giây chờ trả mốc khoảng giây 1, nằm ngoài ring 2 giây của browser.

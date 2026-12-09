@@ -1,5 +1,7 @@
 # Baseline ngày 07/12/2026
 
+Đợt sửa ngày 08/12 có [so sánh trước/sau](fixes-2026-12-08/comparison.json) và [giải thích kết quả, hồi quy và ca còn trượt](../../docs/benchmark.md). Baseline dưới đây được giữ nguyên; điểm oracle/judge mới phải được so trên cùng cách chấm.
+
 Bộ chỉ số theo thành phần đã bổ sung ngày 08/12/2026: [bảng kết quả](metrics-2026-12-08.md), [JSON đầy đủ](metrics-2026-12-08.json). Có script và observations để tính lại offline trong [hướng dẫn benchmark](../../docs/benchmark.md). Điểm theo oracle, điểm judge ước lượng và phép đo simulator/audio tổng hợp được ghi riêng; không diễn giải chúng thành TSR sản phẩm end-to-end.
 
 ## Sau sửa và bổ sung planning-v2
