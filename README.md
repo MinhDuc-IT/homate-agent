@@ -124,6 +124,8 @@ Không có `TEST_DATABASE_URL`, integration tests backend được skip. Các te
 
 ## Phạm vi hiện tại
 
+Chạy benchmark và tự cập nhật chỉ số/báo cáo: `.venv/Scripts/python.exe -m benchmarks.pipeline --run` khi các service Docker sẵn sàng. Kết quả mới nhất ở [docs/benchmark-latest.md](docs/benchmark-latest.md), JSON tại `benchmarks/results/latest.json`; lịch sử nằm trong `benchmarks/results/runs/`. Thêm `--mqtt` để đo thực thi simulator. Xem [cách chạy và phạm vi đo](docs/benchmark.md).
+
 Benchmark text-agent có bản v1 đóng băng và bản v2 gồm 130 kịch bản (50 một lượt, 80 hội thoại nhiều lượt), thêm các cách nói đời thường và bộ chấm hành động tương đương. Chạy bằng LLM thật trên fixtures cô lập. Xem [cách chạy, chỉ số và giới hạn đánh giá](docs/benchmark.md). Kiểm tra v2 không gọi provider: `.venv/Scripts/python.exe -m benchmarks.run --cases benchmarks/cases-v2.json`.
 
 Bộ chỉ số gồm Plan/Argument Accuracy, Tool Selection P/R/F1, Dialogue Success, Clarification P/R/F1, đề xuất ngoài ý định, RAG Precision/Recall/MRR/Faithfulness, WER/KWS, latency và ESR qua MQTT giả lập. Xem [kết quả và phạm vi từng phép đo](benchmarks/results/metrics-2026-12-08.md). Có observations để tính lại offline; chỉ số thiếu dữ liệu được đánh dấu `not_measured`.

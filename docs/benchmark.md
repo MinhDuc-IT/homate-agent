@@ -1,5 +1,153 @@
 # Benchmark HomeMate
 
+<!-- benchmark:auto:start -->
+## Kết quả mới nhất — tự động
+
+- Run: `20261209-213449-72f67145`; mode: `replay`; status: `completed`.
+- Bắt đầu: 2026-12-09T21:34:49+07:00; kết thúc: 2026-12-09T21:34:49+07:00 (giờ Việt Nam).
+- [JSON đầy đủ và nguồn đo](<../benchmarks/results/runs/20261209-213449-72f67145/report.json>). `completed` nghĩa là pipeline chạy đủ các bước đã chọn, không phải mọi ca đều đạt.
+
+| Thành phần | Trạng thái | Ghi chú |
+|---|---|---|
+| agent | completed | Replay dữ liệu đã lưu |
+| rag | completed | Replay dữ liệu đã lưu |
+| voice | completed | Replay dữ liệu đã lưu |
+| mqtt | completed | Replay dữ liệu đã lưu |
+
+| Phần | Chỉ số | Giá trị | Tử số/mẫu số | Loại kết quả |
+|---|---|---:|---:|---|
+| Agent | case_pass_rate | 91.54% | 119/130 | measured |
+| Agent | plan_accuracy | 95.18% | 217/228 | measured |
+| Agent | action_plan_accuracy | 96.69% | 117/121 | measured |
+| Agent | argument_accuracy | 96.28% | 181/188 | measured |
+| Agent | dialogue_success_rate | 87.50% | 70/80 | measured |
+| Agent | unintended_proposal_rate | 3.51% | 8/228 | measured |
+| Agent | unnecessary_confirmation_rate | 4.41% | 9/204 | judge_estimate |
+| Agent | runtime_error_rate | 0.00% | 0/228 | measured |
+| Agent | tool_selection.precision | 84.85% | 140/165 | measured |
+| Agent | tool_selection.recall | 97.90% | 140/143 | measured |
+| Agent | tool_selection.f1 | 90.91% | 280/308 | measured |
+| Agent | clarification.precision | 100.00% | 8/8 | judge_estimate |
+| Agent | clarification.recall | 61.54% | 8/13 | judge_estimate |
+| Agent | clarification.f1 | 76.19% | 16/21 | judge_estimate |
+| RAG | precision@1 | 88.89% | 16.0/18 | measured |
+| RAG | recall@1 | 88.89% | 16.0/18 | measured |
+| RAG | mrr@1 | 0.8889 | 16.0/18 | measured |
+| RAG | precision@3 | 33.33% | 5.999999999999998/18 | measured |
+| RAG | recall@3 | 100.00% | 18.0/18 | measured |
+| RAG | mrr@3 | 0.9352 | 16.833333333333336/18 | measured |
+| RAG | precision@5 | 20.00% | 3.600000000000001/18 | measured |
+| RAG | recall@5 | 100.00% | 18.0/18 | measured |
+| RAG | mrr@5 | 0.9352 | 16.833333333333336/18 | measured |
+| RAG | faithfulness | 100.00% | 22/22 | judge_estimate |
+| RAG | answer_correctness | 100.00% | 18/18 | judge_estimate |
+| RAG | answer_assessment_coverage | 100.00% | 18/18 | measured |
+| RAG | faithfulness_assessment_coverage | 100.00% | 18/18 | measured |
+| STT synthetic | word_error_rate | 9.09% | 7/77 | measured |
+| KWS synthetic | false_accept_rate | 0.00% | 0/4 | measured |
+| KWS synthetic | false_reject_rate | 0.00% | 0/2 | measured |
+| MQTT simulator | execution_success_rate | 100.00% | 59/59 | measured |
+
+## Latency
+
+- Text agent p50/p95: 1850.44 / 3784.04 ms (fixture).
+- Voice first_meaningful_audio_ready: p50/p95 9527 / 23006 ms; n=9.
+- Voice first_result_or_error_audio_ready: p50/p95 9527 / 23006 ms; n=9.
+- Voice first_any_audio_ready: p50/p95 3177 / 4025 ms; n=9.
+- Voice completion_ready: p50/p95 9527 / 23759 ms; n=9.
+
+## Phạm vi và giới hạn
+
+- Mỗi nhóm dùng phép đo riêng. Không cộng thành điểm tổng; benchmark planning không thực thi thiết bị.
+- judge_estimate là LLM chấm, chưa được người chấm độc lập xác minh. Xem tử số/mẫu số và coverage.
+- RAG answer generation được đo riêng với tool-agent. Precision@k phụ thuộc số chunk chuẩn của corpus.
+- WER/KWS dùng audio tổng hợp; latency voice đến audio nhận qua mạng, không phải lúc phát tới tai. Giữ cả ca chậm/lỗi.
+- MQTT chỉ kiểm tra simulator và phải phục hồi adapter/trạng thái; không chứng minh phần cứng thật hoạt động.
+- Chưa đo TSR toàn luồng, hành động ngoài ý định đã thực thi, WER người thật, barge-in hoặc chi phí billing/task.
+- Không mang điểm từ run cũ sang nhóm chưa chạy. Replay là chấm lại dữ liệu cũ, không phải phép đo mới.
+
+## Lưu ý của run
+
+- Replay: thời gian run là lúc tính lại; observations và phiên bản judge giữ từ phép đo cũ, không phải đo mới.
+<!-- benchmark:auto:end -->
+
+## Chạy một lệnh và cập nhật tự động
+
+Khi các service Docker đang chạy đúng phiên bản cần đánh giá, dùng:
+
+```bash
+.venv/Scripts/python.exe -m benchmarks.pipeline --run
+```
+
+Lệnh này chạy tuần tự **agent → chấm chỉ số/judge → RAG và chấm câu trả lời → voice latency → STT/KWS → tổng hợp**. Có gọi provider đang cấu hình nên sử dụng quota/phí API. Không cần chạy từng script chấm hoặc sửa bảng điểm bằng tay. Bỏ `--run` chỉ xem kế hoạch, không gọi API hoặc cập nhật kết quả.
+
+Sau mỗi lần chạy:
+
+- `benchmarks/results/runs/<timestamp-id>/`: observations gốc, nhãn judge, bản chụp corpus/gold, SHA-256, `manifest.json`, `report.json` và `report.md`. Không ghi đè lịch sử.
+- [benchmarks/results/latest.json](../benchmarks/results/latest.json): báo cáo lần chạy vừa kết thúc, kể cả run có bước lỗi.
+- `benchmarks/results/latest-complete.json`: lần gần nhất hoàn tất các bước đã chọn; không bị thay bằng run lỗi.
+- [docs/benchmark-latest.md](benchmark-latest.md) và vùng `benchmark:auto` ngay dưới tiêu đề trang này: cập nhật tự động từ JSON. Các bảng lịch sử bên ngoài vùng đó vẫn giữ nguyên.
+
+`completed` là pipeline hoàn tất phép đo, **không phải mọi câu test đều đạt**. Lỗi tool/lượt hội thoại vẫn được tính vào điểm. Bước không chạy hoặc không đo được ghi rõ `not_measured`, `partial`, `failed` hoặc coverage thiếu; không tự lấy điểm cũ điền vào. Run thiếu nhãn judge/assessment không được coi là hoàn tất. Lỗi được ghi theo stage và exit code trong manifest; pipeline tiếp tục các thành phần độc lập và trả exit code 1 nếu run chưa đầy đủ.
+
+Trên Windows, pipeline tự tạo sáu clip KWS bằng voice David/Zira đã cài. Audio nằm trong thư mục run nhưng được Git ignore; observations lưu hash clip. Máy khác có thể cấp corpus WAV tương ứng bằng `--kws-root`, hoặc chủ động bỏ phần KWS bằng `--skip-kws`; không báo 0% lỗi khi chưa có mẫu.
+
+```bash
+# Gồm MQTT: bài test có điều khiển simulator và tạm đổi adapter/state rồi phục hồi.
+.venv/Scripts/python.exe -m benchmarks.pipeline --run --mqtt
+
+# Chỉ agent; vẫn tự chấm và cập nhật báo cáo, nhóm khác được ghi chưa đo.
+.venv/Scripts/python.exe -m benchmarks.pipeline --run --components agent
+
+# Smoke test riêng, không thay báo cáo mới nhất/docs.
+.venv/Scripts/python.exe -m benchmarks.pipeline --run --components agent --only single_action-01 --no-publish
+
+# Máy không có Windows voices, dùng sáu WAV Friday/Monday/ready-David/Zira.
+.venv/Scripts/python.exe -m benchmarks.pipeline --run --kws-root .work/kws-corpus
+
+# Tính lại một run offline: không gọi LLM, Docker hoặc điều khiển thiết bị.
+.venv/Scripts/python.exe -m benchmarks.pipeline --from-run benchmarks/results/runs/<timestamp-id>
+```
+
+MQTT chỉ chạy khi có `--mqtt` hoặc chọn component `mqtt`; không có trong lệnh mặc định vì tác động adapter/trạng thái. Bài test này chạy trong process pipeline để Ctrl+C cho phép coroutine dọn trạng thái trong `finally`, không áp timeout giết process giữa cleanup. `--stage-timeout` mặc định 1.800 giây áp dụng các subprocess khác. Mỗi bước chạy tuần tự để tránh tự tạo tải RAG/agent cùng lúc với đo voice; các tải khác trên máy/provider vẫn có thể ảnh hưởng latency.
+
+Replay mặc định chọn lại các component của run nguồn, kiểm tra hash observations/nhãn judge và tính lại các chỉ số từ dữ liệu đã lưu. Báo cáo ghi `mode=replay`; không diễn giải thời gian tính lại là thời gian đo mới. Các lệnh cấp thấp như `benchmarks.run`, `benchmarks.score`, `benchmarks.rag` vẫn dùng được riêng, nhưng chỉ lệnh `benchmarks.pipeline` tự tổng hợp/cập nhật docs.
+
+## Đợt sửa và đánh giá lại ngày 08/12/2026
+
+Kết quả sau sửa lưu riêng trong [fixes-2026-12-08/comparison.json](../benchmarks/results/fixes-2026-12-08/comparison.json), không ghi đè baseline. `planning-v3` giữ nguyên 130 ca/228 lời user của v2, chỉ sửa oracle chấp nhận `set_*_enabled` và `update_*(enabled=...)` tương đương, cùng cách diễn đạt mức quạt theo nhãn control. Không thêm nhánh câu nói/case ID vào code agent. Baseline được chấm lại offline bằng cùng oracle; phần hỏi rõ chấm cả hai bản bằng `semantic-judge-v3`, không so điểm judge v2 với v3 như tiến bộ của agent.
+
+| Chỉ số, cùng phạm vi | Trước sửa | Sau sửa |
+|---|---:|---:|
+| Case pass, oracle v3 | 112/130 — 86,15% | 119/130 — 91,54% |
+| Plan Accuracy, mọi lượt | 210/228 — 92,11% | 217/228 — 95,18% |
+| Action Plan Accuracy | 116/121 — 95,87% | 117/121 — 96,69% |
+| Argument Accuracy | 94,68% | 96,28% |
+| Dialogue Success | 66/80 — 82,50% | 70/80 — 87,50% |
+| Clarification F1, judge v3 ước lượng | 57,14% | 76,19% |
+| Đề xuất ngoài ý định, càng thấp càng tốt | 15/228 — 6,58% | 8/228 — 3,51% |
+| Tool Selection Precision | 90,67% | **84,85% — hồi quy** |
+| Tool Selection F1 | 92,83% | **90,91% — hồi quy** |
+| Hỏi xác nhận thừa, judge ước lượng | 3/204 — 1,47% | **9/204 — 4,41% — hồi quy** |
+| Runtime error | 0/228 | 0/228 |
+
+Agent đặt snapshot mới trước lời user hiện tại, giữ hội thoại để nối câu bổ sung và ưu tiên lời sửa mới nhất. Ngân sách suy luận 25 giây và log timing khi thất bại giúp giới hạn/điều tra vòng lặp; không hủy commit sau dispatch. Các sửa này **chưa bảo đảm đúng ý định**: còn tự chọn điều hòa khi thiếu phòng, mở rộng đại từ sang nhiều thiết bị, thay tắt nguồn bằng chức năng khác và tự chọn giá trị sau lời đồng ý chung. Có ca vẫn trả thông số sản phẩm từ controls dù đã truy xuất tài liệu; có ca hỏi xác nhận trước khi chuẩn bị kế hoạch. Danh sách 11 ca trượt nằm trong `remaining_failed_cases` của comparison JSON.
+
+Tool precision giảm có nhiều lời gọi `cancel_pending_request` thừa trong các lượt sửa yêu cầu; không đổi oracle để bỏ qua chúng. Đã thử thêm lượt LLM kiểm tra ngữ nghĩa và rút gọn prompt, nhưng có hồi quy nên không giữ. [development-runs.json](../benchmarks/results/fixes-2026-12-08/development-runs.json) lưu summary, source hash và phạm vi từng thử nghiệm. Đây là regression sau phát triển, một repeat; không phải holdout mù hay bằng chứng cải thiện ổn định qua nhiều lần chạy.
+
+RAG chuyển sang dense + lexical candidates và BM25/RRF, giữ nguyên corpus/embedding. Trên 18 câu cố định, Recall@3 và Recall@5 tăng 16/18 → 18/18; MRR@5 tăng 0,8611 → 0,9352. Answer Correctness của prompt RAG riêng tăng 16/18 → 18/18 theo LLM judge; không suy rộng thành độ đúng của tool-agent hoặc toàn kho. Bản retrieval cuối xác minh danh sách chunk ID/nội dung giống bản đã sinh/chấm câu trả lời trước khi tái sử dụng assessment; hash và observations được lưu cùng [rag-after.json](../benchmarks/results/fixes-2026-12-08/rag-after.json).
+
+Voice đo lại hoàn tất 9/9 lượt, nhưng first result audio p50/p95 là **9.527/23.006 ms**. Ca đầu có STT 16.055 ms; nhiều lượt LLM vẫn mất vài giây. Đợt đo có các workload đánh giá khác chạy cùng lúc, nên chưa kết luận nguyên nhân hoặc tốc độ tốt hơn baseline. Giữ cả ca chậm trong [observations](../benchmarks/results/fixes-2026-12-08/voice-after-observations.json); không coi việc chưa lặp lại lỗi 51,7 giây trong 9 mẫu là đã giải quyết mọi lỗi voice. Chưa đo lại WER/KWS ở đợt này.
+
+Chạy corpus mới hoặc tính lại chỉ số sau sửa từ observations đã lưu:
+
+```bash
+.venv/Scripts/python.exe -m benchmarks.run --cases benchmarks/cases-v3.json
+.venv/Scripts/python.exe -m benchmarks.score --report benchmarks/results/fixes-2026-12-08/planning-after.json --cases benchmarks/cases-v3.json --gold benchmarks/metric-gold-v3.json --judgements benchmarks/results/fixes-2026-12-08/clarification-after.json --output .work/benchmarks/recomputed-after.json
+```
+
+Lệnh tính lại không gọi provider. Judge v3 phân biệt lời mời hỗ trợ thêm với thông tin bắt buộc cho tác vụ hiện tại: cùng câu trả lời baseline cũ, F1 đổi 48% → 57,14% chỉ do chấm lại. Observations của từng phiên bản judge vẫn được giữ. Kết quả kiểm thử code: 210 passed, 21 skipped do không có DB test riêng; đo RAG sử dụng PostgreSQL TEMP thật, rollback sau phép đo. AI/RAG đã được build và chạy lại bằng dependency có sẵn; không cần migration hoặc re-ingest.
+
 ## Bộ chỉ số đã triển khai
 
 Xem [báo cáo tổng hợp ngày 08/12/2026](../benchmarks/results/metrics-2026-12-08.md) và [JSON gồm mẫu số, scope, trạng thái và bằng chứng](../benchmarks/results/metrics-2026-12-08.json). Bộ tính nằm trong `benchmarks/metrics.py`; không dùng tên thiết bị hoặc mẫu câu để quyết định ca nào được qua.
