@@ -67,6 +67,8 @@ Interpreter không tự gọi API ghi. Kết quả phải qua grounding/validati
 
 ## Speech và RAG
 
+TTS đi qua interface chung có `context`; `HomeSpeechSynthesizer` của AI service gọi backend `/api/dashboard/speech/synthesize`. Backend lấy nhà từ thành viên đã xác thực, chọn Piper/Gemini từ cấu hình chung của nhà, giữ API key mã hóa và chuyển chỉ dẫn giọng điệu theo ngữ cảnh đã xác định. Chỉ admin được sửa cấu hình và nghe thử; mọi thành viên dùng giọng của nhà. KWS/STT vẫn local; Aura phát WAV theo đoạn, Gemini chưa stream PCM trực tiếp. Xem [speech providers](speech-providers.md).
+
 Aura mở một phiên WebSocket, AudioWorklet gửi PCM 16kHz theo frame và VAD tự kết thúc câu. VoiceSession điều phối STT, agent và TTS, sau đó tự nghe tiếp. Agent hiểu câu trả lời ngắn trong cùng hội thoại server; tool riêng cho voice ghi nhận quyết định đồng ý/từ chối kế hoạch đã được đọc đầy đủ. VoiceSession gọi quyết định backend sau khi lượt agent commit, ràng buộc đúng ID và phiên bản; không dùng keyword ở frontend để thực thi. Chat/voice có ID hội thoại riêng theo tài khoản. Các màn hình/hook voice demo cũ đã được gỡ.
 
 RAG trả nội dung và nguồn tài liệu để AI gắn citations. RAG không thay thế dữ liệu trạng thái thiết bị hoặc quyền thực thi của backend. Chưa hỗ trợ bước RAG phụ thuộc sau thao tác ghi trong cùng kế hoạch.

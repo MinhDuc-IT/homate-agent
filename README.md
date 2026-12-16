@@ -4,6 +4,8 @@ HomeMate là ứng dụng quản lý nhà thông minh với giao diện web, bac
 
 ## Tính năng
 
+- TTS local/Gemini dùng chung theo nhà, admin quản lý API key và giọng điệu theo ngữ cảnh: [hướng dẫn](docs/speech-providers.md). Chọn tại Cài đặt → Giọng nói AI; mọi thành viên dùng cấu hình TTS của nhà.
+
 - Đăng nhập PIN, access token/refresh cookie và phân quyền quản trị viên/thành viên.
 - Dashboard, phòng, thiết bị và điều khiển thủ công; cập nhật trạng thái qua WebSocket.
 - Quản lý thành viên, kịch bản, lịch một lần/lặp lại và lịch sử thực thi.

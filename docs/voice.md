@@ -1,5 +1,7 @@
 # Hội thoại giọng nói
 
+TTS của Aura dùng cấu hình **Local/Piper hoặc Gemini** chung của nhà tại Cài đặt → Giọng nói AI. Admin quản lý cấu hình và nghe thử; mọi thành viên dùng cùng giọng trong Aura. API key cloud chỉ được giải mã ở backend. Xem [provider, ngữ cảnh giọng đọc và phạm vi streaming](speech-providers.md). Các mô tả Piper dưới đây áp dụng khi chọn Local. Gemini phát theo đoạn WAV, không chuẩn bị câu nháp trước commit; lỗi TTS không chạy lại tác vụ thiết bị.
+
 ## Gọi trợ lý bằng giọng nói (mốc 7)
 
 Trên Aura ở header, chọn **Bật Friday** và cấp quyền micro một lần. Khi hiện **CHỜ “FRIDAY”**, gọi **“Friday”**, chờ tiếng báo rồi nói lệnh tiếng Việt. Có thể nói liền “Friday, điều hòa phòng khách đang đặt bao nhiêu độ?”. Trong hội thoại đã mở, các câu tiếp nối không cần gọi lại tên. Hết hội thoại hoặc user kết thúc bằng lời nói, hệ thống trở về chờ trên cùng kết nối. Nhấn Aura để tắt và giải phóng micro. Tải lại trang cần bật lại; không tự mở micro.
@@ -33,7 +35,7 @@ VoiceSession (ai-service)
   → SpeechService → speech-service/Sherpa-ONNX: STT từng câu
   → LangGraph tool agent: hỏi rõ, đọc tool, đề xuất hoặc xác nhận kế hoạch
   → backend: quyền, tham số, policy, conflict, thực thi và receipt
-  → SpeechService → speech-service/Piper: WAV phản hồi
+  → SpeechService → backend chọn adapter theo nhà → Piper/Gemini: WAV phản hồi
   → browser phát giọng nói → tiếp tục nghe hoặc đóng phiên
 ```
 
@@ -118,7 +120,7 @@ Với local development, chạy thêm speech service:
 .\.venv\Scripts\python.exe -m uvicorn app:app --app-dir apps/speech-service --host 127.0.0.1 --port 9020
 ```
 
-AI service dùng `STT_URL`, `TTS_URL` trỏ tới port 9020 qua HTTP và `KWS_URL=ws://127.0.0.1:9020/kws`. Docker dùng hostname `speech-service` cho cả HTTP và WebSocket KWS. Xem [getting started](getting-started.md) cho các service còn lại.
+AI service dùng `STT_URL` trỏ tới port 9020 và `KWS_URL=ws://127.0.0.1:9020/kws`. TTS của nhà gọi backend qua `BACKEND_URL`; backend dùng `LOCAL_TTS_URL` khi chọn Piper. Docker dùng hostname `speech-service` cho local speech và KWS. `TTS_URL` còn được giữ cho adapter local riêng, không quyết định TTS Aura. Xem [getting started](getting-started.md) cho các service còn lại.
 
 Các test `test_voice_session.py`, `test_tool_agent.py`, `voice.spec.ts`, `voiceEndpoint.spec.ts` kiểm tra phiên nhiều lượt, xác thực, audio frame, ràng buộc xác nhận và endpointing mà không cần gọi LLM thật. Để thử bằng micro, nhấn Aura và lần lượt nói câu đầy đủ, câu thiếu phòng, trả lời bằng tên phòng, rồi thử một yêu cầu cần xác nhận. Quan sát rằng mỗi lần trả lời không cần nhấn lại nút gửi.
 
