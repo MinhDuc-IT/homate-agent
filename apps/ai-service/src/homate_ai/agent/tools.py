@@ -11,7 +11,7 @@ TOOLS = [
         'query': {'type':'string','minLength':1,'maxLength':2000},
         'device_id': {'type':['string','null']}}, ['query']),
     tool('get_home_snapshot', 'Đọc phòng, thiết bị, controls và kịch bản hiện tại. Luôn dùng để tìm ID chính xác trước khi điều khiển.', {}, []),
-    tool('get_energy_report', 'Đọc điện năng theo kỳ, phòng, thiết bị và ngày tham chiếu. Lấy ID từ snapshot, không đoán ID.', {
+    tool('get_energy_report', 'Chỉ đọc lượng điện tiêu thụ theo kỳ, phòng, thiết bị và ngày tham chiếu. Không dùng để tìm thiết bị, đọc bật/tắt hay nhiệt độ; các dữ liệu đó đã có trong snapshot. Lấy ID từ snapshot, không đoán ID.', {
         'period': {'type':'string','enum':['today','7days','30days','3months','week','month','year']},
         'room_id': {'type':['string','null']}, 'device_id': {'type':['string','null']},
         'anchor': {'type':['string','null'],'description':'Ngày tham chiếu YYYY-MM-DD; bỏ trống để dùng hôm nay.'}}, []),
