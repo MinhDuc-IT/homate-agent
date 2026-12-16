@@ -6,6 +6,7 @@ import { useSession } from '@/context/SessionContext'
 import { useToast } from '@/context/ToastContext'
 import { MockPanel } from '@/screens/MockPanel'
 import { HitlSettingsPanel } from '@/screens/HitlSettingsPanel'
+import { SpeechSettingsPanel } from '@/screens/SpeechSettingsPanel'
 import {
   createUser,
   deleteUser,
@@ -48,7 +49,7 @@ export function SettingScreen() {
     ? 'mock'
     : requestedTab === 'hitl'
       ? 'hitl'
-      : 'general'
+      : requestedTab === 'speech' ? 'speech' : 'general'
 
   const [notifications, setNotifications] = useState({
     push: true,
@@ -185,6 +186,10 @@ export function SettingScreen() {
         >
           Xác nhận HITL
         </button>
+        <button type="button" onClick={() => setSearchParams({ tab: 'speech' })}
+          className={`rounded-lg px-3 py-1.5 text-[10px] font-bold ${activeTab === 'speech' ? 'bg-[#1E4D38] text-white' : 'text-[#5A6860]'}`}>
+          Giọng nói AI
+        </button>
         {isAdmin && (
           <button
             type="button"
@@ -200,7 +205,9 @@ export function SettingScreen() {
         )}
       </div>
 
-      {activeTab === 'mock' ? (
+      {activeTab === 'speech' ? (
+        <div className="min-h-0 flex-1 overflow-y-auto pr-1"><SpeechSettingsPanel /></div>
+      ) : activeTab === 'mock' ? (
         <div className="min-h-0 flex-1 overflow-y-auto pr-1">
           <MockPanel />
         </div>
