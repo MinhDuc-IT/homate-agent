@@ -45,6 +45,8 @@ services:
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-homate}:${POSTGRES_PASSWORD:-homate_local}@db:5432/${POSTGRES_DB:-homate}
       APP_ENV: ${APP_ENV:-development}
       JWT_SECRET: ${JWT_SECRET:-homate-development-change-this-secret-before-production}
+      SPEECH_CREDENTIAL_KEY: ${SPEECH_CREDENTIAL_KEY:-}
+      LOCAL_TTS_URL: http://speech-service:9020
       WEATHER_API_KEY: ${WEATHER_API_KEY:-}
       MQTT_HOST: mqtt
       MQTT_PORT: 1883

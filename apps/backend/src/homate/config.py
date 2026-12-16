@@ -18,6 +18,8 @@ class Settings(BaseSettings):
     ws_heartbeat_seconds: int = 30
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
     weather_api_key: str = ""
+    speech_credential_key: str = ""
+    local_tts_url: str = "http://127.0.0.1:9020"
     weather_lat: float = 21.028
     weather_lon: float = 105.804
     weather_ttl_seconds: int = 600
