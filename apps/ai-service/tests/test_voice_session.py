@@ -25,7 +25,7 @@ class Speech:
             assert audio.getframerate() == 16000 and audio.getnchannels() == 1
             self.decoded.append(audio.readframes(audio.getnframes()))
         return self.text
-    async def synthesize(self, token, text):
+    async def synthesize(self, token, text, **options):
         self.spoken.append(text)
         output = io.BytesIO()
         with wave.open(output, 'wb') as audio:
@@ -211,7 +211,7 @@ def test_confirmation_omits_duplicate_headings_but_preserves_repeated_effects_an
 def test_segmented_audio_can_be_interrupted_before_remaining_tts_finishes():
     import asyncio
     class SlowSpeech(Speech):
-        async def synthesize(self, token, text):
+        async def synthesize(self, token, text, **options):
             if text == 'Bạn muốn hỏi gì thêm?': await asyncio.sleep(30)
             return await super().synthesize(token, text)
     class LongAgent(Agent):
@@ -378,7 +378,7 @@ def test_long_utterance_is_discarded_and_asks_to_shorten_without_agent_execution
 
 def test_tts_failure_preserves_reply_and_reopens_listening():
     class FailingSpeech(Speech):
-        async def synthesize(self, token, text): raise AgentUnavailable('TTS unavailable')
+        async def synthesize(self, token, text, **options): raise AgentUnavailable('TTS unavailable')
     with TestClient(create_app(backend=Backend(), workflow=Workflow())) as client:
         install(client, FailingSpeech(), client.app.state.workflow)
         with client.websocket_connect('/api/ai/voice/session') as socket:

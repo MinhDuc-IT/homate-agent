@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from homate_ai.config import Settings
 from homate_ai.clients.rag import HttpKnowledgeRetriever
 from homate_ai.speech.service import SpeechService
-from homate_ai.speech.client import HttpSpeechRecognizer, HttpSpeechSynthesizer
+from homate_ai.speech.client import HttpSpeechRecognizer, HomeSpeechSynthesizer
 from homate_ai.agent.tool_agent import ToolConversationAgent
 from homate_ai.clients.workflow import WorkflowClient
 from homate_ai.agent.analysis import RequestAnalyzer
@@ -32,7 +32,7 @@ def create_app(settings=None, model=None, backend=None, recognizer=None, synthes
                 retriever=retriever or HttpKnowledgeRetriever(rag_client))
             app.state.analyzer = RequestAnalyzer(language_model, backend_tools)
             speech_client = httpx.AsyncClient(timeout=120)
-            app.state.speech = SpeechService(backend_tools, recognizer or HttpSpeechRecognizer(speech_client, settings.stt_url), synthesizer or HttpSpeechSynthesizer(speech_client, settings.tts_url))
+            app.state.speech = SpeechService(backend_tools, recognizer or HttpSpeechRecognizer(speech_client, settings.stt_url), synthesizer or HomeSpeechSynthesizer(speech_client, settings.backend_url))
             try:
                 yield
             finally:

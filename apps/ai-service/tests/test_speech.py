@@ -30,7 +30,7 @@ class Speech:
     async def transcribe(self, audio, content_type):
         self.calls.append(audio)
         return 'Tắt đèn phòng khách'
-    async def synthesize(self, text):
+    async def synthesize(self, text, **options):
         self.calls.append(text)
         return wav_bytes()
 

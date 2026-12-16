@@ -38,7 +38,7 @@ def test_voice_never_releases_speculative_audio_before_commit_or_after_reply_cha
                 assert committed[0]
                 sent.append(data)
         class Synth(Speech):
-            async def synthesize(self, token, text):
+            async def synthesize(self, token, text, **options):
                 self.spoken.append(text)
                 return b'RIFF' + text.encode()
         class DeferredAgent(Agent):

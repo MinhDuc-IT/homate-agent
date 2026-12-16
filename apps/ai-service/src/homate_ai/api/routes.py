@@ -5,6 +5,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
 from pydantic import BaseModel, ConfigDict, Field
 from homate_ai.agent.models import AgentUnavailable, BackendError
+from homate_ai.contracts import SpeechContext
 from homate_ai.agent.capabilities import catalog
 from homate_ai.agent.interpretation import AnalysisReport
 
@@ -79,6 +80,7 @@ async def analyze(body: ChatRequest, request: Request, credentials: HTTPAuthoriz
 class SpeakRequest(BaseModel):
     model_config = ConfigDict(extra='forbid')
     text: str = Field(min_length=1, max_length=4000)
+    context: SpeechContext = 'neutral'
 
 
 @router.post('/plans/{identifier}/summary')
@@ -114,7 +116,7 @@ async def synthesize(body: SpeakRequest, request: Request, credentials: HTTPAuth
     if not credentials: raise HTTPException(401, 'Vui lòng đăng nhập')
     if not body.text.strip(): raise HTTPException(422, 'Nội dung không được để trống')
     try:
-        audio = await request.app.state.speech.synthesize(credentials.credentials, body.text.strip())
+        audio = await request.app.state.speech.synthesize(credentials.credentials, body.text.strip(), context=body.context)
         return Response(audio, media_type='audio/wav', headers={'Cache-Control':'no-store'})
     except BackendError as error: raise HTTPException(error.status, str(error)) from None
     except AgentUnavailable as error: raise unavailable(error) from None

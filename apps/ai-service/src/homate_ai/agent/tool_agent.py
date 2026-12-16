@@ -272,7 +272,8 @@ class ToolConversationAgent(ConversationAgent):
                         if not pending or staged or cancelled or voice_result.get('decision'):
                             raise ValueError('No current backend pending_plan to review. If the user requested a clear executable action, call propose_plan first. If information or intent is missing, ask a clarification instead.')
                         voice_result['review_plan'] = {'id': pending['id'], 'version': pending['version']}
-                    voice_result.update(expect_reply=call.arguments['expect_reply'], close_session=call.arguments['close_session'])
+                    voice_result.update(expect_reply=call.arguments['expect_reply'], close_session=call.arguments['close_session'],
+                                        purpose=call.arguments['purpose'])
                     spoken_reply, turn_finished = call.arguments['reply'], True
                     output = {'status': 'finished'}
                 elif call.name == 'decide_pending_plan':

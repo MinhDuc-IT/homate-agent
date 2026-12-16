@@ -1,4 +1,4 @@
-from typing import Protocol
+from typing import Protocol, Literal
 from homate_ai.agent.models import ModelReply
 
 
@@ -15,8 +15,11 @@ class SpeechRecognizer(Protocol):
     async def transcribe(self, audio: bytes, content_type: str) -> str: ...
 
 
+SpeechContext = Literal['neutral', 'greeting', 'success', 'clarification', 'confirmation', 'error', 'guidance']
+
+
 class SpeechSynthesizer(Protocol):
-    async def synthesize(self, text: str) -> bytes: ...
+    async def synthesize(self, text: str, *, token: str = '', context: SpeechContext = 'neutral') -> bytes: ...
 
 
 class KnowledgeRetriever(Protocol):

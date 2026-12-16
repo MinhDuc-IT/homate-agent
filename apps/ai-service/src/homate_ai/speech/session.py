@@ -53,6 +53,18 @@ def confirmation_text(plan):
     return text if len(text) <= 4000 else None
 
 
+def response_context(result):
+    """Delivery follows structured outcomes, never guessed from Vietnamese words."""
+    statuses = {p.get('status') for p in result.get('pending_actions', [])}
+    if statuses & {'failed', 'partial', 'interrupted', 'expired'}:
+        return 'error'
+    if 'pending' in statuses:
+        return 'confirmation'
+    if statuses and statuses <= {'executed'}:
+        return 'success'
+    return 'clarification' if result.get('_voice', {}).get('purpose') == 'clarification' else 'neutral'
+
+
 class VoiceSession:
     def __init__(self, socket, speech, agent, workflow, backend, kws_factory=None):
         self.socket, self.speech, self.agent = socket, speech, agent
@@ -142,12 +154,12 @@ class VoiceSession:
         except (BackendError, AgentUnavailable):
             pass  # A failed courtesy message must never fail or replay a command.
 
-    async def synthesize_chunk(self, text):
+    async def synthesize_chunk(self, text, context='neutral'):
         async def synthesize():
             if self.preparation:
                 audio = await self.preparation.take(text)
                 if audio is not None: return audio
-            return await self.speech.synthesize(self.token, text)
+            return await self.speech.synthesize(self.token, text, context=context)
         synthesis = asyncio.create_task(synthesize())
         interrupted = asyncio.create_task(self.stop_audio.wait())
         try:
@@ -159,20 +171,21 @@ class VoiceSession:
                 if not task.done(): task.cancel()
             await asyncio.gather(synthesis, interrupted, return_exceptions=True)
 
-    async def say(self, text, expect_reply=False, close=False, offered=None):
+    async def say(self, text, expect_reply=False, close=False, offered=None, *, context='neutral'):
         await self.stop_progress()
         self.stop_audio.clear()
         self.expect_reply, self.close_after_audio = expect_reply, close
         self.offered_plan = offered
         self.final_sequence = None
-        await self.emit('reply', text=text, conversation_id=self.conversation, conversation_version=self.version)
+        await self.emit('reply', text=text, conversation_id=self.conversation, conversation_version=self.version,
+                        speech_context=context)
         if not self.connected: return
         await self.state('synthesizing')
         started = time.perf_counter()
         try:
             chunks = speech_chunks(text) if self.segmented else [text]
             for index, chunk in enumerate(chunks):
-                audio = await self.synthesize_chunk(chunk)
+                audio = await self.synthesize_chunk(chunk, context)
                 if audio is None or not self.connected: return
                 if index == 0:
                     await self.state('speaking')
@@ -184,9 +197,9 @@ class VoiceSession:
                     await self.send_audio(audio, sequence=index, last=index == len(chunks) - 1, kind='reply')
                 else:
                     await self.send_audio(audio)
-        except (BackendError, AgentUnavailable):
+        except (BackendError, AgentUnavailable) as error:
             self.offered_plan = None
-            await self.emit('error', message='Giọng đọc chưa sẵn sàng. Nội dung phản hồi vẫn được giữ lại.', stage='tts')
+            await self.emit('error', message=f'{error} Nội dung phản hồi vẫn được giữ lại.', stage='tts')
             await self.listen(True)
             return
         if not self.connected: return
@@ -205,7 +218,7 @@ class VoiceSession:
             text = recognized_text if recognized_text is not None else await self.speech.transcribe(self.token, audio, 'audio/wav')
             metrics['stt'] = round((time.perf_counter() - started) * 1000)
             if not text.strip():
-                await self.say('Mình chưa nghe rõ. Bạn nói lại nhé.', True)
+                await self.say('Mình chưa nghe rõ. Bạn nói lại nhé.', True, context='clarification')
                 return
             await self.emit('transcript', text=text)
             await self.state('thinking')
@@ -243,7 +256,8 @@ class VoiceSession:
                 finally:
                     streaming.reset(summary_stream)
                     metrics['receipt_summary'] = round((time.perf_counter() - started) * 1000)
-                await self.say(reply, close=voice.get('close_session', False))
+                await self.say(reply, close=voice.get('close_session', False),
+                    context='success' if receipt['status'] == 'executed' else 'neutral' if receipt['status'] == 'rejected' else 'error')
                 return
             plans = result.get('pending_actions', [])
             pending = next((p for p in plans if p['status'] == 'pending'), None)
@@ -253,9 +267,11 @@ class VoiceSession:
             if pending and (review or self.heard_plan != (pending['id'], pending['plan_version'])):
                 reply = confirmation_text(pending)
                 offered = (pending['id'], pending['plan_version']) if reply is not None else None
-                await self.say(reply or 'Kế hoạch này quá dài để xác nhận bằng giọng nói. Bạn chia thành yêu cầu nhỏ hơn nhé.', True, offered=offered)
+                await self.say(reply or 'Kế hoạch này quá dài để xác nhận bằng giọng nói. Bạn chia thành yêu cầu nhỏ hơn nhé.', True,
+                    offered=offered, context='confirmation' if offered else 'clarification')
             else:
-                await self.say(result['reply'], voice.get('expect_reply', False), voice.get('close_session', False))
+                await self.say(result['reply'], voice.get('expect_reply', False), voice.get('close_session', False),
+                    context=response_context(result))
         except asyncio.CancelledError:
             raise
         except (AgentUnavailable, BackendError) as error:
@@ -267,12 +283,12 @@ class VoiceSession:
                 return
             try: await self.fetch_conversation()
             except (BackendError, AgentUnavailable): pass
-            await self.say(str(error), True)
+            await self.say(str(error), True, context='error')
         except asyncio.TimeoutError:
-            await self.say('Mình chưa xác định được kết quả yêu cầu. Bạn kiểm tra trạng thái trước khi thử lại nhé.', True)
+            await self.say('Mình chưa xác định được kết quả yêu cầu. Bạn kiểm tra trạng thái trước khi thử lại nhé.', True, context='error')
         except Exception:
             logger.exception('voice_turn_failed turn_id=%s', self.turn_id)
-            await self.say('Mình chưa xử lý xong yêu cầu. Bạn kiểm tra trạng thái trước khi thử lại nhé.', True)
+            await self.say('Mình chưa xử lý xong yêu cầu. Bạn kiểm tra trạng thái trước khi thử lại nhé.', True, context='error')
         finally:
             if metrics:
                 logger.info('voice_turn_metrics turn_id=%s timings=%s', self.turn_id, metrics)
@@ -280,12 +296,14 @@ class VoiceSession:
 
     async def run_turn(self, raw, recognized_text=None):
         self.stop_audio.clear()
-        self.preparation = SpeechPreparation(lambda text: self.speech.synthesize(self.token, text)) if self.segmented else None
+        can_prepare = getattr(self.speech, 'can_prepare', None)
+        prepare = self.segmented and (await can_prepare(self.token) if can_prepare else True)
+        self.preparation = SpeechPreparation(lambda text: self.speech.synthesize(self.token, text)) if prepare else None
         preview_token = text_preview.set(self.preparation)
         if self.segmented: self.progress_task = asyncio.create_task(self.progress())
         try: await asyncio.wait_for(self.process(raw, recognized_text), timeout=150)
         except asyncio.TimeoutError:
-            await self.say('Mình chưa xác định được kết quả. Bạn kiểm tra trạng thái trước khi thử lại nhé.', True)
+            await self.say('Mình chưa xác định được kết quả. Bạn kiểm tra trạng thái trước khi thử lại nhé.', True, context='error')
         finally:
             await self.stop_progress()
             if self.preparation: await self.preparation.close()
@@ -400,7 +418,7 @@ class VoiceSession:
                 elif kind == 'utterance.discard' and self.audio is not None and event.get('turn_id') == self.turn_id:
                     self.audio = None
                     if event.get('reason') == 'too_long':
-                        await self.say('Câu này hơi dài. Bạn nói ngắn hơn nhé.', True)
+                        await self.say('Câu này hơi dài. Bạn nói ngắn hơn nhé.', True, context='clarification')
                     else:
                         await self.listen(True)
                 elif kind in {'playback.done', 'playback.stop', 'playback.failed'} and self.phase == 'speaking' and event.get('turn_id') == self.turn_id:

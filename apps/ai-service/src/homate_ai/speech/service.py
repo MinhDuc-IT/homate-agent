@@ -1,4 +1,4 @@
-from homate_ai.contracts import BackendTools, SpeechRecognizer, SpeechSynthesizer
+from homate_ai.contracts import BackendTools, SpeechRecognizer, SpeechSynthesizer, SpeechContext
 
 
 class SpeechService:
@@ -9,6 +9,10 @@ class SpeechService:
         await self.backend.identity(token)
         return await self.recognizer.transcribe(audio, content_type)
 
-    async def synthesize(self, token: str, text: str) -> bytes:
+    async def can_prepare(self, token: str) -> bool:
+        prepare = getattr(self.synthesizer, 'can_prepare', None)
+        return await prepare(token) if prepare else True
+
+    async def synthesize(self, token: str, text: str, *, context: SpeechContext = 'neutral') -> bytes:
         await self.backend.identity(token)
-        return await self.synthesizer.synthesize(text)
+        return await self.synthesizer.synthesize(text, token=token, context=context)
