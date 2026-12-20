@@ -41,7 +41,7 @@ type WsScheduleExecutedMessage = {
   error_message?: string | null;
 };
 
-type WsMessage = WsSnapshotMessage | WsDeviceUpdatedMessage | WsScheduleExecutedMessage | AmbientSuggestion;
+type WsMessage = { type: "home.changed" | "inventory.changed" | "operations.changed" } | WsSnapshotMessage | WsDeviceUpdatedMessage | WsScheduleExecutedMessage | AmbientSuggestion;
 
 export type Connectivity = Record<string, { adapter: string; status: 'online' | 'offline' | 'unknown'; last_seen_at: number | null }>;
 
@@ -225,6 +225,7 @@ export function DevicesProvider({ children }: { children: ReactNode }) {
       ws.onopen = () => {
         if (cancelled || wsRef.current !== ws) return;
         setConnected(true);
+        window.dispatchEvent(new Event("operations.changed"));
       };
 
       ws.onclose = () => {
@@ -242,6 +243,9 @@ export function DevicesProvider({ children }: { children: ReactNode }) {
         if (cancelled || wsRef.current !== ws) return;
         try {
           const message = JSON.parse(event.data as string) as WsMessage;
+            if (message.type === "operations.changed") { window.dispatchEvent(new Event("operations.changed")); return; }
+          if (message.type === "inventory.changed") { window.dispatchEvent(new Event("inventory.changed")); return; }
+          if (message.type === "home.changed") { window.location.assign("/login"); return; }
           if (message.type === "snapshot") {
             setDevices(message.devices);
             setLoading(false);

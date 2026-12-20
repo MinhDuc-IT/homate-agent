@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { FirstHome } from '@/screens/FirstHome'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { LogoIcon } from '@/assets/icons/HomemateIcons'
 import { ShieldLockIcon } from '@/assets/icons/HomeMindIcons'
@@ -10,17 +11,19 @@ import { cn } from '@/utils/cn'
 
 export function Login() {
   const navigate = useNavigate()
-  const { session, login, houseName, members, homeLoading, homeError } = useSession()
+  const { session, login, homeId, homes, houseName, members, homeLoading, homeError } = useSession()
   const { showToast } = useToast()
   const [selected, setSelected] = useState('')
   const [pin, setPin] = useState('')
   const [submitting, setSubmitting] = useState(false)
 
   const activeId = selected || (members.length > 0 ? members[0].id : '')
+  const homeActive = homes.some(home => home.id === homeId && home.active)
 
   if (session) {
     return <Navigate to={ROUTES.dashboard} replace />
   }
+  if (!homeLoading && !homeError && homes.length === 0) return <FirstHome />
 
   const enter = async () => {
     if (homeLoading || !activeId) {
@@ -92,7 +95,7 @@ export function Login() {
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-cyan-400 opacity-75" />
                   <span className="relative inline-flex h-2 w-2 rounded-full bg-cyan-500" />
                 </span>
-                <span>Online</span>
+                <span>{homeLoading ? 'Đang kết nối' : homeError ? 'Chưa kết nối' : 'Đã kết nối hub'}</span>
               </div>
             </div>
 
@@ -221,7 +224,7 @@ export function Login() {
             type="button"
             className="group relative flex w-full items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#1E4D38] via-[#235841] to-[#1E4D38] py-3.5 px-4 text-sm font-bold text-white shadow-lg shadow-[#1E4D38]/25 transition-all duration-200 hover:shadow-xl hover:shadow-cyan-600/20 active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
             onClick={() => void enter()}
-            disabled={homeLoading || !members.length || submitting}
+            disabled={homeLoading || !members.length || submitting || !homeActive}
           >
             {submitting ? (
               <span className="flex items-center gap-2">

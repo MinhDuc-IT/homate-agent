@@ -2,10 +2,13 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { cn } from '@/utils/cn'
 import { useDevices } from '@/context/DevicesContext'
 import { SimulationDevicePanel } from '@/components/homemind/SimulationDevicePanel'
+import { useSession } from '@/context/SessionContext'
 
 type ViewOption = { id: string; label: string }
 
 export function UnityViewport({ className }: { className?: string }) {
+  const { homeId, homes } = useSession()
+  const scene = homes.find(home => home.id === homeId)?.simulation_scene
   const iframeRef = useRef<HTMLIFrameElement>(null)
   const { devices } = useDevices()
   const [deviceSync, setDeviceSync] = useState(false)
@@ -76,6 +79,7 @@ export function UnityViewport({ className }: { className?: string }) {
   }, [views, focusDevices])
   useEffect(() => {
     const controller = new AbortController()
+    if (scene !== 'casa') return
     fetch('/unity/build-status.json', { cache: 'no-store', signal: controller.signal })
       .then(async response => {
         if (!response.ok) throw new Error('Unavailable')
@@ -97,7 +101,8 @@ export function UnityViewport({ className }: { className?: string }) {
       })
       .catch(() => { if (!controller.signal.aborted) setStatus('unavailable') })
     return () => controller.abort()
-  }, [attempt])
+  }, [attempt, scene])
+  if (scene !== 'casa') return <div className={cn('flex h-full items-center justify-center p-6 text-sm text-slate-600', className)}>Nhà này chưa có mô hình 3D.</div>
   return (
     <section className={cn('relative flex min-h-0 flex-1 flex-col overflow-hidden rounded-2xl bg-[#101E19]', className)} aria-label="Mô hình nhà 3D">
       {status === 'ready' ? (

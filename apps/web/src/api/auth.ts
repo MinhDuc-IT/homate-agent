@@ -2,7 +2,7 @@ import { API_DASHBOARD } from '@/config/api'
 import { apiFetch, readJson, setAccessToken, clearAccessToken } from '@/api/http'
 import type { HomeMember } from '@/api/home'
 
-export type AuthUser = HomeMember
+export type AuthUser = HomeMember & { home_id: string }
 
 export type TokenResponse = {
   access_token: string
@@ -11,11 +11,11 @@ export type TokenResponse = {
   user: AuthUser
 }
 
-export async function loginRequest(userId: string, pin: string): Promise<TokenResponse> {
+export async function loginRequest(userId: string, pin: string, homeId?: string): Promise<TokenResponse> {
   const response = await apiFetch(`${API_DASHBOARD}/auth/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ user_id: userId, pin }),
+    body: JSON.stringify({ user_id: userId, pin, home_id: homeId }),
     skipAuth: true,
     skipRefresh: true,
   })

@@ -78,13 +78,7 @@ export type DeviceControl =
   | LevelControl
   | ActionControl;
 
-export type RoomId =
-  | "living"
-  | "bed"
-  | "kitchen"
-  | "bath"
-  | "office"
-  | "balcony";
+export type RoomId = string;
 
 export interface Device {
   id: string;
