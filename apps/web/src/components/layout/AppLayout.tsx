@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom'
 import {
-  BellIcon,
   LogoIcon,
   NavCameraIcon,
   NavDeviceIcon,
@@ -12,6 +11,7 @@ import {
   NavSettingIcon,
   UserIcon,
 } from '@/assets/icons/HomemateIcons'
+import { NotificationBell } from '@/components/layout/NotificationBell'
 import { VoiceDock } from '@/components/homemind/VoiceDock'
 import { ROUTES } from '@/config/routes'
 import { useSession } from '@/context/SessionContext'
@@ -20,7 +20,8 @@ import { cn } from '@/utils/cn'
 export function AppLayout() {
   const navigate = useNavigate()
   const location = useLocation()
-  const { session, logout } = useSession()
+  const { session, logout, isAdmin } = useSession()
+  const [quickOpen, setQuickOpen] = useState(false)
   const [profileMenuOpen, setProfileMenuOpen] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
@@ -210,39 +211,14 @@ export function AppLayout() {
           <VoiceDock variant="header" />
 
           <div className="flex shrink-0 items-center gap-2">
-            {/* Notification Bell with Badge */}
-            <div className="relative">
-              <button
-                type="button"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-[#E4E9E1] bg-white text-[#5A6860] shadow-xs transition hover:bg-[#F2F6F0] hover:text-[#1C2721]"
-                aria-label="Notifications"
-                onClick={() => navigate(ROUTES.camera)}
-              >
-                <BellIcon className="h-4 w-4" />
-              </button>
-              <span className="absolute -top-0.5 -right-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-red-500 text-[10px] font-bold text-white shadow-xs">
-                1
-              </span>
-            </div>
-
-            {/* Quick Add Button */}
-            <button
-              type="button"
-              className="flex h-9 w-9 items-center justify-center rounded-full bg-[#1E4D38] text-white shadow-sm transition hover:bg-[#153828]"
-              title="Thêm thiết bị / kịch bản mới"
-              onClick={() => navigate(ROUTES.devices)}
-              aria-label="Add"
-            >
-              <svg
-                className="h-5 w-5"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.5"
-              >
-                <path d="M12 5v14M5 12h14" />
-              </svg>
-            </button>
+            <NotificationBell />
+            {isAdmin && <div className="relative">
+              <button type="button" aria-label="Thêm nhanh" aria-expanded={quickOpen} onClick={() => setQuickOpen(v => !v)} className="flex h-9 w-9 items-center justify-center rounded-full bg-[#1E4D38] text-xl text-white">+</button>
+              {quickOpen && <nav aria-label="Thêm nhanh" className="absolute right-0 top-12 z-50 w-48 rounded-xl border bg-white p-2 shadow-xl">
+                {[['Thêm thiết bị','/settings?tab=inventory'],['Tạo kịch bản','/scenes?create=1'],['Tạo lịch','/schedules?create=1']].map(([label,url]) => <button key={url} onClick={() => {setQuickOpen(false);navigate(url)}} className="block w-full rounded-lg p-2 text-left text-sm hover:bg-green-50">{label}</button>)}
+                <button onClick={() => setQuickOpen(false)} className="p-2 text-xs text-gray-500">Đóng</button>
+              </nav>}
+            </div>}
           </div>
         </header>
 

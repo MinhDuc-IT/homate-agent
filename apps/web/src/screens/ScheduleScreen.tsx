@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { createSchedule, deleteSchedule, fetchSchedules, updateSchedule, type Schedule, type ScheduleWrite } from '@/api/schedules'
 import { fetchScenes, type Scene } from '@/api/scenes'
 import { TabletScreen } from '@/components/layout/TabletScreen'
@@ -26,6 +27,13 @@ export function ScheduleScreen() {
   const [form, setForm] = useState<ScheduleWrite>(emptyForm)
   const [editing, setEditing] = useState<string | null>(null)
   const [showForm, setShowForm] = useState(false)
+  const [params, setParams] = useSearchParams()
+  useEffect(() => {
+    if (isAdmin && params.get('create') === '1') {
+      setForm(emptyForm); setEditing(null); setShowForm(true)
+      setParams({}, {replace:true})
+    }
+  },[isAdmin,params,setParams])
 
   const load = async () => {
     const [schedules, sceneItems] = await Promise.all([fetchSchedules(), fetchScenes()])

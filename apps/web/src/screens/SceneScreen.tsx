@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react'
+import { useSearchParams } from 'react-router-dom'
 import { CloseIcon } from '@/assets/icons/CommonIcons'
 import {
   ClapperboardIcon,
@@ -216,6 +217,10 @@ export function SceneScreen() {
   const [saving, setSaving] = useState(false)
 
   const [createOpen, setCreateOpen] = useState(false)
+  const [params, setParams] = useSearchParams()
+  useEffect(() => {
+    if (isAdmin && params.get('create') === '1') {setCreateOpen(true);setParams({}, {replace:true})}
+  },[isAdmin,params,setParams])
   const [newName, setNewName] = useState('')
 
   const deviceById = useMemo(
