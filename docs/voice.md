@@ -1,6 +1,6 @@
 # Hội thoại giọng nói
 
-TTS của Aura dùng cấu hình **Local/Piper hoặc Gemini** chung của nhà tại Cài đặt → Giọng nói AI. Admin quản lý cấu hình và nghe thử; mọi thành viên dùng cùng giọng trong Aura. API key cloud chỉ được giải mã ở backend. Xem [provider, ngữ cảnh giọng đọc và phạm vi streaming](speech-providers.md). Các mô tả Piper dưới đây áp dụng khi chọn Local. Gemini phát theo đoạn WAV, không chuẩn bị câu nháp trước commit; lỗi TTS không chạy lại tác vụ thiết bị.
+TTS của Aura dùng cấu hình **Local/Piper hoặc Gemini** chung của nhà tại Cài đặt → Trợ lý & giọng nói. Admin quản lý cấu hình và nghe thử; mọi thành viên dùng cùng giọng trong Aura. API key cloud chỉ được giải mã ở backend. Xem [provider, ngữ cảnh giọng đọc và phạm vi streaming](speech-providers.md). Các mô tả Piper dưới đây áp dụng khi chọn Local. Gemini phát theo đoạn WAV, không chuẩn bị câu nháp trước commit; lỗi TTS không chạy lại tác vụ thiết bị.
 
 ## Gọi trợ lý bằng giọng nói (mốc 7)
 

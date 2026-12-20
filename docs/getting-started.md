@@ -57,7 +57,7 @@ docker compose ps
 
 Backend Docker luôn dùng `db:5432`; `DATABASE_URL` trong `.env` dành cho local không thay địa chỉ nội bộ này. AI service Docker dùng `http://backend:8000`. Frontend Nginx proxy `/api/ai/` về AI service, `/api/` và `/ws/` về backend.
 
-Backend chạy `alembic upgrade head`, khởi tạo dữ liệu mẫu nếu cần, rồi nhận request. Lần khởi động đầu có thể mất thời gian để tạo dữ liệu điện năng.
+Backend chạy `alembic upgrade head` rồi nhận request. Hub trống hiển thị **Tạo nhà đầu tiên**, không tự thêm dữ liệu mẫu. Muốn demo trên database trống: chạy `docker compose exec backend python -m homate.seed_demo`, rồi `docker compose restart backend`. Không xóa volume đang có để thử luồng này; dùng database/Compose project riêng.
 
 ```powershell
 Invoke-RestMethod http://localhost:8000/health

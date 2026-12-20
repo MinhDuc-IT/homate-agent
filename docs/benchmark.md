@@ -1,5 +1,7 @@
 # Benchmark HomeMate
 
+Bộ kiểm tra bổ sung cho nhà trống nằm ở `benchmarks/empty-home-cases.json` (6 kịch bản, 9 lượt). Chạy riêng bằng `python -m benchmarks.run --cases benchmarks/empty-home-cases.json --split all --run --output .work/benchmarks/empty-home`; đây là lập luận trên fixture, không phải kiểm thử toàn bộ sản phẩm. Kiểm thử tạo/chuyển nhà và thêm thiết bị bằng trình duyệt dùng database tạm qua `python tools/test_home_lifecycle.py`. Xem [hướng dẫn nhà và thiết bị](homes-and-devices.md).
+
 <!-- benchmark:auto:start -->
 ## Kết quả mới nhất — tự động
 

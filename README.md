@@ -4,7 +4,10 @@ HomeMate là ứng dụng quản lý nhà thông minh với giao diện web, bac
 
 ## Tính năng
 
-- TTS local/Gemini dùng chung theo nhà, admin quản lý API key và giọng điệu theo ngữ cảnh: [hướng dẫn](docs/speech-providers.md). Chọn tại Cài đặt → Giọng nói AI; mọi thành viên dùng cấu hình TTS của nhà.
+- Quản lý nhiều hồ sơ nhà trên một hub local, tạo nhà trống và thêm thiết bị theo danh mục model: [hướng dẫn nhà và thiết bị](docs/homes-and-devices.md).
+
+- TTS local/Gemini dùng chung theo nhà, admin quản lý API key và giọng điệu theo ngữ cảnh: [hướng dẫn](docs/speech-providers.md). Chọn tại Cài đặt → Trợ lý & giọng nói; mọi thành viên dùng cấu hình TTS của nhà.
+- Hồ sơ/đổi PIN cá nhân, trạng thái hub, lịch sử thực thi và thông báo thật: [hướng dẫn hệ thống](docs/system-and-activity.md).
 
 - Đăng nhập PIN, access token/refresh cookie và phân quyền quản trị viên/thành viên.
 - Dashboard, phòng, thiết bị và điều khiển thủ công; cập nhật trạng thái qua WebSocket.
@@ -36,7 +39,7 @@ OPENROUTER_API_KEY=your-private-key
 OPENROUTER_MODEL_NAME=openai/gpt-4o-mini
 ```
 
-Đăng nhập mẫu: **Minh Đức / PIN 1234**. Dữ liệu phát triển gồm nhà Michelin Bois, 6 phòng, 22 thiết bị và 4 thành viên.
+Hub mới chưa có nhà sẽ hiển thị **Tạo nhà đầu tiên**. Nhà và dữ liệu đã có được giữ nguyên. Nếu cần nhà mô phỏng trên database trống, chạy `docker compose exec backend python -m homate.seed_demo` rồi `docker compose restart backend`. Nhà mẫu Michelin Bois có 4 phòng, 37 thiết bị và 4 thành viên; đăng nhập mẫu **Minh Đức / PIN 1234**.
 
 | Thành phần | Địa chỉ |
 |---|---|

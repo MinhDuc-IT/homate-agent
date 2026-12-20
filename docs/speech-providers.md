@@ -1,6 +1,6 @@
 # TTS local và Gemini trong Aura
 
-Mở **Cài đặt → Giọng nói AI**. Admin cấu hình giọng nói chung cho nhà; mọi thành viên trong cùng nhà dùng cấu hình đó qua Aura và API tổng hợp giọng nói. Thành viên thường chỉ xem cấu hình, không được sửa hoặc nghe thử. Nhà chưa cấu hình mặc định dùng Local. Không cần đổi STT/KWS hoặc LLM của agent. Giọng và phong cách mới áp dụng ở lần tổng hợp tiếp theo, không thay audio đã tạo.
+Mở **Cài đặt → Trợ lý & giọng nói**. Admin cấu hình giọng nói chung cho nhà; mọi thành viên trong cùng nhà dùng cấu hình đó qua Aura và API tổng hợp giọng nói. Thành viên thường chỉ xem cấu hình, không được sửa hoặc nghe thử. Nhà chưa cấu hình mặc định dùng Local. Không cần đổi STT/KWS hoặc LLM của agent. Giọng và phong cách mới áp dụng ở lần tổng hợp tiếp theo, không thay audio đã tạo.
 
 1. Chọn Local để nghe Piper hoặc Gemini để nghe cloud.
 2. Với Gemini, nhập API key từ Google AI Studio có quyền sử dụng `gemini-3.8-flash-lite-tts`, chọn giọng, phong cách và lưu.
