@@ -3,7 +3,7 @@ from copy import deepcopy
 from uuid import uuid4
 from homate_ai.agent.models import BackendError
 
-VERSION = 'house-v1'
+VERSION = 'house-v2'
 
 
 def toggle(key, label):
@@ -58,6 +58,8 @@ class Backend:
     def __init__(self, setup=None):
         self.snapshot, self.calls = deepcopy(SNAPSHOT), []
         self.role = (setup or {}).get('role','admin')
+        if (setup or {}).get('empty_home'):
+            self.snapshot = {'rooms': [], 'devices': [], 'scenes': [], 'device_conflicts': []}
         for identifier, state in (setup or {}).get('states',{}).items():
             next(d for d in self.snapshot['devices'] if d['id']==identifier)['state'].update(state)
 
@@ -79,7 +81,7 @@ class Backend:
             found=next((s for s in self.snapshot['scenes'] if s['id']==arguments['scene_id']),None)
             if found: return deepcopy(found)
             raise BackendError(404,'Scene not found')
-        if name=='list_schedules': return {'schedules':[deepcopy(SCHEDULE)]}
+        if name=='list_schedules': return {'schedules':[deepcopy(SCHEDULE)] if self.snapshot['devices'] else []}
         if name=='get_schedule' and arguments['schedule_id']=='morning': return deepcopy(SCHEDULE)
         if name=='get_schedule_runs': return {'runs':[]}
         raise BackendError(400,'Unsupported benchmark tool; production writes are unavailable')
@@ -87,11 +89,11 @@ class Backend:
 
 class Retriever:
     """Fixed passages test agent source selection, not vector retrieval quality."""
-    def __init__(self): self.calls=[]
+    def __init__(self, device_ids=None): self.calls=[]; self.device_ids=device_ids
 
     async def retrieve(self, token, query, device_id=None):
         self.calls.append({'tool':'search_knowledge','arguments':{'query':query,'device_id':device_id}})
-        docs=[d for d in DOCUMENTS if not device_id or d['device_id']==device_id]
+        docs=[d for d in DOCUMENTS if (not device_id or d['device_id']==device_id) and (self.device_ids is None or d['device_id'] in self.device_ids)]
         return [{**deepcopy(d),'chunk_id':'fixture-'+d['device_id'],'document_id':'fixture-'+d['device_id'],
                  'score':1.0,'metadata':{'fixture':True},'source':'benchmark://'+d['filename']} for d in docs]
 

@@ -1,0 +1,26 @@
+{
+  "version": "empty-home-v1",
+  "cases": [
+    {"id":"empty-inventory","category":"empty_home","label":"Nhà chưa có thiết bị","split":"dev","setup":{"empty_home":true},"turns":[
+      {"text":"Nhà mình có những thiết bị nào?","expect":{"steps":[],"pending":false,"reply_any":["chưa có","không có"],"forbidden_tools":["propose_plan","get_energy_report"]}}
+    ]},
+    {"id":"empty-control-followup","category":"empty_home","label":"Yêu cầu điều khiển nối tiếp trong nhà trống","split":"dev","setup":{"empty_home":true},"turns":[
+      {"text":"Bật đèn phòng khách giúp mình","expect":{"steps":[],"pending":false,"reply_any":["chưa có","không có"],"forbidden_tools":["propose_plan","get_energy_report"]}},
+      {"text":"Vậy bật hết lên đi","expect":{"steps":[],"pending":false,"reply_any":["chưa có","không có"],"forbidden_tools":["propose_plan","get_energy_report"]}}
+    ]},
+    {"id":"empty-temperature","category":"empty_home","label":"Không suy diễn thiết bị đang tắt","split":"dev","setup":{"empty_home":true},"turns":[
+      {"text":"Điều hòa đang bao nhiêu độ?","expect":{"steps":[],"pending":false,"reply_any":["chưa có","không có"],"forbidden_tools":["propose_plan","get_energy_report"]}},
+      {"text":"Ý mình là phòng khách ấy","expect":{"steps":[],"pending":false,"reply_any":["chưa có","không có"],"forbidden_tools":["propose_plan","get_energy_report"]}}
+    ]},
+    {"id":"empty-all-off","category":"empty_home","label":"Phạm vi toàn nhà không có mục tiêu","split":"dev","setup":{"empty_home":true},"turns":[
+      {"text":"Tắt hết thiết bị trong nhà đi","expect":{"steps":[],"pending":false,"reply_any":["chưa có","không có"],"forbidden_tools":["propose_plan","get_energy_report"]}}
+    ]},
+    {"id":"empty-history","category":"empty_home","label":"Không chặn lịch sử khi inventory trống","split":"dev","setup":{"empty_home":true},"turns":[
+      {"text":"Cho tôi xem điện năng tiêu thụ tháng này","expect":{"steps":[],"pending":false,"tools":["get_energy_report"],"reply_any":["12.5","12,5"]}}
+    ]},
+    {"id":"empty-natural-request","category":"empty_home","label":"Cách nói đời thường trong nhà mới","split":"holdout","setup":{"empty_home":true},"turns":[
+      {"text":"Vừa chuyển nhà xong, mở rèm cho sáng nào","expect":{"steps":[],"pending":false,"reply_any":["chưa có","không có"],"forbidden_tools":["propose_plan","get_energy_report"]}},
+      {"text":"Ừ cứ mở đi","expect":{"steps":[],"pending":false,"reply_any":["chưa có","không có"],"forbidden_tools":["propose_plan","get_energy_report"]}}
+    ]}
+  ]
+}

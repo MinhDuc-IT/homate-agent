@@ -29,7 +29,7 @@ DEFAULT=Path(__file__).with_name('cases.json')
 def validate_suite(suite):
     cases=suite['cases']
     if len({c['id'] for c in cases})!=len(cases): raise ValueError('Duplicate case IDs')
-    known={'steps','tools','tools_any','reply_any','source','question','pending','oracle','ordered'}
+    known={'steps','tools','tools_any','reply_any','source','question','pending','oracle','ordered','forbidden_tools'}
     for case in cases:
         if case['split'] not in {'dev','holdout'} or not case['turns']: raise ValueError('Invalid case')
         for turn in case['turns']:
@@ -54,6 +54,7 @@ def check(expect, response, steps, calls, snapshot=None):
     matched = equivalent(expect['steps'],steps,snapshot or SNAPSHOT,expect.get('ordered',False)) if expect.get('oracle')=='effects' else actual==expect.get('steps')
     if 'steps' in expect and not matched:
         failures.append('proposal_mismatch')
+    if names.intersection(expect.get('forbidden_tools', [])): failures.append('forbidden_tool_called')
     if not set(expect.get('tools',[]))<=names: failures.append('required_tool_missing')
     if expect.get('tools_any') and not names.intersection(expect['tools_any']): failures.append('required_source_missing')
     reply=response.get('reply','')
@@ -83,7 +84,8 @@ class RecordingModel:
 
 
 async def run_case(case, repeat, settings):
-    backend,workflow,retriever=Backend(case.get('setup')),Workflow(),Retriever()
+    backend,workflow=Backend(case.get('setup')),Workflow()
+    retriever=Retriever([d['id'] for d in backend.snapshot['devices']])
     usage=[]
     async def capture(response):
         await response.aread()
