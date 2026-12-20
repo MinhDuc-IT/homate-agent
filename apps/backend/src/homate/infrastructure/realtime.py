@@ -34,6 +34,14 @@ class ConnectionManager:
     def connection_count(self) -> int:
         return len(self._connections)
 
+    async def close_all(self, event='home.changed'):
+        await self.broadcast_json({'type': event})
+        async with self._lock:
+            sockets, self._connections = list(self._connections), set()
+        for socket in sockets:
+            try: await socket.close(code=4401, reason='Hub changed homes')
+            except (RuntimeError, WebSocketDisconnect): pass
+
     async def connect(self, websocket: WebSocket) -> None:
         await websocket.accept()
         async with self._lock:
@@ -172,6 +180,10 @@ class PendingHitlStore:
 
     def bind_ui_manager(self, manager: ConnectionManager) -> None:
         self._ui_manager = manager
+
+    def clear(self):
+        self._by_id.clear()
+        self._clarify_by_session.clear()
 
     def set_ttl_seconds(self, ttl_seconds: float) -> None:
         self._ttl_seconds = max(5.0, min(300.0, float(ttl_seconds)))

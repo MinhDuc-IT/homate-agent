@@ -26,7 +26,7 @@ DeviceIconKind = Literal[
     "droplet",
 ]
 
-RoomId = Literal["living", "bed", "kitchen", "bath", "office", "balcony"]
+RoomId = str
 
 ActionVariant = Literal["primary", "danger"]
 

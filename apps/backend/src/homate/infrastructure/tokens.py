@@ -23,13 +23,14 @@ def _encode(payload: dict[str, Any], *, minutes: float | None = None, days: floa
     return jwt.encode(body, settings.jwt_secret, algorithm="HS256")
 
 
-def create_access_token(*, user_id: str, role: str, home_id: str, name: str) -> str:
+def create_access_token(*, user_id: str, role: str, home_id: str, name: str, hub_version: int = 0) -> str:
     settings = get_settings()
     return _encode(
         {
             "sub": user_id,
             "role": role,
             "home_id": home_id,
+            "hub_version": hub_version,
             "name": name,
             "typ": "access",
         },
@@ -37,13 +38,14 @@ def create_access_token(*, user_id: str, role: str, home_id: str, name: str) -> 
     )
 
 
-def create_refresh_token(*, user_id: str, role: str, home_id: str, name: str) -> str:
+def create_refresh_token(*, user_id: str, role: str, home_id: str, name: str, hub_version: int = 0) -> str:
     settings = get_settings()
     return _encode(
         {
             "sub": user_id,
             "role": role,
             "home_id": home_id,
+            "hub_version": hub_version,
             "name": name,
             "typ": "refresh",
         },

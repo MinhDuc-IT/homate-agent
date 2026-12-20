@@ -42,6 +42,14 @@ def get_user(path: str, user_id: str) -> dict[str, Any] | None:
         return None
     return {'id': row['id'], 'home_id': row['home_id'], 'name': row['display_name'], 'initial': row['initial'], 'role': row['role'], 'email': row['email'], 'phone': row['phone'], 'pin_hash': row['pin_hash'], 'is_active': bool(row['is_active'])}
 
+def change_pin(path, home_id, user_id, current, new):
+    from homate.modules.identity.domain.security import verify_pin
+    with connect(path) as conn:
+        user = conn.execute('SELECT pin_hash FROM users WHERE id=%s AND home_id=%s AND is_active=1 FOR UPDATE', (user_id,home_id)).fetchone()
+        if not user or not verify_pin(user['pin_hash'],current): return False
+        conn.execute('UPDATE users SET pin_hash=%s,updated_at=now() WHERE id=%s', (hash_pin(new),user_id))
+    return True
+
 def list_users(path: str, home_id: str) -> list[dict[str, Any]]:
     with _LOCK:
         conn = connect(path)
@@ -114,7 +122,7 @@ def deactivate_user(path: str, home_id: str, user_id: str) -> None:
 ROOM_AMBIENT_COLUMNS: dict[str, str] = {'occupied': 'INTEGER NOT NULL DEFAULT 1', 'occupancy_changed_at': 'TEXT', 'indoor_temp_c': 'REAL', 'indoor_humidity': 'REAL DEFAULT 55.0', 'last_suggested_at': 'TEXT'}
 USER_PROFILE_COLUMNS: dict[str, str] = {'email': 'TEXT', 'phone': 'TEXT'}
 
-def _ensure_energy_defaults(conn: psycopg.Connection) -> None:
+def _ensure_energy_defaults(conn: psycopg.Connection, *, seed_demo=True) -> None:
     """Create conservative estimated-power profiles for every catalog device."""
     now = _now()
     conn.execute("""
@@ -159,7 +167,7 @@ def _ensure_energy_defaults(conn: psycopg.Connection) -> None:
                '{"price_per_kwh":2500,"vat_rate":0.1}',
                '2020-01-01T00:00:00+00:00', 1, %s, %s
         FROM homes ON CONFLICT DO NOTHING""", (now, now))
-    _seed_energy_demo(conn)
+    if seed_demo: _seed_energy_demo(conn)
 
 def _seed_energy_demo(conn: psycopg.Connection) -> None:
     """Seed 30 rolling days once so energy dashboards are useful immediately."""
@@ -194,7 +202,8 @@ def _seed_energy_demo(conn: psycopg.Connection) -> None:
            VALUES (%s, 'energy.demo_seeded', 'true', %s)
            ON CONFLICT(home_id, key) DO UPDATE SET value='true', updated_at=excluded.updated_at""", (HOME_ID, now_text))
 
-def init_and_seed(path: str) -> None:
+def init_and_seed(path: str, *, seed_demo=True) -> None:
+    if not seed_demo: return
     with _LOCK:
         conn = connect(path)
         try:
@@ -204,6 +213,8 @@ def init_and_seed(path: str) -> None:
                        phone=COALESCE(phone, '+84 912 345 678')
                    WHERE id='minh-duc'""")
             existing = conn.execute('SELECT COUNT(*) AS n FROM homes').fetchone()['n']
+            if not seed_demo:
+                return
             if existing:
                 added = _insert_missing_devices(conn)
                 conflicts_added = _insert_missing_conflicts(conn)
@@ -216,6 +227,7 @@ def init_and_seed(path: str) -> None:
                     logger.info('[POSTGRES] already seeded (%s home rows)', existing)
                 return
             _seed(conn)
+            conn.execute("UPDATE homes SET simulation_scene='casa' WHERE id=%s", (HOME_ID,))
             _ensure_simulation_bindings(conn)
             _ensure_energy_defaults(conn)
             conn.commit()
@@ -226,11 +238,11 @@ def init_and_seed(path: str) -> None:
         finally:
             conn.close()
 
-def load_devices(path: str) -> list[Device]:
+def load_devices(path: str, home_id: str | None = None) -> list[Device]:
     with _LOCK:
         conn = connect(path)
         try:
-            rows = conn.execute('SELECT id, name, room_id, kind, state, capabilities FROM devices ORDER BY id').fetchall()
+            rows = conn.execute('SELECT id, name, room_id, kind, state, capabilities FROM devices' + ' WHERE removed_at IS NULL' + (' AND home_id=%s' if home_id else '') + ' ORDER BY id', (home_id,) if home_id else ()).fetchall()
         finally:
             conn.close()
     devices: list[Device] = []
@@ -238,11 +250,13 @@ def load_devices(path: str) -> list[Device]:
         devices.append(Device.model_validate({'id': row['id'], 'name': row['name'], 'room': row['room_id'], 'kind': row['kind'], 'state': json.loads(row['state']), 'controls': json.loads(row['capabilities'])}))
     return devices
 
-def load_device_aliases(path: str) -> dict[str, list[str]]:
+def load_device_aliases(path: str, home_id: str | None = None) -> dict[str, list[str]]:
     with _LOCK:
         conn = connect(path)
         try:
-            rows = conn.execute('SELECT device_id, alias FROM device_aliases ORDER BY device_id, alias').fetchall()
+            rows = conn.execute('''SELECT a.device_id,a.alias FROM device_aliases a JOIN devices d ON d.id=a.device_id
+                WHERE d.removed_at IS NULL''' + (' AND d.home_id=%s' if home_id else '') + ' ORDER BY a.device_id,a.alias',
+                (home_id,) if home_id else ()).fetchall()
         finally:
             conn.close()
     aliases: dict[str, list[str]] = {}
@@ -334,11 +348,11 @@ def mark_room_suggested(path: str, home_id: str, room_id: str) -> None:
         finally:
             conn.close()
 
-def load_home(path: str) -> dict[str, Any]:
+def load_home(path: str, home_id: str | None = None) -> dict[str, Any]:
     with _LOCK:
         conn = connect(path)
         try:
-            home = conn.execute('SELECT id, name, timezone FROM homes LIMIT 1').fetchone()
+            home = conn.execute('SELECT id, name, timezone, simulation_scene FROM homes WHERE id=%s', (home_id or HOME_ID,)).fetchone()
             if home is None:
                 raise LookupError('No home row in PostgreSQL')
             members = conn.execute("""
@@ -355,7 +369,7 @@ def load_home(path: str) -> dict[str, Any]:
                 """, (home['id'],)).fetchall()
         finally:
             conn.close()
-    return {'id': home['id'], 'name': home['name'], 'timezone': home['timezone'], 'members': [{'id': row['id'], 'name': row['display_name'], 'initial': row['initial'], 'role': row['role']} for row in members], 'rooms': [{'id': row['id'], 'label': row['label']} for row in rooms]}
+    return {'id': home['id'], 'name': home['name'], 'timezone': home['timezone'], 'simulation_scene': home['simulation_scene'], 'members': [{'id': row['id'], 'name': row['display_name'], 'initial': row['initial'], 'role': row['role']} for row in members], 'rooms': [{'id': row['id'], 'label': row['label']} for row in rooms]}
 
 def _scene_dict(conn: psycopg.Connection, row: dict) -> dict[str, Any]:
     steps = conn.execute("""
@@ -579,7 +593,7 @@ def load_simulation_catalog(path: str, home_id: str) -> list[dict[str, Any]]:
             b.scene_id, b.object_name, b.source_ref, b.binding_kind,
             CASE WHEN b.device_id IS NULL THEN 'unmapped' ELSE 'mapped' END AS model_status
             FROM devices d LEFT JOIN device_simulation_bindings b ON b.device_id=d.id AND b.home_id=d.home_id
-            WHERE d.home_id=%s ORDER BY d.room_id, d.id''', (home_id,)).fetchall()
+            WHERE d.home_id=%s AND d.removed_at IS NULL ORDER BY d.room_id, d.id''', (home_id,)).fetchall()
 
 def _insert_device(conn: psycopg.Connection, device: Device, now: str) -> None:
     device_type = KIND_TO_TYPE.get(device.kind, device.kind)

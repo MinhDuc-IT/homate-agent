@@ -38,4 +38,7 @@ class PendingAmbientSuggestions:
         for request_id in [key for key, item in self._items.items() if item.expires_at <= now]:
             self._items.pop(request_id, None)
 
+    def clear(self):
+        self._items.clear()
+
 pending_ambient = PendingAmbientSuggestions(ttl_seconds=60)

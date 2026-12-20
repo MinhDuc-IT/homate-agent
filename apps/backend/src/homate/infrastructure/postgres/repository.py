@@ -4,10 +4,12 @@ from homate.infrastructure.postgres import household
 
 class PostgresHouseholdRepository:
     def __init__(self, database_url): self.database_url = database_url
-    def load_home(self): return household.load_home(self.database_url)
+    def load_home(self, home_id=None): return household.load_home(self.database_url, home_id)
     def load_simulation_catalog(self, home_id): return household.load_simulation_catalog(self.database_url, home_id)
-    def load_devices(self): return household.load_devices(self.database_url)
+    def load_devices(self, home_id=None): return household.load_devices(self.database_url, home_id)
+    def load_device_aliases(self, home_id): return household.load_device_aliases(self.database_url, home_id)
     def get_user(self, user_id): return household.get_user(self.database_url, user_id)
+    def change_pin(self, home_id, user_id, current, new): return household.change_pin(self.database_url,home_id,user_id,current,new)
     def list_users(self, home_id): return household.list_users(self.database_url, home_id)
     def create_user(self, home_id, data): return household.create_user(self.database_url, home_id, data)
     def update_user(self, home_id, user_id, data): return household.update_user(self.database_url, home_id, user_id, data)

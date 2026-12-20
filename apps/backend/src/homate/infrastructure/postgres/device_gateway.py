@@ -2,6 +2,7 @@ import json
 from uuid import uuid4
 from homate.infrastructure.postgres.connection import connect
 from homate.modules.home.application.gateway import DeviceTransportError
+from homate.infrastructure.postgres.operations import append_event
 
 
 class PostgresCommandRepository:
@@ -36,10 +37,21 @@ class PostgresCommandRepository:
         with connect(self.database_url) as conn:
             conn.execute('UPDATE devices SET state=%s, last_seen_at=now(), updated_at=now() WHERE id=%s', (payload, reported.id))
             conn.execute("UPDATE device_commands SET status='succeeded', reported_state=%s, completed_at=now() WHERE id=%s", (payload, identifier))
+            self._audit(conn, identifier, 'succeeded')
 
     def fail(self, identifier, reason):
         with connect(self.database_url) as conn:
             conn.execute("UPDATE device_commands SET status='failed', error=%s, completed_at=now() WHERE id=%s", (reason, identifier))
+            self._audit(conn, identifier, 'failed')
+
+    def _audit(self, conn, identifier, status):
+        row = conn.execute('''SELECT d.home_id,d.name,c.device_id,c.desired_state,c.reported_state,c.error
+            FROM device_commands c JOIN devices d ON d.id=c.device_id WHERE c.id=%s''', (identifier,)).fetchone()
+        append_event(conn, row['home_id'], row['name'], 'device.command', status,
+            details={'command_id': identifier, 'device_id': row['device_id'], 'error': row['error'],
+                     'desired_state': json.loads(row['desired_state']),
+                     'reported_state': json.loads(row['reported_state']) if row['reported_state'] else None},
+            notify=status == 'failed')
 
     def recover(self):
         # Single backend worker, same deployment restriction as DeviceStore.

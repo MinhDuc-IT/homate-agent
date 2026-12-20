@@ -19,9 +19,10 @@ def _now() -> datetime:
 
 class ScheduleService:
 
-    def __init__(self, db_path: str, store: DeviceStore | None=None) -> None:
+    def __init__(self, db_path: str, store: DeviceStore | None=None, *, home_id: str | None=None) -> None:
         self.db_path = db_path
         self.store = store
+        self.home_id = home_id
         self._execution_events: list[dict[str, Any]] = []
 
     def drain_execution_events(self) -> list[dict[str, Any]]:
@@ -131,7 +132,7 @@ class ScheduleService:
         now = now or _now()
         conn = connect(self.db_path)
         try:
-            due = conn.execute("SELECT * FROM schedules WHERE enabled=1 AND status='active' AND next_run_at<=%s ORDER BY next_run_at LIMIT 20", (now.isoformat(),)).fetchall()
+            due = conn.execute("SELECT * FROM schedules WHERE enabled=1 AND status='active' AND next_run_at<=%s" + (" AND home_id=%s" if self.home_id else "") + " ORDER BY next_run_at LIMIT 20", (now.isoformat(), self.home_id) if self.home_id else (now.isoformat(),)).fetchall()
         finally:
             conn.close()
         completed = 0
@@ -166,6 +167,10 @@ class ScheduleService:
             try:
                 conn.execute('UPDATE schedule_runs SET finished_at=%s,status=%s,result=%s,error_message=%s WHERE id=%s', (now.isoformat(), run_status, json.dumps(result, ensure_ascii=False), error, run_id))
                 conn.execute('UPDATE schedules SET last_run_at=%s,next_run_at=%s,status=%s,enabled=%s WHERE id=%s', (scheduled_at, next_run.isoformat() if next_run else None, status_value, int(next_run is not None), row['id']))
+                from homate.infrastructure.postgres.operations import append_event
+                append_event(conn, row['home_id'], row['name'], 'schedule.run', run_status,
+                    details={'schedule_id': row['id'], 'run_id': run_id,
+                             'error': 'schedule_execution_failed' if error else None}, notify=run_status == 'failed')
                 conn.commit()
             finally:
                 conn.close()
