@@ -117,7 +117,8 @@ def test_startup_preserves_database_adapter_settings(client, monkeypatch):
         monkeypatch.setattr('homate.software_bootstrap.get_settings', lambda: configuration)
         # Old demo environment variables must not select or reset adapters.
         monkeypatch.setenv('MQTT_SIMULATED_DEVICE_IDS', 'light-living')
-        with TestClient(create_app(client.app.state.database_url, start_workers=False)):
+        from test_software import stopped_runtime
+        with stopped_runtime(client), TestClient(create_app(client.app.state.database_url, start_workers=False)):
             assert repository.connection('light-living') == ('simulator', {})
             assert repository.connection('light-balcony') == ('mqtt', {'managed_by': 'mqtt-demo'})
     finally:

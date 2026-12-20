@@ -1,5 +1,6 @@
 """Software parity tests against a disposable PostgreSQL database."""
 import os
+from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from uuid import uuid4
 
@@ -14,6 +15,16 @@ from sqlalchemy.engine import make_url
 from homate.bootstrap import create_app
 from homate.infrastructure.postgres import household
 from homate.infrastructure.postgres.connection import connect
+
+
+@contextmanager
+def stopped_runtime(client):
+    """A restart test must release the previous single-owner runtime first."""
+    runtime = client.app.state.hub_runtime
+    client.portal.call(runtime.stop)
+    runtime.owner.close()
+    try: yield
+    finally: client.portal.call(runtime.start)
 
 
 @pytest.fixture(scope="module")

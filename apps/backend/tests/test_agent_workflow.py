@@ -334,7 +334,8 @@ def test_ai_http_workflow_persists_clarification_then_confirms_one_version(clien
             response = ai.post('/api/ai/chat', headers=admin, json=payload)
             assert response.status_code == 200, response.text
             second = response.json()
-            assert second['dialogue_state'] == 'idle' and model.calls == 4
+            # A valid proposal commits immediately; no extra model summary round.
+            assert second['dialogue_state'] == 'idle' and model.calls == 3
             assert not second['pending_actions']
             assert ai.post('/api/ai/chat', headers=admin, json=payload).json() == second
             action = second['completed_actions'][0]
