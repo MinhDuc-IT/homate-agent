@@ -7,6 +7,28 @@ from homate_rag.embedding.encoder import EmbeddingUnavailable
 router = APIRouter(prefix='/api/rag', tags=['knowledge'])
 
 
+class ModelDocumentInput(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    device_id: str = Field(min_length=1, max_length=100)
+
+
+@router.post('/model-documents')
+def model_document(body: ModelDocumentInput, request: Request, user=Depends(require_admin)):
+    from homate_rag.ingestion.model_documents import ensure_model_document
+    from urllib.parse import quote
+    token = request.state.rag_token
+    backend = request.app.state.backend
+    # Content comes from backend catalog, never a caller-supplied shared manual.
+    model = backend.request(token, 'GET', '/api/dashboard/inventory/devices/' + quote(body.device_id, safe='') + '/knowledge')
+    pipeline = pipelines(request, user).ingestion
+    def authorize():
+        current = backend.identity(token)
+        if current != user: raise HTTPException(403, 'Quyền hoặc nhà đang hoạt động đã thay đổi')
+        pipeline.devices.validate([body.device_id])
+    try: return ensure_model_document(pipeline, user, body.device_id, model, authorize)
+    except EmbeddingUnavailable as error: raise HTTPException(503, str(error)) from None
+
+
 class DocumentInput(BaseModel):
     model_config = ConfigDict(extra='forbid', str_strip_whitespace=True)
     title: str = Field(min_length=1, max_length=160)
@@ -19,6 +41,8 @@ class DocumentInput(BaseModel):
     def text_files(cls, value):
         if not value.lower().endswith(('.md', '.txt')) or '/' in value or '\\' in value:
             raise ValueError('Chỉ hỗ trợ tên file Markdown/TXT')
+        if value.lower().startswith('catalog-'):
+            raise ValueError('Tiền tố catalog- được dành cho tài liệu model do hệ thống quản lý')
         return value
 
 

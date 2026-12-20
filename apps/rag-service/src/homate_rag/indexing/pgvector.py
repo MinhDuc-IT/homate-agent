@@ -1,5 +1,7 @@
 import json
 import re
+import hashlib
+from contextlib import contextmanager
 from uuid import uuid4
 from psycopg.types.json import Jsonb
 from homate_rag.indexing.connection import connect
@@ -8,6 +10,31 @@ from homate_rag.embedding.model import MODEL
 
 class PgVectorIndex:
     def __init__(self, url): self.url = url
+
+    @contextmanager
+    def model_document_lock(self, home_id, version):
+        with connect(self.url) as conn:
+            conn.execute('SELECT pg_advisory_xact_lock(hashtextextended(%s,0))', ('model-doc:' + home_id + ':' + version,))
+            yield
+
+    def model_vectors(self, chunks, embeddings):
+        # Only trusted catalog manuals use this cache; private uploads never do.
+        key = hashlib.sha256(json.dumps([MODEL, [c['content'] for c in chunks]], ensure_ascii=False).encode()).hexdigest()
+        with connect(self.url) as conn:
+            conn.execute('SELECT pg_advisory_xact_lock(hashtextextended(%s,0))', ('model-vectors:' + key,))
+            row = conn.execute('SELECT vectors FROM model_embedding_cache WHERE fingerprint=%s AND model=%s', (key, MODEL)).fetchone()
+            if row: return json.loads(row['vectors'])
+            vectors = embeddings.embed([c['content'] for c in chunks])
+            from homate_rag.embedding.model import validate_vectors
+            validate_vectors(vectors, len(chunks))
+            conn.execute('INSERT INTO model_embedding_cache(fingerprint,model,vectors) VALUES(%s,%s,%s)', (key, MODEL, Jsonb(vectors)))
+            return vectors
+
+    def attach_model_device(self, home_id, identifier, device_id):
+        with connect(self.url) as conn:
+            if not conn.execute('SELECT 1 FROM documents WHERE home_id=%s AND id=%s', (home_id, identifier)).fetchone():
+                raise LookupError('Không tìm thấy tài liệu')
+            conn.execute('INSERT INTO document_devices(device_id,document_id) VALUES(%s,%s) ON CONFLICT DO NOTHING', (device_id, identifier))
 
     def list(self, home_id):
         with connect(self.url) as conn:

@@ -31,6 +31,9 @@ def migrate(url, password, role="homate_rag"):
             ordinal INTEGER NOT NULL, content TEXT NOT NULL, metadata JSONB NOT NULL DEFAULT '{}',
             embedding public.vector(384) NOT NULL, UNIQUE(document_id,ordinal));
             CREATE INDEX IF NOT EXISTS rag_document_home ON rag.documents(home_id);''')
+        conn.execute('''CREATE TABLE IF NOT EXISTS rag.model_embedding_cache (
+            fingerprint TEXT PRIMARY KEY, model TEXT NOT NULL, vectors JSONB NOT NULL,
+            created_at TIMESTAMPTZ NOT NULL DEFAULT now())''')
         # Home/user/device ownership is checked through backend APIs, not cross-service FKs.
         constraints = conn.execute('''SELECT t.relname,c.conname FROM pg_constraint c
             JOIN pg_class t ON t.oid=c.conrelid JOIN pg_namespace n ON n.oid=t.relnamespace
@@ -39,7 +42,7 @@ def migrate(url, password, role="homate_rag"):
             WHERE c.contype='f' AND n.nspname='rag' AND rn.nspname='homate' ''').fetchall()
         for table, constraint in constraints:
             conn.execute(sql.SQL('ALTER TABLE rag.{} DROP CONSTRAINT {}').format(sql.Identifier(table),sql.Identifier(constraint)))
-        for name in ('documents','document_devices','chunks'):
+        for name in ('documents','document_devices','chunks','model_embedding_cache'):
             conn.execute(sql.SQL('ALTER TABLE rag.{} OWNER TO {}').format(sql.Identifier(name),sql.Identifier(role)))
         conn.execute(sql.SQL('ALTER SCHEMA rag OWNER TO {}').format(sql.Identifier(role)))
         conn.execute(sql.SQL('GRANT CONNECT ON DATABASE {} TO {}').format(sql.Identifier(conn.info.dbname),sql.Identifier(role)))
