@@ -2,10 +2,23 @@
 from __future__ import annotations
 from typing import Any, Literal
 from fastapi import APIRouter, Depends, HTTPException, Response, status
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ConfigDict
+from homate.presentation.private_input import PrivateInputRoute
 from homate.presentation.dependencies import get_current_user, require_admin
 from homate.presentation.dependencies import get_household_service
-router = APIRouter(prefix='/api/dashboard/users', tags=['users'])
+router = APIRouter(prefix='/api/dashboard/users', tags=['users'], route_class=PrivateInputRoute)
+
+class ProfilePatch(BaseModel):
+    model_config = ConfigDict(extra='forbid', str_strip_whitespace=True)
+    name: str = Field(min_length=1, max_length=80)
+    email: str | None = Field(default=None, max_length=254)
+    phone: str | None = Field(default=None, max_length=30)
+
+class PinChange(BaseModel):
+    model_config = ConfigDict(extra='forbid')
+    current_pin: str = Field(pattern=r'^[0-9]{4}$', repr=False)
+    new_pin: str = Field(pattern=r'^[0-9]{4}$', repr=False)
+    confirm_pin: str = Field(pattern=r'^[0-9]{4}$', repr=False)
 
 class UserOut(BaseModel):
     id: str
@@ -49,6 +62,17 @@ async def me(db_path=Depends(get_household_service), user: dict[str, Any]=Depend
 @router.get('', response_model=list[UserOut])
 async def users(db_path=Depends(get_household_service), user: dict[str, Any]=Depends(require_admin)) -> list[UserOut]:
     return [_public(item) for item in db_path.list_users(_home_id(user))]
+
+@router.patch('/me', response_model=UserOut)
+async def update_me(body: ProfilePatch, db_path=Depends(get_household_service), user=Depends(get_current_user)):
+    return _public(db_path.update_user(user['home_id'], user['id'], body.model_dump()))
+
+@router.post('/me/pin')
+async def change_pin(body: PinChange, db_path=Depends(get_household_service), user=Depends(get_current_user)):
+    if body.new_pin != body.confirm_pin: raise HTTPException(400, 'PIN mới nhập lại chưa khớp.')
+    if body.new_pin == body.current_pin: raise HTTPException(400, 'PIN mới cần khác PIN hiện tại.')
+    if not db_path.change_pin(user['home_id'], user['id'], body.current_pin, body.new_pin): raise HTTPException(400, 'PIN hiện tại không đúng.')
+    return {'updated': True}
 
 @router.post('', response_model=UserOut, status_code=status.HTTP_201_CREATED)
 async def add_user(body: UserCreate, db_path=Depends(get_household_service), user: dict[str, Any]=Depends(require_admin)) -> UserOut:

@@ -92,7 +92,10 @@ def read_step(app, user, tool, arguments, validate_only=False):
             adapter = observation['adapter']
             observation.update(transport.connectivity(identifier) if adapter == 'mqtt' and transport else
                                {'status': 'online' if adapter == 'simulator' else 'unknown'})
-        return {'rooms': rooms, **snapshot_devices([d for d in store.list() if d.room in room_ids], observations),
+        snapshot = snapshot_devices([d for d in store.list() if d.room in room_ids], observations)
+        aliases = household.load_device_aliases(user['home_id'])
+        for device in snapshot['devices']: device['aliases'] = aliases.get(device['id'], [])
+        return {'rooms': rooms, **snapshot,
                 'scenes': household.list_scenes(user['home_id']), 'device_conflicts': rules}
     if tool == 'get_energy_report':
         query = EnergyQuery.model_validate(arguments)

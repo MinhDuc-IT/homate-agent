@@ -6,16 +6,18 @@ from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from pydantic import BaseModel, Field
 from homate.infrastructure.tokens import create_access_token, create_refresh_token, decode_token
 from homate.config import get_settings
-from homate.presentation.dependencies import get_household_service
+from homate.presentation.dependencies import get_household_service, validate_home_session
 router = APIRouter(prefix='/api/dashboard/auth', tags=['auth'])
 REFRESH_COOKIE_PATH = '/api/dashboard/auth'
 
 class LoginRequest(BaseModel):
+    home_id: str | None = None
     user_id: str = Field(..., min_length=1, max_length=64)
     pin: str = Field(..., min_length=4, max_length=4, pattern='^\\d{4}$')
 
 class AuthUser(BaseModel):
     id: str
+    home_id: str
     name: str
     initial: str
     role: Literal['admin', 'member']
@@ -39,21 +41,23 @@ def _clear_refresh_cookie(response: Response) -> None:
     settings = get_settings()
     response.delete_cookie(settings.jwt_cookie_name, path=REFRESH_COOKIE_PATH, httponly=True, samesite='lax', secure=settings.app_env == 'production')
 
-def _tokens_for(user: dict[str, Any]) -> tuple[str, str, int]:
+def _tokens_for(user: dict[str, Any], version=0) -> tuple[str, str, int]:
     settings = get_settings()
-    access = create_access_token(user_id=user['id'], role=user['role'], home_id=user['home_id'], name=user['name'])
-    refresh = create_refresh_token(user_id=user['id'], role=user['role'], home_id=user['home_id'], name=user['name'])
+    access = create_access_token(user_id=user['id'], role=user['role'], home_id=user['home_id'], name=user['name'], hub_version=version)
+    refresh = create_refresh_token(user_id=user['id'], role=user['role'], home_id=user['home_id'], name=user['name'], hub_version=version)
     return (access, refresh, settings.jwt_access_minutes * 60)
 
 def _user_public(user: dict[str, Any]) -> AuthUser:
-    return AuthUser(id=user['id'], name=user['name'], initial=user['initial'], role=user['role'])
+    return AuthUser(id=user['id'], home_id=user['home_id'], name=user['name'], initial=user['initial'], role=user['role'])
 
 @router.post('/login', response_model=TokenResponse)
 async def login(body: LoginRequest, response: Response, db_path=Depends(get_household_service)) -> TokenResponse:
     user = db_path.get_user(body.user_id)
     if user is None or not user['is_active'] or (not verify_pin(user['pin_hash'], body.pin)):
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail='PIN không đúng')
-    access, refresh, expires_in = _tokens_for(user)
+    if user['home_id'] != db_path.active_home_id or (body.home_id and body.home_id != user['home_id']):
+        raise HTTPException(401, 'Thành viên không thuộc nhà đang hoạt động trên hub.')
+    access, refresh, expires_in = _tokens_for(user, db_path.activation_version)
     _set_refresh_cookie(response, refresh)
     return TokenResponse(access_token=access, expires_in=expires_in, user=_user_public(user))
 
@@ -72,7 +76,8 @@ async def refresh_access(request: Request, response: Response, db_path=Depends(g
     if user is None or not user['is_active']:
         _clear_refresh_cookie(response)
         raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail='User inactive')
-    access, refresh, expires_in = _tokens_for(user)
+    validate_home_session(user, payload, db_path)
+    access, refresh, expires_in = _tokens_for(user, db_path.activation_version)
     _set_refresh_cookie(response, refresh)
     return TokenResponse(access_token=access, expires_in=expires_in, user=_user_public(user))
 

@@ -13,8 +13,11 @@ ws_router = APIRouter(tags=["realtime"])
 
 
 @router.get("/home")
-def home(service=Depends(get_household_service)):
-    return service.load_home()
+def home(home_id: str | None = None, service=Depends(get_household_service)):
+    if not home_id and not service.active_home_id:
+        return {'id': '', 'name': '', 'members': [], 'rooms': [], 'simulation_scene': None, 'timezone': 'Asia/Ho_Chi_Minh'}
+    try: return service.load_home(home_id)
+    except LookupError: raise HTTPException(404, 'Không tìm thấy nhà') from None
 
 
 @router.get("/status")
@@ -24,7 +27,8 @@ def status():
 
 @router.get('/simulation')
 def simulation(service=Depends(get_household_service), user=Depends(get_current_user)):
-    return {'scene_id': 'casa', 'device_sync': True, 'sync_kinds': ['light', 'curtain', 'camera', 'tv', 'speaker', 'fan'],
+    scene = service.load_home()['simulation_scene']
+    return {'scene_id': scene, 'device_sync': bool(scene), 'sync_kinds': ['light', 'curtain', 'camera', 'tv', 'speaker', 'fan'],
             'devices': service.load_simulation_catalog(user['home_id'])}
 
 
@@ -42,7 +46,7 @@ def devices(store=Depends(get_device_store), user=Depends(get_current_user)):
 def device_connectivity(request: Request, user=Depends(get_current_user)):
     with connect(request.app.state.database_url) as conn:
         rows = conn.execute('''SELECT c.device_id, c.adapter FROM device_connections c
-            JOIN devices d ON d.id=c.device_id WHERE d.home_id=%s''', (user['home_id'],)).fetchall()
+            JOIN devices d ON d.id=c.device_id WHERE d.home_id=%s AND d.removed_at IS NULL''', (user['home_id'],)).fetchall()
     transport = request.app.state.mqtt_transport
     return {row['device_id']: {'adapter': row['adapter'], **(
         transport.connectivity(row['device_id']) if row['adapter'] == 'mqtt' and transport else
@@ -75,10 +79,19 @@ async def device_socket(socket: WebSocket):
     except HTTPException:
         await socket.close(code=4401)
         return
+    runtime = socket.app.state.hub_runtime
+    if runtime.switching or not runtime.ready:
+        await socket.close(code=4401)
+        return
+    version = runtime.version
+    store = socket.app.state.device_store
     manager = socket.app.state.ws_manager
     await manager.connect(socket)
     try:
-        snapshot = await asyncio.to_thread(socket.app.state.device_store.list)
+        snapshot = await asyncio.to_thread(store.list)
+        if runtime.switching or runtime.version != version or socket.app.state.device_store is not store:
+            await socket.close(code=4401)
+            return
         await manager.send_json(socket, {"type": "snapshot", "devices": [d.model_dump(mode="json") for d in snapshot]})
         while True:
             try:

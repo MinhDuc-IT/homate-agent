@@ -1,37 +1,32 @@
-import asyncio
-import logging
-import queue
-from contextlib import asynccontextmanager, suppress
-
+from contextlib import asynccontextmanager
 import psycopg
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
-
-from homate.application.household import HouseholdService, HOME_ID
-from homate.application.agent_actions import AgentActionService
-from homate.infrastructure.postgres.agent_actions import PostgresActionRepository
-from homate.application.agent_workflow import AgentWorkflowService
-from homate.infrastructure.postgres.agent_workflow import PostgresWorkflowRepository
-from homate.presentation import agent_workflow
-from homate.presentation import agent_tools
-from homate.presentation import speech
 from homate.config import get_settings
+from homate.application.homes import HubBusyError
 from homate.infrastructure.postgres import household
 from homate.infrastructure.postgres.connection import connect
-from homate.infrastructure.postgres.repository import PostgresHouseholdRepository
-from homate.infrastructure.postgres.energy import EnergyService as PostgresEnergy
-from homate.infrastructure.postgres.schedules import ScheduleService as PostgresSchedules
-from homate.infrastructure.realtime import ConnectionManager, pending_hitl, notify_device_updated
-from homate.infrastructure.mqtt import MqttTransport
-from homate.infrastructure.weather import WeatherCache
-from homate.modules.home.application.devices import DeviceStore
-from homate.modules.home.application.gateway import DeviceGateway, SimulatorAdapter, DeviceTransportError
-from homate.infrastructure.postgres.device_gateway import PostgresCommandRepository
-from homate.modules.energy.application.service import EnergyService
-from homate.modules.automation.application.service import ScheduleService
+from homate.modules.home.application.gateway import DeviceTransportError
 from homate.presentation import auth, dashboard, users, scenes, schedules, settings, ambient, energy
-from homate.worker import schedule_worker, energy_worker, ambient_worker
+from homate.presentation import agent_workflow, agent_tools, speech, homes, inventory, operations
+
+
+class HubActivityMiddleware:
+    """Count HTTP work without wrapping ASGI receive (TTS tracks disconnects)."""
+    def __init__(self, app): self.app = app
+
+    async def __call__(self, scope, receive, send):
+        if scope['type'] != 'http':
+            return await self.app(scope, receive, send)
+        runtime = scope['app'].state.hub_runtime
+        if not runtime.ready:
+            return await JSONResponse(status_code=503, content={'detail': 'Hub chưa sẵn sàng.'})(scope, receive, send)
+        if runtime.switching:
+            return await JSONResponse(status_code=409, content={'detail': 'Hub đang chuyển cấu hình. Hãy thử lại.'})(scope, receive, send)
+        runtime.requests += 1
+        try: await self.app(scope, receive, send)
+        finally: runtime.requests -= 1
 
 
 def create_app(database_url=None, *, start_workers=True):
@@ -40,76 +35,17 @@ def create_app(database_url=None, *, start_workers=True):
 
     @asynccontextmanager
     async def lifespan(app):
-        household.init_and_seed(database_url)
-        service = HouseholdService(PostgresHouseholdRepository(database_url))
-        meter = EnergyService(PostgresEnergy(database_url, home_id=HOME_ID, timezone="Asia/Ho_Chi_Minh"))
-
-        def persist(device):
-            household.persist_device_state(database_url, device)
-            try: meter.record(device)
-            except Exception: logging.getLogger(__name__).exception("Energy sample failed after state was saved")
-
-        commands = PostgresCommandRepository(database_url)
-        commands.recover()
-        initial_devices = household.load_devices(database_url)
-        # Listen for known devices so DB adapter changes take effect without a
-        # restart. Only devices currently configured as MQTT may update state.
-        transport = MqttTransport(configuration.mqtt_host, configuration.mqtt_port,
-            initial_devices, configuration.mqtt_command_timeout_seconds) if configuration.mqtt_host else None
-        gateway = DeviceGateway(commands, {'simulator': SimulatorAdapter(), **({'mqtt': transport} if transport else {})})
-        app.state.mqtt_transport = transport
-
-        def dispatch(device):
-            reported = gateway.execute(device)
-            try: meter.record(reported)
-            except Exception: logging.getLogger(__name__).exception('Energy sample failed after command')
-            return reported
-
-        store = DeviceStore(initial_devices, on_change=persist,
-            conflict_rules=lambda: household.load_device_conflicts(database_url), on_command=dispatch)
-        manager = ConnectionManager()
-        scheduler = ScheduleService(PostgresSchedules(database_url, store), service, store)
-        app.state.household_service = service
-        app.state.device_store = store
-        app.state.device_gateway = gateway
-        app.state.ws_manager = manager
-        app.state.energy_service = meter
-        app.state.schedule_service = scheduler
-        app.state.weather_cache = WeatherCache(api_key=configuration.weather_api_key, lat=configuration.weather_lat, lon=configuration.weather_lon, ttl_seconds=configuration.weather_ttl_seconds)
-        app.state.database_url = database_url
-        app.state.speech_previews = set()
-        app.state.agent_action_service = AgentActionService(PostgresActionRepository(database_url))
-        app.state.agent_workflow_service = AgentWorkflowService(PostgresWorkflowRepository(database_url))
-        pending_hitl.bind_ui_manager(manager)
-        pending_hitl.set_ttl_seconds(service.get_home_settings(HOME_ID)["hitl_timeout_seconds"])
-        meter.record_all(store.list())
-        tasks = []
-        async def reconcile_reports():
-            while True:
-                try:
-                    report = transport.reports.get_nowait()
-                except queue.Empty:
-                    await asyncio.sleep(0.1)
-                    continue
-                try:
-                    updated = await asyncio.to_thread(store.set_state, report['device_id'], report['state'],
-                        accept_if=lambda: commands.connection(report['device_id'])[0] == 'mqtt' and transport.is_current(report))
-                    if updated:
-                        await notify_device_updated(manager, updated)
-                except Exception:
-                    logging.getLogger(__name__).exception('MQTT report reconciliation failed')
-        if transport:
-            transport.start()
-            tasks.append(asyncio.create_task(reconcile_reports()))
-        if start_workers:
-            tasks += [asyncio.create_task(schedule_worker(scheduler, manager)), asyncio.create_task(energy_worker(meter, store, configuration.energy_sampler_interval_seconds)), asyncio.create_task(ambient_worker(service, store, manager, configuration))]
-        try: yield
+        household.init_and_seed(database_url, seed_demo=configuration.demo_seed_on_start)
+        from homate.home_runtime import HubRuntime
+        runtime = HubRuntime(app, database_url, configuration, start_workers)
+        app.state.hub_runtime = runtime
+        app.state.home_repository = runtime.repository
+        try:
+            await runtime.start()
+            yield
         finally:
-            for task in tasks: task.cancel()
-            for task in tasks:
-                with suppress(asyncio.CancelledError): await task
-            if transport:
-                await asyncio.to_thread(transport.stop)
+            await runtime.stop()
+            if hasattr(runtime, 'owner'): runtime.owner.close()
 
     app = FastAPI(title="HomeMate Software API", version="0.2.0", lifespan=lifespan)
     app.add_middleware(CORSMiddleware, allow_origins=configuration.cors_origins.split(","), allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
@@ -117,7 +53,16 @@ def create_app(database_url=None, *, start_workers=True):
     app.include_router(dashboard.ws_router)
     app.include_router(agent_tools.router)
     app.include_router(speech.router)
+    app.include_router(homes.router)
+    app.include_router(inventory.router)
+    app.include_router(operations.router)
     app.include_router(agent_workflow.router)
+
+    app.add_middleware(HubActivityMiddleware)
+
+    @app.exception_handler(HubBusyError)
+    async def busy_hub(request: Request, error):
+        return JSONResponse(status_code=409, content={'detail': str(error)})
 
     @app.exception_handler(psycopg.IntegrityError)
     async def invalid_relation(request: Request, error):

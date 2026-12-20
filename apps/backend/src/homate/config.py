@@ -20,6 +20,9 @@ class Settings(BaseSettings):
     weather_api_key: str = ""
     speech_credential_key: str = ""
     local_tts_url: str = "http://127.0.0.1:9020"
+    rag_internal_url: str = "http://127.0.0.1:9030"
+    ai_internal_url: str = "http://127.0.0.1:8010"
+    demo_seed_on_start: bool = False
     weather_lat: float = 21.028
     weather_lon: float = 105.804
     weather_ttl_seconds: int = 600

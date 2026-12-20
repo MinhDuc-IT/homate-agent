@@ -47,6 +47,9 @@ services:
       JWT_SECRET: ${JWT_SECRET:-homate-development-change-this-secret-before-production}
       SPEECH_CREDENTIAL_KEY: ${SPEECH_CREDENTIAL_KEY:-}
       LOCAL_TTS_URL: http://speech-service:9020
+      RAG_INTERNAL_URL: http://rag-service:9030
+      AI_INTERNAL_URL: http://ai-service:8010
+      DEMO_SEED_ON_START: ${DEMO_SEED_ON_START:-false}
       WEATHER_API_KEY: ${WEATHER_API_KEY:-}
       MQTT_HOST: mqtt
       MQTT_PORT: 1883
