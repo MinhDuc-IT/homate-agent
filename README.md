@@ -1,5 +1,7 @@
 # HomeMate
 
+Triển khai một host/EC2 với HTTPS/WSS và image có tag: xem [hướng dẫn cloud](docs/cloud-deployment.md). Cấu hình local vẫn chạy bằng Docker Compose mặc định.
+
 HomeMate là ứng dụng quản lý nhà thông minh với giao diện web, backend nghiệp vụ và trợ lý AI dạng text. Người dùng có thể theo dõi thiết bị, quản lý kịch bản/lịch tự động, xem điện năng và gửi yêu cầu bằng ngôn ngữ tự nhiên.
 
 ## Tính năng
