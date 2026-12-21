@@ -1,7 +1,7 @@
 """Authenticated user profile and admin-managed household user CRUD."""
 from __future__ import annotations
 from typing import Any, Literal
-from fastapi import APIRouter, Depends, HTTPException, Response, status
+from fastapi import APIRouter, Depends, HTTPException, Request, Response, status
 from pydantic import BaseModel, Field, ConfigDict
 from homate.presentation.private_input import PrivateInputRoute
 from homate.presentation.dependencies import get_current_user, require_admin
@@ -68,10 +68,11 @@ async def update_me(body: ProfilePatch, db_path=Depends(get_household_service), 
     return _public(db_path.update_user(user['home_id'], user['id'], body.model_dump()))
 
 @router.post('/me/pin')
-async def change_pin(body: PinChange, db_path=Depends(get_household_service), user=Depends(get_current_user)):
+async def change_pin(body: PinChange, request: Request, db_path=Depends(get_household_service), user=Depends(get_current_user)):
     if body.new_pin != body.confirm_pin: raise HTTPException(400, 'PIN mới nhập lại chưa khớp.')
     if body.new_pin == body.current_pin: raise HTTPException(400, 'PIN mới cần khác PIN hiện tại.')
-    if not db_path.change_pin(user['home_id'], user['id'], body.current_pin, body.new_pin): raise HTTPException(400, 'PIN hiện tại không đúng.')
+    with request.app.state.pin_attempts.check(user['id']):
+        if not db_path.change_pin(user['home_id'], user['id'], body.current_pin, body.new_pin): raise HTTPException(400, 'PIN hiện tại không đúng.')
     return {'updated': True}
 
 @router.post('', response_model=UserOut, status_code=status.HTTP_201_CREATED)

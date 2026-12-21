@@ -7,7 +7,8 @@ from pydantic import BaseModel, Field
 from homate.infrastructure.tokens import create_access_token, create_refresh_token, decode_token
 from homate.config import get_settings
 from homate.presentation.dependencies import get_household_service, validate_home_session
-router = APIRouter(prefix='/api/dashboard/auth', tags=['auth'])
+from homate.presentation.private_input import PrivateInputRoute
+router = APIRouter(route_class=PrivateInputRoute, prefix='/api/dashboard/auth', tags=['auth'])
 REFRESH_COOKIE_PATH = '/api/dashboard/auth'
 
 class LoginRequest(BaseModel):
@@ -51,12 +52,13 @@ def _user_public(user: dict[str, Any]) -> AuthUser:
     return AuthUser(id=user['id'], home_id=user['home_id'], name=user['name'], initial=user['initial'], role=user['role'])
 
 @router.post('/login', response_model=TokenResponse)
-async def login(body: LoginRequest, response: Response, db_path=Depends(get_household_service)) -> TokenResponse:
-    user = db_path.get_user(body.user_id)
-    if user is None or not user['is_active'] or (not verify_pin(user['pin_hash'], body.pin)):
-        raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail='PIN không đúng')
-    if user['home_id'] != db_path.active_home_id or (body.home_id and body.home_id != user['home_id']):
-        raise HTTPException(401, 'Thành viên không thuộc nhà đang hoạt động trên hub.')
+async def login(body: LoginRequest, response: Response, request: Request, db_path=Depends(get_household_service)) -> TokenResponse:
+    with request.app.state.pin_attempts.check(body.user_id):
+        user = db_path.get_user(body.user_id)
+        if user is None or not user['is_active'] or (not verify_pin(user['pin_hash'], body.pin)):
+            raise HTTPException(status_code=status.HTTP_401_UNAUTHORIZED, detail='PIN không đúng')
+        if user['home_id'] != db_path.active_home_id or (body.home_id and body.home_id != user['home_id']):
+            raise HTTPException(401, 'Thành viên không thuộc nhà đang hoạt động trên hub.')
     access, refresh, expires_in = _tokens_for(user, db_path.activation_version)
     _set_refresh_cookie(response, refresh)
     return TokenResponse(access_token=access, expires_in=expires_in, user=_user_public(user))

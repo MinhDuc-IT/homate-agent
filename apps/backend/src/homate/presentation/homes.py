@@ -45,16 +45,17 @@ async def first_home(body: HomeWrite, request: Request):
 
 class ActivationWrite(BaseModel):
     model_config = ConfigDict(extra='forbid')
-    user_id: str
+    user_id: str = Field(min_length=1, max_length=64)
     pin: str = Field(pattern=r'^[0-9]{4}$', repr=False)
 
 
 @router.post('/{home_id}/activate')
 async def activate(home_id: str, body: ActivationWrite, request: Request, user=Depends(require_admin)):
     runtime = request.app.state.hub_runtime
-    target = request.app.state.household_service.get_user(body.user_id)
-    if not target or not target['is_active'] or target['role'] != 'admin' or target['home_id'] != home_id or not verify_pin(target['pin_hash'], body.pin):
-        raise HTTPException(403, 'Thông tin admin nhà đích không hợp lệ.')
+    with request.app.state.pin_attempts.check(body.user_id):
+        target = request.app.state.household_service.get_user(body.user_id)
+        if not target or not target['is_active'] or target['role'] != 'admin' or target['home_id'] != home_id or not verify_pin(target['pin_hash'], body.pin):
+            raise HTTPException(403, 'Thông tin admin nhà đích không hợp lệ.')
     if home_id == runtime.home_id: return {'active_home_id': home_id, 'version': runtime.version}
     try:
         async with runtime.changing():

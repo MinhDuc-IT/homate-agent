@@ -5,6 +5,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 from homate.config import get_settings
 from homate.application.homes import HubBusyError
+from homate.application.authentication import PinRateLimited
 from homate.infrastructure.postgres import household
 from homate.infrastructure.postgres.connection import connect
 from homate.modules.home.application.gateway import DeviceTransportError
@@ -48,6 +49,8 @@ def create_app(database_url=None, *, start_workers=True):
             if hasattr(runtime, 'owner'): runtime.owner.close()
 
     app = FastAPI(title="HomeMate Software API", version="0.2.0", lifespan=lifespan)
+    from homate.infrastructure.postgres.pin_attempts import PinAttempts
+    app.state.pin_attempts = PinAttempts(database_url, configuration.pin_attempt_limit, configuration.pin_attempt_window_seconds)
     app.add_middleware(CORSMiddleware, allow_origins=configuration.cors_origins.split(","), allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
     for module in (auth, dashboard, users, scenes, schedules, settings, ambient, energy): app.include_router(module.router)
     app.include_router(dashboard.ws_router)
@@ -59,6 +62,11 @@ def create_app(database_url=None, *, start_workers=True):
     app.include_router(agent_workflow.router)
 
     app.add_middleware(HubActivityMiddleware)
+
+    @app.exception_handler(PinRateLimited)
+    async def pin_limited(request: Request, error):
+        return JSONResponse(status_code=429, content={'detail': str(error)},
+                            headers={'Retry-After': str(error.retry_after)})
 
     @app.exception_handler(HubBusyError)
     async def busy_hub(request: Request, error):
