@@ -1,0 +1,16 @@
+# Automatically loaded for local development. Explicit -f cloud files skip this file.
+services:
+  device-simulator:
+    ports: ["127.0.0.1:${DEVICE_SIMULATOR_PORT:-9040}:9040"]
+  db:
+    ports: ["127.0.0.1:${POSTGRES_PORT:-55433}:5432"]
+  backend:
+    ports: ["127.0.0.1:8000:8000"]
+  ai-service:
+    ports: ["127.0.0.1:8010:8010"]
+  rag-service:
+    ports: ["127.0.0.1:9030:9030"]
+  speech-service:
+    ports: ["127.0.0.1:9020:9020"]
+  web:
+    ports: ["127.0.0.1:5173:80"]

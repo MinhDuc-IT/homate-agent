@@ -1,0 +1,63 @@
+# Use with: docker compose --env-file .env.production -f compose.yaml -f compose.cloud.yaml
+x-runtime: &runtime
+  restart: unless-stopped
+  logging:
+    driver: json-file
+    options:
+      max-size: "10m"
+      max-file: "3"
+services:
+  mqtt:
+    <<: *runtime
+  device-simulator:
+    image: ${IMAGE_REGISTRY:?Set IMAGE_REGISTRY}/device-simulator:${IMAGE_TAG:?Set IMAGE_TAG}
+    <<: *runtime
+  db:
+    <<: *runtime
+    environment:
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+  backend:
+    image: ${IMAGE_REGISTRY:?Set IMAGE_REGISTRY}/backend:${IMAGE_TAG:?Set IMAGE_TAG}
+    <<: *runtime
+    environment:
+      APP_ENV: production
+      JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET}
+      SPEECH_CREDENTIAL_KEY: ${SPEECH_CREDENTIAL_KEY:?Set SPEECH_CREDENTIAL_KEY}
+      CORS_ORIGINS: https://${PUBLIC_DOMAIN:?Set PUBLIC_DOMAIN}
+      DEMO_SEED_ON_START: "false"
+  ai-service:
+    image: ${IMAGE_REGISTRY:?Set IMAGE_REGISTRY}/ai-service:${IMAGE_TAG:?Set IMAGE_TAG}
+    <<: *runtime
+  rag-service:
+    image: ${IMAGE_REGISTRY:?Set IMAGE_REGISTRY}/rag-service:${IMAGE_TAG:?Set IMAGE_TAG}
+    <<: *runtime
+  speech-service:
+    image: ${IMAGE_REGISTRY:?Set IMAGE_REGISTRY}/speech-service:${IMAGE_TAG:?Set IMAGE_TAG}
+    <<: *runtime
+  web:
+    image: ${IMAGE_REGISTRY:?Set IMAGE_REGISTRY}/web:${IMAGE_TAG:?Set IMAGE_TAG}
+    <<: *runtime
+  rag-migrate:
+    image: ${IMAGE_REGISTRY:?Set IMAGE_REGISTRY}/rag-service:${IMAGE_TAG:?Set IMAGE_TAG}
+    restart: "no"
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
+    environment:
+      RAG_DB_PASSWORD: ${RAG_DB_PASSWORD:?Set RAG_DB_PASSWORD}
+  edge:
+    <<: *runtime
+    image: caddy:2.10-alpine
+    profiles: [public]
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      PUBLIC_DOMAIN: ${PUBLIC_DOMAIN:?Set PUBLIC_DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL:?Set ACME_EMAIL}
+    volumes:
+      - ./infra/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [web]
+volumes:
+  caddy_data:
+  caddy_config:

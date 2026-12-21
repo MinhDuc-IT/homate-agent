@@ -11,13 +11,13 @@ services:
       timeout: 3s
       retries: 10
   device-simulator:
+    image: homate-device-simulator:latest
     build: ./apps/device-simulator
     environment:
       MQTT_HOST: mqtt
       MQTT_SIMULATED_DEVICE_IDS: ${MQTT_SIMULATED_DEVICE_IDS:-all}
       MQTT_SIMULATOR_ID: ${MQTT_SIMULATOR_ID:-device-simulator}
     volumes: ["mqtt_device_data:/data"]
-    ports: ["127.0.0.1:${DEVICE_SIMULATOR_PORT:-9040}:9040"]
     healthcheck:
       test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9040/health')"]
       interval: 5s
@@ -32,7 +32,6 @@ services:
       POSTGRES_DB: ${POSTGRES_DB:-homate}
       POSTGRES_USER: ${POSTGRES_USER:-homate}
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-homate_local}
-    ports: ["127.0.0.1:${POSTGRES_PORT:-55433}:5432"]
     volumes: ["postgres_data:/var/lib/postgresql/data"]
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
@@ -40,9 +39,15 @@ services:
       timeout: 5s
       retries: 10
   backend:
+    volumes:
+      - ./infra/python/safe_logging.py:/app/safe_logging.py:ro
+      - ./infra/python/logging.json:/app/logging.json:ro
+    command: ["sh", "-c", "alembic upgrade head && uvicorn homate.bootstrap:create_app --factory --host 0.0.0.0 --port 8000 --log-config /app/logging.json --no-proxy-headers"]
+    image: homate-backend:latest
     build: ./apps/backend
     environment:
       DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-homate}:${POSTGRES_PASSWORD:-homate_local}@db:5432/${POSTGRES_DB:-homate}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
       APP_ENV: ${APP_ENV:-development}
       JWT_SECRET: ${JWT_SECRET:-homate-development-change-this-secret-before-production}
       SPEECH_CREDENTIAL_KEY: ${SPEECH_CREDENTIAL_KEY:-}
@@ -60,13 +65,23 @@ services:
       timeout: 5s
       retries: 15
       start_period: 15s
-    ports: ["127.0.0.1:8000:8000"]
     depends_on:
       db:
         condition: service_healthy
       mqtt:
         condition: service_healthy
   ai-service:
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8010/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    volumes:
+      - ./infra/python/safe_logging.py:/app/safe_logging.py:ro
+      - ./infra/python/logging.json:/app/logging.json:ro
+    command: ["uvicorn", "homate_ai.bootstrap:create_app", "--factory", "--host", "0.0.0.0", "--port", "8010", "--log-config", "/app/logging.json", "--no-proxy-headers"]
+    image: homate-ai-service:latest
     build: ./apps/ai-service
     environment:
       BACKEND_URL: http://backend:8000
@@ -79,10 +94,9 @@ services:
       OPENAI_MODEL_NAME: ${OPENAI_MODEL_NAME:-gpt-4o-mini}
       OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
       OPENROUTER_MODEL_NAME: ${OPENROUTER_MODEL_NAME:-openai/gpt-4o-mini}
-    ports: ["127.0.0.1:8010:8010"]
     depends_on: [backend, speech-service, rag-service]
   rag-migrate:
-    image: homate-rag-service
+    image: homate-rag-service:latest
     build: ./apps/rag-service
     command: ["python", "-m", "homate_rag.indexing.migrate"]
     environment:
@@ -92,7 +106,13 @@ services:
       backend:
         condition: service_healthy
   rag-service:
-    image: homate-rag-service
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9030/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    image: homate-rag-service:latest
     build: ./apps/rag-service
     environment:
       RAG_DATABASE_URL: postgresql://homate_rag:${RAG_DB_PASSWORD:-homate_rag_local}@db:5432/${POSTGRES_DB:-homate}
@@ -100,16 +120,26 @@ services:
       KNOWLEDGE_DIRECTORY: /data/knowledge
       MODEL_CACHE: /models
     volumes: ["knowledge_files:/data/knowledge"]
-    ports: ["127.0.0.1:9030:9030"]
     depends_on:
       rag-migrate:
         condition: service_completed_successfully
   speech-service:
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:9020/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+    image: homate-speech-service:latest
     build: ./apps/speech-service
-    ports: ["127.0.0.1:9020:9020"]
   web:
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    image: homate-web:latest
     build: ./apps/web
-    ports: ["127.0.0.1:5173:80"]
     depends_on: [backend, ai-service, rag-service]
 volumes:
   postgres_data:

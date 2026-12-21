@@ -32,3 +32,8 @@ apps/web/public/unity/homate-bridge.js
 apps/web/public/unity/speaker-audio.js
 apps/web/public/unity/audio/
 apps/unity-sim/Assets/Resources/PerformanceTestRun*.json*
+
+# Deployment credentials (commit examples only)
+.env.*
+!.env.example
+!.env.*.example

@@ -1,0 +1,36 @@
+{
+  email {$ACME_EMAIL}
+  log default {
+    format filter {
+      wrap json
+      fields {
+        request>uri query {
+          delete token
+          delete access_token
+        }
+      }
+    }
+  }
+}
+{$PUBLIC_DOMAIN} {
+  log {
+    format filter {
+      wrap json
+      fields {
+        request>uri query {
+          delete token
+          delete access_token
+        }
+      }
+    }
+  }
+  header {
+    Strict-Transport-Security "max-age=31536000"
+    X-Content-Type-Options nosniff
+    Referrer-Policy same-origin
+  }
+  reverse_proxy web:80 {
+    header_up X-Homate-Client-IP {remote_host}
+    flush_interval -1
+  }
+}
