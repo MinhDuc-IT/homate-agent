@@ -1,0 +1,10 @@
+[Unit]
+Description=Renew HomeMate TLS certificates and reload Nginx
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/opt/homate
+ExecStart=/usr/bin/python3 /opt/homate/tools/cloud.py renew-cert
