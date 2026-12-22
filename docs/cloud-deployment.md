@@ -15,7 +15,9 @@ EC2, DNS, registry hay tài nguyên AWS; chưa có kết quả đo tải trên E
 | --- | --- |
 | `compose.yaml` | Dịch vụ và volume chung; không công bố cổng host |
 | `compose.override.yaml` | Docker tự nạp khi chạy local; cổng chỉ bind `127.0.0.1` |
-| `compose.cloud.yaml` | Image có registry/tag, production, restart/log rotation và Caddy HTTPS |
+| `compose.cloud.yaml` | Image có registry/tag, production, restart/log rotation, Nginx HTTPS và Certbot |
+| `infra/nginx/https.conf.template` | HTTP challenge/redirect và HTTPS trên Nginx của web |
+| `infra/systemd/homate-certbot.*` | Lịch gia hạn chứng chỉ trên host Linux |
 | `.env.production.example` | Mẫu cấu hình riêng cho cloud; sao chép thành `.env.production` |
 | `tools/cloud.py` | Kiểm tra cấu hình và chạy quy trình triển khai |
 
@@ -31,10 +33,10 @@ không coi filesystem tạm của container là nơi lưu dữ liệu. Speech v�
 chạy CPU tại máy chủ, LLM gọi provider đã cấu hình. Cần đo CPU/RAM và độ trễ
 thực tế trước khi chốt loại EC2; cấu hình này chưa có giới hạn tài nguyên đã đo.
 
-Security group chỉ mở TCP 80/443 (UDP 443 tùy chọn cho HTTP/3). SSH chỉ cho IP
+Security group chỉ mở TCP 80/443. SSH chỉ cho IP
 quản trị hoặc dùng SSM. Không mở PostgreSQL, MQTT hay cổng API nội bộ. DNS A
 trỏ tên miền tới IP public ổn định của host; không tạo bản ghi AAAA nếu host chưa
-phục vụ IPv6. Caddy cần truy cập Internet để cấp chứng chỉ. Trình duyệt cần
+phục vụ IPv6. Certbot cần truy cập Internet để cấp chứng chỉ. Trình duyệt cần
 HTTPS cho micro và WSS cho Aura khi truy cập từ xa.
 
 Tạo sáu repository trong registry: `homate/backend`, `homate/ai-service`,
@@ -84,7 +86,7 @@ với `rag-service`, không có image thứ bảy. Không dùng `latest` cho clo
 
 ## Khởi động cloud và nạp nhà demo
 
-Chuyển checkout đúng Git SHA (ít nhất các file Compose, `infra/`, `tools/`) và
+Chuyển checkout đúng Git SHA vào `/opt/homate` (ít nhất các file Compose, `infra/`, `tools/`) và
 `.env.production` an toàn tới host. Cấu hình registry ở host để pull image.
 
 ```bash
@@ -96,22 +98,29 @@ python3 tools/cloud.py open
 python3 tools/cloud.py status
 ```
 
-`start` dừng proxy nếu đang chạy rồi khởi động nội bộ, thực hiện migration và
-chờ healthcheck. Lúc này chưa mở web public. `seed-demo` chỉ chạy trên hub chưa
+`start` dừng web nếu đang chạy rồi khởi động các service nội bộ, thực hiện migration và
+chờ healthcheck. Web thuộc profile `public`, chưa khởi động ở bước này.
+`seed-demo` chỉ chạy trên hub chưa
 có nhà: tạo Michelin Bois với thiết bị và liên kết 3D, yêu cầu nhập PIN admin
 khác `1234`, vô hiệu hóa ba tài khoản thành viên demo. PIN không truyền trong
 tham số dòng lệnh, không ghi vào file hay log. Sau này có thể bật lại thành viên
 và đặt PIN riêng qua quản lý thành viên.
 
 `open` kiểm tra có nhà hoạt động, có admin và không còn tài khoản đang hoạt động
-dùng PIN demo trước khi bật Caddy. Vào `https://<PUBLIC_DOMAIN>`, đăng nhập
+dùng PIN demo. Sau đó dừng web để dành cổng 80 cho Certbot cấp chứng chỉ bằng
+HTTP-01 standalone, rồi khởi động Nginx của web trên cổng 80/443. Nếu đã có chứng
+chỉ còn hạn, Certbot tái sử dụng. Nếu cấp chứng chỉ lỗi, web giữ trạng thái dừng;
+kiểm tra DNS/cổng 80 rồi chạy `open` lại. Certbot chỉ là công cụ chạy theo lượt,
+không nằm giữa người dùng và ứng dụng.
+
+Vào `https://<PUBLIC_DOMAIN>`, đăng nhập
 `minh-duc` bằng PIN đã nhập. Xác nhận tải mô hình 3D, điều khiển đèn/rèm, cập nhật
-WebSocket và một phiên Aura trên trình duyệt. Chứng chỉ cần thời gian cấp;
-kiểm tra log edge nếu DNS/challenge chưa sẵn sàng.
+WebSocket và một phiên Aura trên trình duyệt. Nginx trực tiếp phục vụ giao diện,
+mô hình 3D và reverse proxy API/WebSocket; không có thêm tầng proxy phía trước.
 
 Không chạy seed trên DB local hiện có hoặc hub đã có nhà: công cụ từ chối để
-tránh thay đổi dữ liệu của người dùng. Nếu không muốn demo, giữ proxy đóng,
-truy cập web qua đường hầm quản trị để tạo nhà và tài khoản, rồi chạy `open`.
+tránh thay đổi dữ liệu của người dùng. Nếu không muốn demo, giữ web đóng,
+tạo nhà và tài khoản qua API backend bên trong container, rồi chạy `open`.
 Không có bootstrap token mới; API tạo nhà đầu tiên vẫn từ chối khi DB đã có nhà.
 
 Tài liệu RAG tùy chỉnh chưa tự chuyển từ volume local. Với DB mới, nạp lại bằng
@@ -125,12 +134,42 @@ python tools/seed_product_knowledge.py --url https://<PUBLIC_DOMAIN> --ingest
 Xem [RAG](rag.md) cho tài liệu thiết bị và kiểm tra nguồn trích dẫn. Seed demo
 không tự đổi adapter thiết bị sang MQTT: cấu hình kết nối vẫn nằm trong DB.
 
+## Gia hạn chứng chỉ
+
+Khi web đã chạy, kiểm tra đường gia hạn bằng ACME staging:
+
+```bash
+python3 tools/cloud.py renew-cert --dry-run
+```
+
+Gia hạn dùng webroot: Certbot ghi challenge vào volume chung, Nginx phục vụ
+`/.well-known/acme-challenge/` trên HTTP. Không cần dừng web. Khi lệnh gia hạn
+thành công, công cụ kiểm tra `nginx -t` rồi reload để nhận chứng chỉ mới. Nếu
+Certbot lỗi, không reload; nếu web đang dừng thì không tự bật web lên. Dry-run
+không thay chứng chỉ đang dùng và không reload Nginx.
+
+Cài lịch chạy hai lần mỗi ngày trên host Ubuntu bằng systemd:
+
+```bash
+sudo install -m 644 infra/systemd/homate-certbot.service /etc/systemd/system/
+sudo install -m 644 infra/systemd/homate-certbot.timer /etc/systemd/system/
+sudo systemctl daemon-reload
+sudo systemctl enable --now homate-certbot.timer
+sudo systemctl list-timers homate-certbot.timer
+```
+
+Service giả định checkout và `.env.production` ở `/opt/homate`; nếu dùng đường
+dẫn khác, sửa `WorkingDirectory` và `ExecStart` trước khi cài. Kiểm tra kết quả
+bằng `journalctl -u homate-certbot.service`. Cài timer là bước bắt buộc để có gia
+hạn tự động; riêng container Certbot không tự lập lịch.
+
 ## Vận hành và cập nhật
 
 - `postgres_data`: dữ liệu nghiệp vụ, hội thoại, cấu hình và vector RAG.
 - `knowledge_files`: tài liệu gốc đã nạp.
 - `mqtt_data`, `mqtt_device_data`: dữ liệu broker và thiết bị giả lập.
-- `caddy_data`, `caddy_config`: chứng chỉ và trạng thái HTTPS.
+- `letsencrypt`: chứng chỉ, private key và tài khoản ACME; cần bảo vệ khi backup.
+- `acme_challenges`: webroot để xác thực gia hạn; Nginx chỉ đọc, Certbot ghi.
 
 Volume còn nguyên khi recreate container. **Không chạy `down -v`** nếu muốn giữ
 dữ liệu. Chưa có tính năng backup/restore tự động; cần backup PostgreSQL, tài
@@ -142,11 +181,12 @@ Một tài khoản có tối đa 5 lần sai/đang kiểm tra PIN trong cửa s�
 chung cho đăng nhập, đổi PIN và chuyển nhà; PostgreSQL giữ giới hạn qua restart.
 Đúng PIN không xóa các lần sai trước đó. Khi hết ngân sách, API trả 429 với
 `Retry-After`; có thể phải chờ cả khi đã nhớ đúng PIN. Nginx giới hạn thêm tần
-suất đăng nhập theo client IP; Caddy ghi đè IP chuyển tiếp và web không có cổng
-public trong cấu hình cloud.
+suất đăng nhập theo IP kết nối trực tiếp (`$binary_remote_addr`), không tin header
+IP do client tự gửi. Chỉ web mở cổng 80/443 trong cấu hình cloud; API và DB vẫn
+nằm trong mạng Docker nội bộ.
 
 Log container cloud quay vòng 10 MB × 3 file mỗi dịch vụ. Log truy cập bỏ query
-string ở Nginx, che query trong Uvicorn và che token ở Caddy. Nginx không ghi
+string ở Nginx và che query trong Uvicorn. Nginx không ghi
 chi tiết error có thể chứa URI đầy đủ; dùng status/timing trong access log và
 log dịch vụ để chẩn đoán. Không gửi file `.env` hay output `docker compose config`
 đầy đủ vào issue/chat vì chứa secret.
@@ -159,8 +199,23 @@ kiểm tra migration tương thích hoặc khôi phục backup khi cần.
 Đọc log bằng lệnh Compose cùng project và các file cloud:
 
 ```bash
-docker compose --project-name homate-cloud --env-file .env.production -f compose.yaml -f compose.cloud.yaml --profile public logs --tail 100 backend ai-service edge
+docker compose --project-name homate-cloud --env-file .env.production -f compose.yaml -f compose.cloud.yaml --profile public logs --tail 100 backend ai-service web
 ```
 
 Tham khảo quy tắc [merge Compose](https://docs.docker.com/compose/how-tos/multiple-compose-files/merge/)
-và [Caddy access logs](https://caddyserver.com/docs/caddyfile/directives/log).
+và [Certbot: cấp/gia hạn chứng chỉ](https://eff-certbot.readthedocs.io/en/stable/using.html).
+
+## Kiểm tra cấu hình HTTPS ở local
+
+Sau khi đã chạy local stack và build image web mới, có thể kiểm tra cấu hình
+cloud bằng chứng chỉ CA tạm, không gọi ACME hay LLM:
+
+```bash
+python tools/test_nginx_https.py
+```
+
+Công cụ tạo Nginx riêng chỉ bind localhost, kiểm tra HTTPS, chuyển hướng HTTP,
+challenge webroot, API/Unity, WebSocket, log token, giới hạn IP và reload chứng
+chỉ mới. Container và chứng chỉ thử được dọn sau kiểm tra; không sửa chứng chỉ
+production hoặc cài CA vào hệ điều hành. Chạy bằng môi trường Python của dự án
+có `cryptography`; stack mặc định sử dụng network `homate_default`.
