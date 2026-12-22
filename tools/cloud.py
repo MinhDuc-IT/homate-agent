@@ -13,6 +13,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parents[1]
 BUILT = ['device-simulator', 'backend', 'ai-service', 'rag-service', 'speech-service', 'web']
+INTERNAL = [service for service in BUILT if service != 'web']
 
 # Sent as code without secrets; the PIN is passed exclusively over stdin.
 SEED = '''
@@ -67,7 +68,7 @@ def compose(env_file):
 
 
 def preflight(command):
-    result = run(command + ['config', '--format', 'json'], capture_output=True, text=True)
+    result = run(command + ['--profile', 'public', 'config', '--format', 'json'], capture_output=True, text=True)
     config = json.loads(result.stdout)
     services = config['services']
     backend = services['backend']['environment']
@@ -88,8 +89,10 @@ def preflight(command):
     if 'example.com' in origin or not re.fullmatch(r'https://[a-zA-Z0-9.-]+', origin):
         raise SystemExit('Set PUBLIC_DOMAIN to your real DNS hostname.')
     for name, service in services.items():
-        if name != 'edge' and service.get('ports'):
+        if name != 'web' and service.get('ports'):
             raise SystemExit('Internal service unexpectedly exposes a host port: ' + name)
+    if {int(port['published']) for port in services['web'].get('ports', [])} != {80, 443}:
+        raise SystemExit('Cloud web must expose HTTP/HTTPS ports 80 and 443 only.')
     for name in BUILT:
         image = services[name]['image']
         if image.endswith(':latest') or 'REPLACE_' in image or 'YOUR_' in image:
@@ -98,16 +101,50 @@ def preflight(command):
     key = 'OPENAI_API_KEY' if llm['LLM_PROVIDER'] == 'openai' else 'OPENROUTER_API_KEY'
     if llm['LLM_PROVIDER'] not in ('openai', 'openrouter') or not llm.get(key):
         raise SystemExit('Configure the selected LLM provider API key.')
+    web = services['web']['environment']
+    if origin != 'https://' + web['PUBLIC_DOMAIN'] or not re.fullmatch(r'[^\s@]+@[^\s@]+\.[^\s@]+', web['ACME_EMAIL']):
+        raise SystemExit('Set a matching PUBLIC_DOMAIN and valid ACME_EMAIL.')
     print('Production configuration passed; no internal ports are public.')
+    return config
+
+
+def open_public(command, config):
+    # Verification must succeed before any public listener or ACME request starts.
+    run(command + ['exec', '-T', 'backend', 'python', '-c', VERIFY])
+    web = config['services']['web']['environment']
+    run(command + ['--profile', 'public', 'stop', 'web'])
+    # Initial issuance only serves the ACME challenge, never the application.
+    run(command + ['run', '--rm', '--no-deps', '-T', '-p', '80:80', 'certbot',
+                   'certonly', '--standalone', '--preferred-challenges', 'http',
+                   '--non-interactive', '--agree-tos', '--keep-until-expiring',
+                   '--cert-name', web['PUBLIC_DOMAIN'], '-d', web['PUBLIC_DOMAIN'],
+                   '--email', web['ACME_EMAIL']])
+    run(command + ['--profile', 'public', 'up', '-d', '--no-build', '--wait',
+                   '--wait-timeout', '120', 'web'])
+    print('Nginx HTTPS started. Install the certificate renewal timer, then test voice in your browser.')
+
+
+def renew_certificate(command, *, dry_run=False):
+    # A stopped web service stays stopped; renewal must not reopen a hub in maintenance.
+    run(command + ['exec', '-T', 'web', 'nginx', '-t'])
+    options = ['--dry-run'] if dry_run else []
+    run(command + ['run', '--rm', '--no-deps', '-T', 'certbot', 'renew',
+                   '--non-interactive', '--webroot', '--webroot-path', '/var/www/certbot', *options])
+    if not dry_run:
+        run(command + ['exec', '-T', 'web', 'nginx', '-t'])
+        run(command + ['exec', '-T', 'web', 'nginx', '-s', 'reload'])
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('action', choices=['check', 'build', 'push', 'pull', 'start', 'seed-demo', 'open', 'status'])
+    parser.add_argument('action', choices=['check', 'build', 'push', 'pull', 'start', 'seed-demo', 'open', 'renew-cert', 'status'])
     parser.add_argument('--env-file', type=Path, default=ROOT / '.env.production')
+    parser.add_argument('--dry-run', action='store_true', help='Test ACME renewal with staging (renew-cert only)')
     args = parser.parse_args()
+    if args.dry_run and args.action != 'renew-cert':
+        parser.error('--dry-run is supported only for renew-cert')
     command = compose(args.env_file.resolve())
-    preflight(command)
+    config = preflight(command)
     if args.action == 'build':
         status = ROOT / 'apps/web/public/unity/build-status.json'
         build = ROOT / 'apps/web/public/unity/Build'
@@ -121,22 +158,22 @@ def main():
     elif args.action in ('push', 'pull'):
         run(command + [args.action, *BUILT])
     elif args.action == 'start':
-        run(command + ['--profile', 'public', 'stop', 'edge'])
-        run(command + ['up', '-d', '--no-build', '--wait', '--wait-timeout', '600', *BUILT])
+        run(command + ['--profile', 'public', 'stop', 'web'])
+        run(command + ['up', '-d', '--no-build', '--wait', '--wait-timeout', '600', *INTERNAL])
     elif args.action == 'seed-demo':
         pin = getpass.getpass('New admin PIN (4 digits, different from 1234): ')
         if not re.fullmatch(r'[0-9]{4}', pin) or pin == '1234':
             raise SystemExit('Use a 4-digit PIN different from 1234.')
         if getpass.getpass('Confirm PIN: ') != pin:
             raise SystemExit('PIN confirmation does not match.')
-        run(command + ['--profile', 'public', 'stop', 'edge', 'web', 'ai-service', 'rag-service', 'backend'])
+        run(command + ['--profile', 'public', 'stop', 'web', 'ai-service', 'rag-service', 'backend'])
         run(command + ['run', '--rm', '--no-deps', '-T', 'backend', 'python', '-c', SEED],
             input=json.dumps({'pin': pin}), text=True)
-        run(command + ['up', '-d', '--no-build', '--wait', '--wait-timeout', '600', *BUILT])
+        run(command + ['up', '-d', '--no-build', '--wait', '--wait-timeout', '600', *INTERNAL])
     elif args.action == 'open':
-        run(command + ['exec', '-T', 'backend', 'python', '-c', VERIFY])
-        run(command + ['--profile', 'public', 'up', '-d', '--no-build', 'edge'])
-        print('HTTPS proxy started. Check certificate issuance and test voice in your browser.')
+        open_public(command, config)
+    elif args.action == 'renew-cert':
+        renew_certificate(command, dry_run=args.dry_run)
     elif args.action == 'status':
         run(command + ['--profile', 'public', 'ps', '-a'])
 

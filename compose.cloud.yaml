@@ -35,6 +35,18 @@ services:
     image: ${IMAGE_REGISTRY:?Set IMAGE_REGISTRY}/speech-service:${IMAGE_TAG:?Set IMAGE_TAG}
     <<: *runtime
   web:
+    profiles: [public]
+    ports: ["80:80", "443:443"]
+    environment:
+      PUBLIC_DOMAIN: ${PUBLIC_DOMAIN:?Set PUBLIC_DOMAIN}
+      ACME_EMAIL: ${ACME_EMAIL:?Set ACME_EMAIL}
+      NGINX_ENVSUBST_FILTER: ^PUBLIC_DOMAIN$
+    volumes:
+      - ./infra/nginx/https.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - letsencrypt:/etc/letsencrypt:ro
+      - acme_challenges:/var/www/certbot:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/healthz"]
     image: ${IMAGE_REGISTRY:?Set IMAGE_REGISTRY}/web:${IMAGE_TAG:?Set IMAGE_TAG}
     <<: *runtime
   rag-migrate:
@@ -45,19 +57,15 @@ services:
       options: {max-size: "10m", max-file: "3"}
     environment:
       RAG_DB_PASSWORD: ${RAG_DB_PASSWORD:?Set RAG_DB_PASSWORD}
-  edge:
-    <<: *runtime
-    image: caddy:2.10-alpine
-    profiles: [public]
-    ports: ["80:80", "443:443", "443:443/udp"]
-    environment:
-      PUBLIC_DOMAIN: ${PUBLIC_DOMAIN:?Set PUBLIC_DOMAIN}
-      ACME_EMAIL: ${ACME_EMAIL:?Set ACME_EMAIL}
+  certbot:
+    image: certbot/certbot:v5.12.1
+    profiles: [maintenance]
     volumes:
-      - ./infra/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddy_data:/data
-      - caddy_config:/config
-    depends_on: [web]
+      - letsencrypt:/etc/letsencrypt
+      - acme_challenges:/var/www/certbot
+    logging:
+      driver: json-file
+      options: {max-size: "10m", max-file: "3"}
 volumes:
-  caddy_data:
-  caddy_config:
+  letsencrypt:
+  acme_challenges:
