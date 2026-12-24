@@ -100,7 +100,7 @@ def test_preflight_checks_public_nginx_and_rejects_internal_ports(cloud_tool, mo
     services['rag-migrate']['environment']['RAG_DB_PASSWORD'] = 'b' * 64
     services['backend']['environment'].update(JWT_SECRET='c' * 64,
         SPEECH_CREDENTIAL_KEY=base64.urlsafe_b64encode(b'k' * 32).decode())
-    services['ai-service']['environment'].update(LLM_PROVIDER='openai', OPENAI_API_KEY='test-only')
+    services['backend']['environment'].update(LLM_PROVIDER='openai', OPENAI_API_KEY='test-only')
     monkeypatch.setattr(cloud_tool, 'run', lambda *args, **kwargs: SimpleNamespace(stdout=json.dumps(config)))
     assert cloud_tool.preflight(['compose']) == config
     services['backend']['ports'] = [{'published':'8000', 'target':8000}]

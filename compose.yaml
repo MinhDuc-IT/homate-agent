@@ -54,6 +54,11 @@ services:
       LOCAL_TTS_URL: http://speech-service:9020
       RAG_INTERNAL_URL: http://rag-service:9030
       AI_INTERNAL_URL: http://ai-service:8010
+      LLM_PROVIDER: ${LLM_PROVIDER:-openai}
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_MODEL_NAME: ${OPENAI_MODEL_NAME:-gpt-4o-mini}
+      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
+      OPENROUTER_MODEL_NAME: ${OPENROUTER_MODEL_NAME:-openai/gpt-4o-mini}
       DEMO_SEED_ON_START: ${DEMO_SEED_ON_START:-false}
       WEATHER_API_KEY: ${WEATHER_API_KEY:-}
       MQTT_HOST: mqtt
@@ -89,11 +94,6 @@ services:
       STT_URL: http://speech-service:9020
       TTS_URL: http://speech-service:9020
       KWS_URL: ws://speech-service:9020/kws
-      LLM_PROVIDER: ${LLM_PROVIDER:-openai}
-      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
-      OPENAI_MODEL_NAME: ${OPENAI_MODEL_NAME:-gpt-4o-mini}
-      OPENROUTER_API_KEY: ${OPENROUTER_API_KEY:-}
-      OPENROUTER_MODEL_NAME: ${OPENROUTER_MODEL_NAME:-openai/gpt-4o-mini}
     depends_on: [backend, speech-service, rag-service]
   rag-migrate:
     image: homate-rag-service:latest

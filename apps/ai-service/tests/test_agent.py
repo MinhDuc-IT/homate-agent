@@ -27,7 +27,8 @@ class Backend:
 
 
 def test_http_validation_auth_and_missing_key():
-    with TestClient(create_app(Settings(_env_file=None), backend=Backend())) as client:
+    with TestClient(create_app(Settings(_env_file=None), backend=Backend(),
+            model=CompatibleChatModel(None, 'test-model', ''))) as client:
         payload = {'text':'hi','request_id':str(uuid4())}
         assert client.post('/api/ai/chat',json=payload).status_code == 401
         assert client.post('/api/ai/chat',json=payload,headers={'Authorization':'Bearer invalid'}).status_code == 401

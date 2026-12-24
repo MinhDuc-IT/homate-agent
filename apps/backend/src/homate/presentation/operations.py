@@ -42,6 +42,7 @@ async def system_status(request: Request, user=Depends(get_current_user)):
                 data = response.json()
                 if not isinstance(data,dict) or data.get('status') != 'ok': raise ValueError('Unhealthy')
             return {'name':name,'status':'reachable','details':
+                'LLM được cấu hình theo nhà trong mục Trợ lý & giọng nói.' if name=='AI' and data.get('llm_configuration')=='home' else
                 'Chưa cấu hình LLM' if name=='AI' and not data.get('llm_configured') else 'Health endpoint phản hồi; chưa kiểm tra suy luận/model.'}
         except (httpx.HTTPError,ValueError):
             return {'name':name,'status':'unreachable','details':'Không nhận được phản hồi health hợp lệ.'}

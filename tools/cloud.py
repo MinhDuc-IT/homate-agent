@@ -97,10 +97,9 @@ def preflight(command):
         image = services[name]['image']
         if image.endswith(':latest') or 'REPLACE_' in image or 'YOUR_' in image:
             raise SystemExit('Set IMAGE_REGISTRY and an immutable IMAGE_TAG (Git SHA recommended).')
-    llm = services['ai-service']['environment']
-    key = 'OPENAI_API_KEY' if llm['LLM_PROVIDER'] == 'openai' else 'OPENROUTER_API_KEY'
-    if llm['LLM_PROVIDER'] not in ('openai', 'openrouter') or not llm.get(key):
-        raise SystemExit('Configure the selected LLM provider API key.')
+    llm = services['backend']['environment']
+    if llm['LLM_PROVIDER'] not in ('openai', 'openrouter'):
+        raise SystemExit('Configure a supported default LLM provider. Keys may also be configured per home in the UI.')
     web = services['web']['environment']
     if origin != 'https://' + web['PUBLIC_DOMAIN'] or not re.fullmatch(r'[^\s@]+@[^\s@]+\.[^\s@]+', web['ACME_EMAIL']):
         raise SystemExit('Set a matching PUBLIC_DOMAIN and valid ACME_EMAIL.')

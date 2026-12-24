@@ -8,8 +8,9 @@ from homate_ai.agent.timing import streaming, measure, events, text_preview
 
 class CompatibleChatModel:
     """Chat Completions adapter for the existing provider/model defaults."""
-    def __init__(self, client: httpx.AsyncClient, model: str, api_key: str):
+    def __init__(self, client: httpx.AsyncClient, model: str, api_key: str, *, safe_errors=False):
         self.client, self.model, self.api_key = client, model, api_key
+        self.safe_errors = safe_errors
 
     async def complete(self, messages, tools):
         if not self.api_key: raise AgentUnavailable('Chưa cấu hình API key cho LLM. Thêm key vào .env rồi khởi động lại ai-service.')
@@ -35,6 +36,13 @@ class CompatibleChatModel:
         except httpx.TimeoutException:
             raise AgentUnavailable('Dịch vụ AI phản hồi quá chậm. Bạn thử lại sau nhé.', 'provider_timeout') from None
         except httpx.HTTPStatusError as error:
+            if self.safe_errors:
+                try:
+                    await error.response.aread()
+                    detail = error.response.json().get('detail')
+                    if isinstance(detail, str) and len(detail) < 500:
+                        raise AgentUnavailable(detail, 'llm_gateway_error', error.response.status_code) from None
+                except (ValueError, httpx.HTTPError): pass
             code = 'provider_rate_limited' if error.response.status_code == 429 else 'provider_http_error'
             raise AgentUnavailable('Dịch vụ AI hiện chưa sẵn sàng. Bạn thử lại sau nhé.', code, error.response.status_code) from None
         except httpx.HTTPError:
