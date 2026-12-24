@@ -6,6 +6,7 @@ import { useToast } from '@/context/ToastContext'
 import { MockPanel } from '@/screens/MockPanel'
 import { HitlSettingsPanel } from '@/screens/HitlSettingsPanel'
 import { SpeechSettingsPanel } from '@/screens/SpeechSettingsPanel'
+import { LLMSettingsPanel } from '@/screens/LLMSettingsPanel'
 import { HomesPanel } from '@/screens/HomesPanel'
 import { InventoryPanel } from '@/screens/InventoryPanel'
 import {
@@ -99,7 +100,7 @@ export function SettingScreen() {
       {tabs.map(([key,label]) => <button key={key} onClick={() => setSearchParams({tab:key})} className={`rounded-lg px-3 py-2 text-xs font-semibold ${activeTab === key ? 'bg-[#1E4D38] text-white' : 'text-[#5A6860]'}`}>{label}</button>)}
     </nav>
     <div className="min-h-0 flex-1 overflow-y-auto space-y-4">
-      {activeTab === 'inventory' ? <InventoryPanel /> : activeTab === 'system' ? <><SystemPanel /><HomesPanel /></> : activeTab === 'activity' ? <ActivityPanel /> : activeTab === 'speech' || activeTab === 'hitl' ? <><SpeechSettingsPanel /><HitlSettingsPanel /></> : activeTab === 'mock' && isAdmin ? <MockPanel /> : <>
+      {activeTab === 'inventory' ? <InventoryPanel /> : activeTab === 'system' ? <><SystemPanel /><HomesPanel /></> : activeTab === 'activity' ? <ActivityPanel /> : activeTab === 'speech' || activeTab === 'hitl' ? <><LLMSettingsPanel /><SpeechSettingsPanel /><HitlSettingsPanel /></> : activeTab === 'mock' && isAdmin ? <MockPanel /> : <>
         <ProfilePanel />
           <div className="shrink-0 rounded-2xl border border-[#E6ECE3] bg-white p-3 shadow-sm">
             <h3 className="font-display text-xs font-bold text-[#1C2721]">
