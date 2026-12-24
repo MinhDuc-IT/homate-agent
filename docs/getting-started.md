@@ -10,6 +10,10 @@ if (-not (Test-Path .env)) { Copy-Item .env.example .env }
 
 `.env` chứa cấu hình riêng và được Git bỏ qua. Không ghi đè file nếu đã điền key. Biến môi trường của process ưu tiên hơn giá trị trong `.env`.
 
+LLM có thể cấu hình riêng cho từng nhà trong **Cài đặt → Trợ lý & giọng nói**.
+Key env là cấu hình mặc định của backend; xem [cấu hình LLM](llm-settings.md)
+để thay key trên UI mà không cần restart.
+
 | Biến | Ý nghĩa |
 |---|---|
 | POSTGRES_DB, POSTGRES_USER, POSTGRES_PASSWORD | Database/user/password của container PostgreSQL |

@@ -2,9 +2,15 @@
 
 Triển khai một host/EC2 với HTTPS/WSS và image có tag: xem [hướng dẫn cloud](docs/cloud-deployment.md). Cấu hình local vẫn chạy bằng Docker Compose mặc định.
 
+Hạ tầng EC2/EBS/ECR bằng Terraform: xem [infra/aws](infra/aws/README.md). Tạo tài nguyên AWS là bước riêng, không chạy khi khởi động Docker local.
+
 HomeMate là ứng dụng quản lý nhà thông minh với giao diện web, backend nghiệp vụ và trợ lý AI dạng text. Người dùng có thể theo dõi thiết bị, quản lý kịch bản/lịch tự động, xem điện năng và gửi yêu cầu bằng ngôn ngữ tự nhiên.
 
 ## Tính năng
+
+- Cấu hình provider/model/API key LLM dùng chung theo nhà trên UI; chỉ admin
+  thay đổi, key lưu mã hóa và không tự fallback khi key riêng lỗi:
+  [hướng dẫn LLM](docs/llm-settings.md).
 
 - Quản lý nhiều hồ sơ nhà trên một hub local, tạo nhà trống và thêm thiết bị theo danh mục model: [hướng dẫn nhà và thiết bị](docs/homes-and-devices.md).
 
