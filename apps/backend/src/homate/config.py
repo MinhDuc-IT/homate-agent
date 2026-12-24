@@ -2,7 +2,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal
 
-from pydantic import Field, model_validator
+from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -19,6 +19,11 @@ class Settings(BaseSettings):
     cors_origins: str = "http://localhost:5173,http://127.0.0.1:5173"
     weather_api_key: str = ""
     speech_credential_key: str = ""
+    llm_provider: Literal['openai', 'openrouter'] = 'openai'
+    openai_api_key: SecretStr = SecretStr('')
+    openai_model_name: str = 'gpt-4o-mini'
+    openrouter_api_key: SecretStr = SecretStr('')
+    openrouter_model_name: str = 'openai/gpt-4o-mini'
     local_tts_url: str = "http://127.0.0.1:9020"
     rag_internal_url: str = "http://127.0.0.1:9030"
     ai_internal_url: str = "http://127.0.0.1:8010"

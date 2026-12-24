@@ -10,7 +10,7 @@ from homate.infrastructure.postgres import household
 from homate.infrastructure.postgres.connection import connect
 from homate.modules.home.application.gateway import DeviceTransportError
 from homate.presentation import auth, dashboard, users, scenes, schedules, settings, ambient, energy
-from homate.presentation import agent_workflow, agent_tools, speech, homes, inventory, operations
+from homate.presentation import agent_workflow, agent_tools, speech, homes, inventory, operations, llm
 
 
 class HubActivityMiddleware:
@@ -56,6 +56,7 @@ def create_app(database_url=None, *, start_workers=True):
     app.include_router(dashboard.ws_router)
     app.include_router(agent_tools.router)
     app.include_router(speech.router)
+    app.include_router(llm.router)
     app.include_router(homes.router)
     app.include_router(inventory.router)
     app.include_router(operations.router)
