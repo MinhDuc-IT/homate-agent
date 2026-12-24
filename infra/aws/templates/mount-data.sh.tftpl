@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+
+VOLUME_ID='${volume_id}'
+[[ "$VOLUME_ID" =~ ^vol-[0-9a-f]+$ ]] || { echo 'Invalid expected EBS volume ID' >&2; exit 1; }
+SERIAL=$(printf '%s' "$VOLUME_ID" | tr -d '-')
+DEVICE_LINK="/dev/disk/by-id/nvme-Amazon_Elastic_Block_Store_$SERIAL"
+DATA_ROOT=/srv/homate
+
+# Terraform attaches this volume after EC2 is running. Never guess /dev/nvme1n1.
+for attempt in $(seq 1 180); do
+  [[ -b "$DEVICE_LINK" ]] && break
+  sleep 5
+done
+[[ -b "$DEVICE_LINK" ]] || { echo 'Expected data volume is not attached; refusing root-disk fallback' >&2; exit 1; }
+DEVICE=$(readlink -f "$DEVICE_LINK")
+ACTUAL_SERIAL=$(lsblk -dn -o SERIAL "$DEVICE" | tr -d '[:space:]-')
+[[ "$ACTUAL_SERIAL" == "$SERIAL" ]] || { echo 'Volume serial mismatch' >&2; exit 1; }
+[[ "$(lsblk -dn -o TYPE "$DEVICE")" == disk ]] || { echo 'Expected an EBS disk' >&2; exit 1; }
+
+FILESYSTEM=$(blkid -s TYPE -o value "$DEVICE" || true)
+if [[ -z "$FILESYSTEM" ]]; then
+  [[ "$(lsblk -nr -o NAME "$DEVICE" | wc -l)" -eq 1 ]] || { echo 'Refusing to format a partitioned disk' >&2; exit 1; }
+  if ! SIGNATURES=$(wipefs --no-act --noheadings --output TYPE "$DEVICE"); then
+    echo 'Cannot inspect disk signatures; refusing to format' >&2
+    exit 1
+  fi
+  [[ -z "$SIGNATURES" ]] || { echo 'Refusing to overwrite existing signatures' >&2; exit 1; }
+  mkfs.ext4 -F -L homate-data "$DEVICE"
+elif [[ "$FILESYSTEM" != ext4 ]]; then
+  echo 'Expected ext4; refusing to format an existing filesystem' >&2
+  exit 1
+fi
+
+FILESYSTEM_UUID=$(blkid -s UUID -o value "$DEVICE")
+[[ -n "$FILESYSTEM_UUID" ]] || { echo 'Missing filesystem UUID' >&2; exit 1; }
+mkdir -p "$DATA_ROOT"
+if mountpoint -q "$DATA_ROOT"; then
+  [[ "$(findmnt -n -o UUID --target "$DATA_ROOT")" == "$FILESYSTEM_UUID" && "$(findmnt -n -o FSROOT --target "$DATA_ROOT")" == / ]] || {
+    echo 'Unexpected filesystem already mounted at data root' >&2; exit 1;
+  }
+else
+  mount -t ext4 -o defaults,noatime "/dev/disk/by-uuid/$FILESYSTEM_UUID" "$DATA_ROOT"
+fi
+
+# Persist both Docker volumes/metadata and the Engine 29+ containerd image store.
+for store in docker containerd; do
+  target="/var/lib/$store"
+  source="$DATA_ROOT/$store"
+  [[ ! -L "$target" && ! -L "$source" ]] || { echo 'Unexpected storage symlink' >&2; exit 1; }
+  mkdir -p "$source" "$target"
+  if mountpoint -q "$target"; then
+    [[ "$(findmnt -n -o UUID --target "$target")" == "$FILESYSTEM_UUID" && "$(findmnt -n -o FSROOT --target "$target")" == "/$store" ]] || {
+      echo 'Unexpected existing storage mount' >&2; exit 1;
+    }
+  else
+    EXISTING=$(find "$target" -mindepth 1 -maxdepth 1 -print -quit)
+    [[ -z "$EXISTING" ]] || {
+      echo 'Refusing to hide existing root-disk container data; migrate it manually' >&2; exit 1;
+    }
+    mount --bind "$source" "$target"
+  fi
+done
+
+# Allow EBS online expansion without formatting. Shrinking is not supported.
+resize2fs "$DEVICE"

@@ -6,8 +6,9 @@ Không cần chuyển sang AWS IoT, RDS hoặc S3 để chạy cấu hình này.
 hub vẫn phục vụ một nhà đang hoạt động; đây chưa phải dịch vụ nhiều khách hàng
 cùng dùng độc lập trên một backend.
 
-Tài liệu này chuẩn bị cấu hình và quy trình triển khai. Repository không tự tạo
-EC2, DNS, registry hay tài nguyên AWS; chưa có kết quả đo tải trên EC2.
+Tài liệu này hướng dẫn triển khai ứng dụng. [Terraform trong `infra/aws/`](../infra/aws/README.md)
+chuẩn bị EC2, EBS, Elastic IP và ECR khi bạn chủ động chạy `apply`; chưa có kết
+quả đo tải trên EC2. DNS được cấu hình riêng sau khi có IP.
 
 ## Các file cấu hình
 

@@ -1,0 +1,106 @@
+#!/usr/bin/env bash
+set -Eeuo pipefail
+umask 027
+export DEBIAN_FRONTEND=noninteractive
+
+retry() {
+  for attempt in $(seq 1 12); do
+    if "$@"; then return 0; fi
+    sleep 10
+  done
+  return 1
+}
+
+install -d /usr/local/sbin /etc/systemd/system/docker.service.d /etc/systemd/system/containerd.service.d
+printf '%s' '${mount_script}' | base64 --decode > /usr/local/sbin/homate-mount-data
+chmod 0750 /usr/local/sbin/homate-mount-data
+cat > /etc/systemd/system/homate-data.service <<'UNIT'
+[Unit]
+Description=Mount the expected HomeMate EBS volume and container storage
+Wants=systemd-udev-settle.service
+After=systemd-udev-settle.service
+Before=docker.service containerd.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/homate-mount-data
+TimeoutStartSec=1000
+
+[Install]
+WantedBy=multi-user.target
+UNIT
+
+for service in docker containerd; do
+  cat > "/etc/systemd/system/$service.service.d/homate-storage.conf" <<'UNIT'
+[Unit]
+Requires=homate-data.service
+After=homate-data.service
+ConditionPathIsMountPoint=/srv/homate
+ConditionPathIsMountPoint=/var/lib/docker
+ConditionPathIsMountPoint=/var/lib/containerd
+UNIT
+done
+
+systemctl daemon-reload
+systemctl enable --now homate-data.service
+rm -f /srv/homate/bootstrap-ready
+install -d -m 0750 -o ubuntu -g ubuntu /srv/homate/project
+if [[ -L /opt/homate ]]; then
+  [[ "$(readlink -f /opt/homate)" == /srv/homate/project ]] || { echo 'Unexpected project symlink' >&2; exit 1; }
+elif [[ -e /opt/homate ]]; then
+  echo 'Refusing to replace an existing /opt/homate directory' >&2
+  exit 1
+else
+  ln -s /srv/homate/project /opt/homate
+fi
+
+# The Elastic IP association may complete a few seconds after first boot.
+retry apt-get update -o Acquire::Retries=5
+retry apt-get install -y ca-certificates curl git python3 unzip gnupg
+# Ubuntu 24.04 does not provide awscli through apt. The official installer
+# verifies the downloaded CLI package signature before installing CLI v2.
+cli_installer=$(mktemp /tmp/homate-aws-cli.XXXXXX)
+retry curl -fsSL https://awscli.amazonaws.com/v2/install.sh -o "$cli_installer"
+bash "$cli_installer" --system
+rm -f "$cli_installer"
+aws --version
+install -m 0755 -d /etc/apt/keyrings
+retry curl -fsSL https://download.docker.com/linux/ubuntu/gpg -o /etc/apt/keyrings/docker.asc
+chmod a+r /etc/apt/keyrings/docker.asc
+cat > /etc/apt/sources.list.d/docker.sources <<'APT'
+Types: deb
+URIs: https://download.docker.com/linux/ubuntu
+Suites: noble
+Components: stable
+Architectures: amd64
+Signed-By: /etc/apt/keyrings/docker.asc
+APT
+chmod 0644 /etc/apt/sources.list.d/docker.sources
+
+install -d /etc/docker
+cat > /etc/docker/daemon.json <<'JSON'
+{
+  "log-driver": "json-file",
+  "log-opts": {"max-size": "10m", "max-file": "3"}
+}
+JSON
+retry apt-get update -o Acquire::Retries=5
+retry apt-get install -y docker-ce docker-ce-cli containerd.io docker-buildx-plugin docker-compose-plugin
+systemctl daemon-reload
+systemctl enable --now containerd.service docker.service
+
+# Canonical Ubuntu AWS images ship the SSM agent. Do not silently open SSH.
+if snap list amazon-ssm-agent >/dev/null 2>&1; then
+  snap start --enable amazon-ssm-agent
+elif systemctl list-unit-files amazon-ssm-agent.service --no-legend | grep -q amazon-ssm-agent; then
+  systemctl enable --now amazon-ssm-agent.service
+else
+  echo 'SSM agent missing from the expected official Ubuntu image' >&2
+  exit 1
+fi
+
+docker version
+docker compose version
+touch /srv/homate/bootstrap-ready
+echo 'HomeMate host ready. Upload the deployment files and secrets; the application has NOT been started.'
