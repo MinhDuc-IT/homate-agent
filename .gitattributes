@@ -1,0 +1,6 @@
+# Linux bootstrap and unit files must remain executable/readable after Windows checkouts.
+*.sh text eol=lf
+*.sh.tftpl text eol=lf
+infra/systemd/* text eol=lf
+infra/aws/*.tf text eol=lf
+infra/aws/**/*.hcl text eol=lf

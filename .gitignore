@@ -37,3 +37,13 @@ apps/unity-sim/Assets/Resources/PerformanceTestRun*.json*
 .env.*
 !.env.example
 !.env.*.example
+
+# Terraform working data and secrets; keep provider lock files and examples.
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+*.tfvars
+*.tfvars.json
+crash.log
+crash.*.log
